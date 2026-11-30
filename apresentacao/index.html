@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rádio FM · Transmissor experimental · MEC 2</title>
 <meta name="description" content="Apresentação do projeto Rádio FMI MEC 2 — desenvolvimento de um transmissor experimental de rádio FM (IFSP · Técnico em Mecatrônica · SIAN · 2026).">
+<meta name="theme-color" content="#060c18">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Rádio FM — Transmissor experimental · MEC 2 · IFSP">
+<meta property="og:description" content="Projeto Rádio FMI MEC 2: da teoria de FM à montagem e aos testes de um transmissor experimental. Técnico em Mecatrônica · SIAN · 2026.">
+<meta property="og:image" content="https://raw.githubusercontent.com/JLeoBRx/Apresenta-oradiofmsian/claude/youthful-bohr-dnca29/apresentacao/assets/og-capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capa da apresentação Rádio FM, com ondas de rádio saindo de uma antena">
+<meta name="twitter:card" content="summary_large_image">
 <script>
   /* Modo de impressão/PDF: abrir com ?print (ou #print) */
   (function () {
@@ -58,12 +71,15 @@
     <symbol id="u-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
     <symbol id="u-exit" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
     <symbol id="u-notes" viewBox="0 0 24 24"><path d="M5 6h14M5 10h14M5 14h9M5 18h6"/></symbol>
+    <symbol id="u-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
+    <symbol id="u-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="u-rotate" viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="30" rx="3"/><path d="M21 31h6"/><path d="M8 38a18 18 0 0 0 26 4"/><path d="M34 42l-1-5 5 .5"/></symbol>
     <symbol id="u-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></symbol>
   </defs>
 </svg>
 
 <div class="viewport">
-<main class="stage" aria-live="polite">
+<main class="stage">
   <div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow"></div></div>
 
   <!-- ======================================================
@@ -101,7 +117,7 @@
   <!-- ======================================================
        02 · APRESENTAÇÃO DO PROJETO
        ====================================================== -->
-  <section class="slide s2" id="projeto" data-title="O projeto">
+  <section class="slide s2" id="projeto" data-chapter="I · Projeto" data-title="O projeto">
     <figure class="s2-photo" data-a="fade" style="--d:0">
       <img src="assets/img/originais/fig2-montagem-geral.jpg" alt="Fotografia da montagem do transmissor acomodada na caixa preta, com a tampa ao lado e o fio da antena passando por ela">
       <figcaption><b>FIG. 2</b> Vista geral da montagem acomodada na caixa</figcaption>
@@ -122,14 +138,14 @@
 
     <div class="s2-badge" data-a="up" style="--d:6"><span class="led"></span>Projeto experimental · eletrônica e radiofrequência</div>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">O projeto consistiu em montar um transmissor FM a partir de um esquema de referência. É um trabalho experimental: estudo do esquema, montagem por soldagem, caixa com antena externa e teste de recepção com dez rádios da sala. A foto é da montagem real.</aside>
   </section>
 
   <!-- ======================================================
        03 · OBJETIVOS
        ====================================================== -->
-  <section class="slide s3" id="objetivos" data-title="Objetivos">
+  <section class="slide s3" id="objetivos" data-chapter="I · Projeto" data-title="Objetivos">
     <header class="head">
       <div class="kicker" data-a="fade"><b>03</b><span class="rule"></span>Objetivos</div>
       <h2 class="title" data-a="up" style="--d:1">Objetivos</h2>
@@ -140,24 +156,33 @@
       <p>Montar um transmissor experimental de rádio FM e <em>observar, na prática,</em> conceitos básicos de eletrônica e radiofrequência.</p>
     </div>
 
+    <div class="s3-phases" data-a="up" style="--d:4">
+      <span class="label">Fases do trabalho</span>
+      <ol>
+        <li><b>Estudo</b><span>objetivos 01–03</span></li>
+        <li><b>Construção</b><span>04–05</span></li>
+        <li><b>Validação</b><span>06</span></li>
+      </ol>
+    </div>
+
     <div class="s3-label" data-a="fade" style="--d:3"><span class="label">Objetivos específicos</span></div>
     <ol class="s3-grid">
-      <li data-a="up" style="--d:4"><svg class="ico"><use href="#i-sheet"/></svg><span class="n">01</span><p>Estudar o esquema eletrônico usado como referência.</p></li>
-      <li data-a="up" style="--d:5"><svg class="ico"><use href="#i-component"/></svg><span class="n">02</span><p>Reconhecer os componentes e suas funções.</p></li>
-      <li data-a="up" style="--d:6"><svg class="ico"><use href="#i-chirp"/></svg><span class="n">03</span><p>Relacionar o circuito aos princípios de oscilação e modulação em frequência.</p></li>
-      <li data-a="up" style="--d:7"><svg class="ico"><use href="#i-solder"/></svg><span class="n">04</span><p>Montar o circuito e realizar as conexões por soldagem.</p></li>
-      <li data-a="up" style="--d:8"><svg class="ico"><use href="#i-box"/></svg><span class="n">05</span><p>Preparar uma caixa para acomodar o circuito.</p></li>
-      <li data-a="up" style="--d:9"><svg class="ico"><use href="#i-radio"/></svg><span class="n">06</span><p>Testar a recepção do sinal em aparelhos de rádio FM.</p></li>
+      <li data-a="up" style="--d:4"><svg class="ico"><use href="#i-sheet"/></svg><span class="n">01 · Estudo</span><p>Estudar o esquema eletrônico usado como referência.</p></li>
+      <li data-a="up" style="--d:5"><svg class="ico"><use href="#i-component"/></svg><span class="n">02 · Estudo</span><p>Reconhecer os componentes e suas funções.</p></li>
+      <li data-a="up" style="--d:6"><svg class="ico"><use href="#i-chirp"/></svg><span class="n">03 · Estudo</span><p>Relacionar o circuito aos princípios de oscilação e modulação em frequência.</p></li>
+      <li data-a="up" style="--d:7"><svg class="ico"><use href="#i-solder"/></svg><span class="n">04 · Construção</span><p>Montar o circuito e realizar as conexões por soldagem.</p></li>
+      <li data-a="up" style="--d:8"><svg class="ico"><use href="#i-box"/></svg><span class="n">05 · Construção</span><p>Preparar uma caixa para acomodar o circuito.</p></li>
+      <li data-a="up" style="--d:9"><svg class="ico"><use href="#i-radio"/></svg><span class="n">06 · Validação</span><p>Testar a recepção do sinal em aparelhos de rádio FM.</p></li>
     </ol>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">Ler o objetivo geral. Depois, passar pelos seis objetivos específicos: eles seguem a ordem do trabalho — estudo do esquema, componentes, teoria, montagem, caixa e teste de recepção.</aside>
   </section>
 
   <!-- ======================================================
        04 · COMO FUNCIONA A TRANSMISSÃO FM
        ====================================================== -->
-  <section class="slide s4" id="fm" data-title="Transmissão FM">
+  <section class="slide s4" id="fm" data-chapter="II · Fundamentos" data-title="Transmissão FM">
     <header class="head">
       <div class="kicker" data-a="fade"><b>04</b><span class="rule"></span>Fundamentos</div>
       <h2 class="title" data-a="up" style="--d:1">Como funciona a transmissão FM</h2>
@@ -199,14 +224,14 @@
       <div class="node"><svg class="ico"><use href="#i-radio"/></svg><div><b>Receptor FM</b><span>sintonizado em f<sub>c</sub>, recupera o áudio</span></div></div>
     </div>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">Em FM, o áudio não altera a altura da onda, e sim o espaçamento dos ciclos. No gráfico: quando o áudio sobe, os ciclos ficam mais próximos (frequência maior); quando desce, mais espaçados (frequência menor). O receptor, sintonizado na frequência da portadora, recupera o áudio a partir dessas variações. O gráfico está fora de escala.</aside>
   </section>
 
   <!-- ======================================================
        05 · ARQUITETURA DO CIRCUITO
        ====================================================== -->
-  <section class="slide s5" id="arquitetura" data-title="Arquitetura">
+  <section class="slide s5" id="arquitetura" data-chapter="II · Fundamentos" data-title="Arquitetura">
     <header class="head">
       <div class="kicker" data-a="fade"><b>05</b><span class="rule"></span>Arquitetura do circuito</div>
       <h2 class="title" data-a="up" style="--d:1">Do som captado à onda irradiada</h2>
@@ -241,14 +266,14 @@
 
     <p class="s5-foot" data-a="fade" style="--d:10"><span class="led led-alert"></span><span>Fluxo previsto em projeto. Nos testes realizados, a recepção <strong>não foi confirmada</strong>.</span></p>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">Percorrer a cadeia acompanhando o pulso animado. As quatro primeiras etapas correspondem ao transmissor montado pela equipe; as duas últimas dependem da propagação e do receptor. Lembrar que este é o fluxo previsto pelo esquema — nos testes a recepção não foi confirmada.</aside>
   </section>
 
   <!-- ======================================================
        06 · COMPONENTES ELETRÔNICOS
        ====================================================== -->
-  <section class="slide s6" id="componentes" data-title="Componentes">
+  <section class="slide s6" id="componentes" data-chapter="III · Circuito" data-title="Componentes">
     <header class="head">
       <div class="kicker" data-a="fade"><b>06</b><span class="rule"></span>Componentes eletrônicos</div>
       <h2 class="title" data-a="up" style="--d:1">Componentes do circuito</h2>
@@ -292,14 +317,14 @@
 
     <p class="footnote s6-note" data-a="fade" style="--d:10"><sup>*</sup> A imagem do esquema indica <b>470 Ω</b> para o resistor de emissor; a Tabela 1 do relatório registra <b>4,7 kΩ</b>. O valor efetivamente montado não foi medido.</p>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">Todos os valores vêm do esquema de referência — não foram medidos na montagem. Destacar a divergência do resistor de emissor: a imagem do esquema indica 470 Ω, enquanto a tabela do relatório registra 4,7 kΩ. A tensão usada nos testes não foi registrada.</aside>
   </section>
 
   <!-- ======================================================
        07 · ESQUEMA ELETRÔNICO (passos de destaque)
        ====================================================== -->
-  <section class="slide s7" id="esquema" data-title="Esquema eletrônico" data-steps="4">
+  <section class="slide s7" id="esquema" data-chapter="III · Circuito" data-title="Esquema eletrônico" data-steps="4">
     <figure class="s7-doc" data-a="fade" style="--d:1">
       <div class="doc-bar"><span>FIG. 1 · Esquema de referência</span><span>Imagem original</span></div>
       <div class="schem">
@@ -367,14 +392,14 @@
     </ol>
     <p class="s7-fidelity" data-a="fade" style="--d:5"><span class="led"></span>Ligações conforme a imagem original — nenhuma conexão foi redesenhada.</p>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">Usar as setas para avançar pelas quatro etapas de destaque (também é possível clicar em cada bloco). A etapa 3 é o centro do circuito: bobina e capacitâncias definem a frequência, o capacitor de 10 pF realimenta o oscilador e o transistor mantém a oscilação. O áudio aplicado à base desloca a frequência — é a modulação. A imagem é o esquema original, sem redesenho. Observação: no desenho, o BC547 aparece com os terminais para cima (E-B-C da esquerda para a direita, face plana à frente).</aside>
   </section>
 
   <!-- ======================================================
        08 · DESENVOLVIMENTO E MONTAGEM
        ====================================================== -->
-  <section class="slide s8" id="desenvolvimento" data-title="Desenvolvimento">
+  <section class="slide s8" id="desenvolvimento" data-chapter="IV · Construção" data-title="Desenvolvimento">
     <header class="head">
       <div class="kicker" data-a="fade"><b>08</b><span class="rule"></span>Desenvolvimento</div>
       <h2 class="title" data-a="up" style="--d:1">Desenvolvimento e montagem</h2>
@@ -407,14 +432,14 @@
       </figure>
     </div>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">Descrever a sequência de montagem, das primeiras ligações até a antena externa. As fotografias são do próprio projeto: detalhe da placa, caixa e tampa com a antena.</aside>
   </section>
 
   <!-- ======================================================
        09 · A MONTAGEM FÍSICA
        ====================================================== -->
-  <section class="slide s9" id="montagem" data-title="Montagem física">
+  <section class="slide s9" id="montagem" data-chapter="IV · Construção" data-title="Montagem física">
     <figure class="s9-main" data-a="fade" style="--d:0">
       <img src="assets/img/montagem-geral-recorte.jpg" alt="Montagem do transmissor dentro da caixa, com a tampa ao lado e o fio da antena passando por ela">
       <div class="zoom-box" data-a="fade" style="--d:4"><span>Detalhe</span></div>
@@ -452,14 +477,14 @@
       <li data-pin="8"><span class="n">8</span>Bobinas de fio de cobre</li>
     </ol>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">Mostrar a montagem real: à esquerda, a vista geral; à direita, a ampliação da região dos componentes. Os números indicam placa, fios, antena, resistores, transistor, capacitores, soldas e bobinas. As fotografias não permitem confirmar o valor de cada componente.</aside>
   </section>
 
   <!-- ======================================================
        10 · ESTRUTURA EXTERNA
        ====================================================== -->
-  <section class="slide s10" id="estrutura" data-title="Estrutura externa">
+  <section class="slide s10" id="estrutura" data-chapter="IV · Construção" data-title="Estrutura externa">
     <header class="head">
       <div class="kicker" data-a="fade"><b>10</b><span class="rule"></span>Estrutura externa</div>
       <h2 class="title" data-a="up" style="--d:1">Estrutura externa</h2>
@@ -488,14 +513,14 @@
       <figcaption><b>FIG. 5</b> Estrutura externa e tampa da caixa</figcaption>
     </figure>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">A caixa acomoda a placa e os fios durante o manuseio. O fio da antena sai por um furo na tampa e fica do lado de fora. Na lateral da caixa há a inscrição “Rádio-FM”.</aside>
   </section>
 
   <!-- ======================================================
        11 · PROCEDIMENTO DE TESTES
        ====================================================== -->
-  <section class="slide s11" id="testes" data-title="Procedimento de testes">
+  <section class="slide s11" id="testes" data-chapter="V · Validação" data-title="Procedimento de testes">
     <header class="head">
       <div class="kicker" data-a="fade"><b>11</b><span class="rule"></span>Procedimento de testes</div>
       <h2 class="title" data-a="up" style="--d:1">Como a transmissão foi verificada</h2>
@@ -532,14 +557,14 @@
       </ul>
     </div>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">Explicar o teste: dez rádios FM da sala, com busca pela sintonia em cada um. Deixar claro o que não foi registrado — a tensão aplicada, a frequência gerada e medições com instrumentos. A escala do dial na tela é apenas ilustrativa.</aside>
   </section>
 
   <!-- ======================================================
        12 · RESULTADOS OBTIDOS
        ====================================================== -->
-  <section class="slide s12" id="resultados" data-title="Resultados">
+  <section class="slide s12" id="resultados" data-chapter="V · Validação" data-title="Resultados">
     <header class="head">
       <div class="kicker" data-a="fade"><b>12</b><span class="rule"></span>Resultados obtidos</div>
       <h2 class="title" data-a="up" style="--d:1">Resultados</h2>
@@ -578,14 +603,14 @@
 
     <p class="s12-conc" data-a="up" style="--d:8">Não foi possível confirmar a transmissão de áudio nem identificar a frequência de operação do circuito.</p>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">Apresentar o resultado de forma direta: dez rádios testados, nenhum captou o sinal. Não é possível afirmar que o transmissor transmitiu, nem em que frequência operava.</aside>
   </section>
 
   <!-- ======================================================
        13 · ANÁLISE DAS DIFICULDADES
        ====================================================== -->
-  <section class="slide s13" id="analise" data-title="Análise das dificuldades">
+  <section class="slide s13" id="analise" data-chapter="V · Validação" data-title="Análise das dificuldades">
     <header class="head">
       <div class="kicker" data-a="fade"><b>13</b><span class="rule"></span>Análise das dificuldades</div>
       <h2 class="title" data-a="up" style="--d:1">Análise das<br>dificuldades</h2>
@@ -609,14 +634,14 @@
       <div class="mx-row" data-a="up" style="--d:10"><span class="n">7</span><b>Frequência efetivamente gerada</b><span>Frequencímetro ou analisador de espectro: o sinal está na faixa de FM?</span><em>Não verificado</em></div>
     </div>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">A causa não foi identificada. Os sete pontos são hipóteses de diagnóstico, organizados do mais simples ao que exige instrumentos — nenhum foi comprovado. Exemplo concreto de verificação: conferir o resistor de emissor, que aparece como 470 Ω no esquema e 4,7 kΩ na tabela do relatório.</aside>
   </section>
 
   <!-- ======================================================
        14 · CONCLUSÃO E APRENDIZADOS
        ====================================================== -->
-  <section class="slide s14" id="conclusao" data-title="Conclusão">
+  <section class="slide s14" id="conclusao" data-chapter="VI · Conclusão" data-title="Conclusão">
     <header class="head">
       <div class="kicker" data-a="fade"><b>14</b><span class="rule"></span>Conclusão e aprendizados</div>
       <h2 class="title" data-a="up" style="--d:1">O que o projeto ensinou</h2>
@@ -636,14 +661,14 @@
       <div class="next"><span class="label">Próxima etapa</span><p>Revisar o circuito e realizar medições elétricas.</p></div>
     </div>
 
-    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-n"></span></footer>
+    <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
     <aside class="notes">Resumir os aprendizados práticos: esquemas, componentes, soldagem e testes. Reforçar a conclusão — montar não é o mesmo que validar. A próxima etapa é revisar o circuito com medições elétricas.</aside>
   </section>
 
   <!-- ======================================================
        15 · ENCERRAMENTO
        ====================================================== -->
-  <section class="slide s15" id="encerramento" data-title="Encerramento">
+  <section class="slide s15" id="encerramento" data-chapter="VI · Conclusão" data-title="Encerramento">
     <canvas class="fx" data-fx="waves" data-cx="960" data-cy="1230" data-mode="closing"></canvas>
     <blockquote class="s15-quote" data-a="up" style="--d:1">
       <span class="qm" aria-hidden="true">“</span>
@@ -675,11 +700,12 @@
     <div class="counter"><span class="c-cur">01</span><span class="c-sep">/</span><span class="c-tot">15</span><span class="c-step"></span></div>
     <button class="btn" data-act="next" title="Próximo (→ ou espaço)" aria-label="Próximo slide"><svg><use href="#u-next"/></svg></button>
     <span class="sep"></span>
+    <button class="btn" data-act="overview" title="Visão geral (G)" aria-label="Visão geral dos slides"><svg><use href="#u-grid"/></svg></button>
     <button class="btn" data-act="notes" title="Notas do apresentador (N)" aria-label="Notas do apresentador"><svg><use href="#u-notes"/></svg></button>
     <button class="btn" data-act="help" title="Atalhos (H)" aria-label="Atalhos de teclado"><svg><use href="#u-help"/></svg></button>
     <button class="btn" data-act="fullscreen" title="Tela cheia (F)" aria-label="Tela cheia"><svg class="ic-full"><use href="#u-full"/></svg><svg class="ic-exit"><use href="#u-exit"/></svg></button>
   </nav>
-  <div class="start-hint">Use <kbd>→</kbd> ou <kbd>espaço</kbd> para avançar · <kbd>F</kbd> tela cheia</div>
+  <div class="start-hint">Use <kbd>→</kbd> ou <kbd>espaço</kbd> para avançar · <kbd>F</kbd> tela cheia · <kbd>G</kbd> visão geral</div>
   <div class="notes-panel" role="region" aria-label="Notas do apresentador"><div class="np-head"><span class="np-title"></span><span class="np-hint">N para fechar · P abre a janela do apresentador</span></div><p class="np-body"></p></div>
   <div class="help-panel" role="dialog" aria-label="Atalhos de teclado">
     <h3>Atalhos</h3>
@@ -689,13 +715,29 @@
       <div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Primeiro / último slide</dd></div>
       <div><dt><kbd>número</kbd> + <kbd>Enter</kbd></dt><dd>Ir para o slide</dd></div>
       <div><dt><kbd>F</kbd></dt><dd>Tela cheia</dd></div>
+      <div><dt><kbd>G</kbd></dt><dd>Visão geral dos slides</dd></div>
       <div><dt><kbd>N</kbd></dt><dd>Notas na tela</dd></div>
       <div><dt><kbd>P</kbd></dt><dd>Janela do apresentador</dd></div>
       <div><dt><kbd>B</kbd> <kbd>.</kbd></dt><dd>Tela preta</dd></div>
       <div><dt><kbd>H</kbd> <kbd>?</kbd></dt><dd>Mostrar / ocultar atalhos</dd></div>
     </dl>
     <p>Versão para PDF: abra <code>index.html?print</code> e use Imprimir › Salvar como PDF.</p>
+    <a class="dl" href="exportacao/Radio_FM_MEC2_apresentacao.pdf" download><svg><use href="#u-download"/></svg>Baixar a apresentação em PDF</a>
   </div>
+  <div class="overview" role="dialog" aria-label="Visão geral dos slides">
+    <div class="ov-head">
+      <div><span class="ov-kicker">Rádio FMI MEC 2</span><h3>Visão geral</h3></div>
+      <span class="ov-hint"><kbd>G</kbd> ou <kbd>Esc</kbd> para fechar · clique em um slide para abrir</span>
+      <a class="dl" href="exportacao/Radio_FM_MEC2_apresentacao.pdf" download><svg><use href="#u-download"/></svg>PDF</a>
+    </div>
+    <div class="ov-body"></div>
+  </div>
+  <div class="rotate-hint" role="note">
+    <svg class="ico"><use href="#u-rotate"/></svg>
+    <p><b>Gire o celular</b> para ver a apresentação na horizontal.</p>
+    <button type="button" data-act="dismiss-rotate">Continuar assim</button>
+  </div>
+  <div class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div class="goto" aria-hidden="true"></div>
   <div class="blackout" aria-hidden="true"></div>
 </div>

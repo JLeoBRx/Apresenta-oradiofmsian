@@ -41,6 +41,8 @@
     slides.forEach(function (s, i) {
       var f = s.querySelector('.foot-n');
       if (f) f.textContent = pad(i + 1) + ' / ' + pad(N);
+      var ch = s.querySelector('.foot-ch');
+      if (ch) ch.textContent = s.dataset.chapter || '';
       s.dataset.index = i + 1;
       s.dataset.at = 0;
     });
@@ -69,9 +71,11 @@
       stp: document.querySelector('.c-step'),
       npTitle: document.querySelector('.np-title'),
       npBody: document.querySelector('.np-body'),
-      goto: document.querySelector('.goto')
+      goto: document.querySelector('.goto'),
+      live: document.querySelector('.chrome [aria-live]')
     };
     ui.tot.textContent = pad(N);
+    document.querySelector('.progress').style.setProperty('--segs', N - 1);
 
     function go(i, st, dir) {
       i = clamp(i, 0, N - 1);
@@ -92,6 +96,7 @@
           call(from, 'hidden');
         }, 950);
       }
+      slides.forEach(function (s, j) { if (j === i) s.removeAttribute('inert'); else s.setAttribute('inert', ''); });
       clearTimeout(to._lt);
       to.classList.remove('is-leaving');
       void to.offsetWidth;               /* reinicia as entradas ao revisitar */
@@ -100,6 +105,8 @@
       setStep(st || 0);
       call(to, 'enter');
       if (cur > 0) root.classList.remove('show-hint');
+      if (ui.live) ui.live.textContent = 'Slide ' + (cur + 1) + ' de ' + N + ': ' + (to.dataset.title || '');
+      markOverview();
     }
 
     function setStep(s) {
@@ -151,6 +158,7 @@
     function onKey(e) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       var k = e.key;
+      if (root.classList.contains('show-overview')) { overviewKey(e); return; }
       if (/^[0-9]$/.test(k)) { gotoBuf = (gotoBuf + k).slice(-2); showGoto(); e.preventDefault(); return; }
       if (k === 'Enter' && gotoBuf) {
         var n = parseInt(gotoBuf, 10);
@@ -167,10 +175,11 @@
         case 'End': go(N - 1, maxSteps[N - 1], 1); break;
         case 'f': case 'F': toggleFullscreen(); break;
         case 'n': case 'N': root.classList.toggle('show-notes'); syncButtons(); break;
+        case 'g': case 'G': case 'o': case 'O': toggleOverview(true); break;
         case 'p': case 'P': openPresenter(); break;
         case 'b': case 'B': case '.': root.classList.toggle('is-black'); break;
         case 'h': case 'H': case '?': root.classList.toggle('show-help'); break;
-        case 'Escape': root.classList.remove('show-help', 'show-notes', 'is-black'); syncButtons(); return;
+        case 'Escape': root.classList.remove('show-help', 'show-notes', 'is-black', 'show-overview'); syncButtons(); return;
         default: return;
       }
       e.preventDefault();
@@ -188,9 +197,54 @@
       else if (a === 'fullscreen') toggleFullscreen();
       else if (a === 'notes') root.classList.toggle('show-notes');
       else if (a === 'help') root.classList.toggle('show-help');
+      else if (a === 'overview') toggleOverview(true);
       syncButtons();
       b.blur();
     });
+    var rot = document.querySelector('[data-act="dismiss-rotate"]');
+    try { if (sessionStorage.getItem('radiofm-rotate-ok')) root.classList.add('rotate-ok'); } catch (e) {}
+    if (rot) rot.addEventListener('click', function () {
+      root.classList.add('rotate-ok');
+      try { sessionStorage.setItem('radiofm-rotate-ok', '1'); } catch (e) {}
+    });
+
+    /* ---------- visão geral com miniaturas ---------- */
+    var ov = document.querySelector('.overview'), ovBody = ov.querySelector('.ov-body'), cards = [];
+    (function buildOverview() {
+      var grid = document.createElement('div');
+      grid.className = 'ov-grid';
+      slides.forEach(function (sl, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'ov-card'; b.dataset.i = i;
+        b.setAttribute('aria-label', 'Slide ' + (i + 1) + ': ' + (sl.dataset.title || ''));
+        b.innerHTML = '<div class="ov-thumb"><img alt="" loading="lazy" src="assets/miniaturas/s' + pad(i + 1) + '.jpg"></div>' +
+          '<div class="ov-meta"><b>' + pad(i + 1) + '</b><span>' + (sl.dataset.title || '') + '</span>' +
+          '<em>' + (sl.dataset.chapter || 'Abertura') + '</em></div>';
+        b.querySelector('img').addEventListener('error', function () { this.remove(); });
+        grid.appendChild(b);
+        cards[i] = b;
+      });
+      ovBody.appendChild(grid);
+      ovBody.addEventListener('click', function (e) {
+        var c = e.target.closest('.ov-card');
+        if (!c) return;
+        toggleOverview(false);
+        go(+c.dataset.i, 0);
+      });
+    })();
+    function markOverview() { cards.forEach(function (c, i) { if (c) c.classList.toggle('is-current', i === cur); }); }
+    function toggleOverview(on) {
+      root.classList.toggle('show-overview', on);
+      if (on) { markOverview(); if (cards[cur]) cards[cur].focus({ preventScroll: false }); cards[cur] && cards[cur].scrollIntoView({ block: 'nearest' }); }
+      else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    }
+    function overviewKey(e) {
+      var k = e.key, idx = cards.indexOf(document.activeElement);
+      if (k === 'Escape' || k === 'g' || k === 'G' || k === 'o' || k === 'O') { toggleOverview(false); e.preventDefault(); return; }
+      var d = (k === 'ArrowRight' || k === 'ArrowDown') ? 1 : (k === 'ArrowLeft' || k === 'ArrowUp') ? -1 : 0;
+      if (d) { var t = cards[clamp((idx < 0 ? cur : idx) + d, 0, N - 1)]; if (t) t.focus(); e.preventDefault(); }
+    }
+
     function syncButtons() {
       var nb = document.querySelector('[data-act="notes"]');
       nb.classList.toggle('is-on', root.classList.contains('show-notes'));
@@ -207,7 +261,23 @@
         if (x) x.call(d);
       }
     }
-    function fsChange() { root.classList.toggle('is-fullscreen', !!(document.fullscreenElement || document.webkitFullscreenElement)); }
+    var wake = null;
+    function keepAwake(on) {
+      if (!navigator.wakeLock) return;
+      if (on && !wake) {
+        navigator.wakeLock.request('screen').then(function (l) {
+          wake = l; l.addEventListener('release', function () { wake = null; });
+        }).catch(function () {});
+      } else if (!on && wake) { wake.release().catch(function () {}); wake = null; }
+    }
+    function fsChange() {
+      var fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      root.classList.toggle('is-fullscreen', fs);
+      keepAwake(fs);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && root.classList.contains('is-fullscreen')) keepAwake(true);
+    });
     document.addEventListener('fullscreenchange', fsChange);
     document.addEventListener('webkitfullscreenchange', fsChange);
 
@@ -245,7 +315,7 @@
     function openPresenter() {
       if (pw && !pw.closed) { pw.focus(); return; }
       try {
-        pw = window.open('', 'radiofm-apresentador', 'width=1000,height=700');
+        pw = window.open('', 'radiofm-apresentador', 'width=1180,height=760');
         if (!pw) { root.classList.add('show-notes'); syncButtons(); return; }
         pw.document.open();
         pw.document.write(PRESENTER_HTML);
@@ -280,12 +350,19 @@
       if (!pw || pw.closed) return;
       try {
         var d = pw.document, sl = slides[cur], nx = slides[cur + 1];
+        var thumb = function (n) { return new URL('assets/miniaturas/s' + pad(n) + '.jpg', location.href).href; };
         d.getElementById('pw-num').textContent = pad(cur + 1) + ' / ' + pad(N);
+        d.getElementById('pw-ch').textContent = sl.dataset.chapter || '';
         d.getElementById('pw-title').textContent = sl.dataset.title || '';
         d.getElementById('pw-step').textContent = maxSteps[cur] ? 'Etapa ' + step + ' de ' + maxSteps[cur] : '';
         var notes = sl.querySelector('.notes');
         d.getElementById('pw-notes').textContent = notes ? notes.textContent.trim() : '';
         d.getElementById('pw-next').textContent = nx ? pad(cur + 2) + ' · ' + (nx.dataset.title || '') : 'Fim da apresentação';
+        var ci = d.getElementById('pw-cur'), ni = d.getElementById('pw-nimg');
+        if (ci.dataset.src !== String(cur)) { ci.src = thumb(cur + 1); ci.dataset.src = String(cur); }
+        if (nx) { ni.style.visibility = 'visible'; if (ni.dataset.src !== String(cur + 1)) { ni.src = thumb(cur + 2); ni.dataset.src = String(cur + 1); } }
+        else ni.style.visibility = 'hidden';
+        d.getElementById('pw-bar').style.width = ((cur + (maxSteps[cur] ? step / (maxSteps[cur] + 1) : 0)) / (N - 1) * 100) + '%';
         tickPresenter();
       } catch (e) { /* janela fechada */ }
     }
@@ -338,26 +415,36 @@
   var PRESENTER_HTML = [
     '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Apresentador · Rádio FM</title>',
     '<style>',
-    'html,body{margin:0;height:100%;background:#060c18;color:#f2f6fc;font:16px/1.5 "Segoe UI",system-ui,sans-serif}',
-    'body{display:grid;grid-template-rows:auto 1fr auto;gap:0}',
-    'header{display:flex;align-items:baseline;gap:18px;padding:22px 28px;border-bottom:1px solid rgba(148,178,226,.2)}',
-    '#pw-num{font:600 15px Consolas,monospace;letter-spacing:.12em;color:#35d6ff}',
-    '#pw-title{font-size:26px;font-weight:600}',
-    '#pw-step{font:500 14px Consolas,monospace;color:#93ebff}',
-    '.tm{margin-left:auto;text-align:right;font:600 30px Consolas,monospace}',
-    '.tm small{display:block;font:500 12px Consolas,monospace;color:#8592a8;letter-spacing:.12em}',
-    'main{padding:26px 28px;overflow:auto}',
-    '#pw-notes{font-size:24px;line-height:1.55;margin:0;max-width:60em}',
-    'footer{display:flex;align-items:center;gap:12px;padding:16px 28px;border-top:1px solid rgba(148,178,226,.2);background:#050a14}',
-    '.nx{color:#8592a8;font-size:15px}.nx b{color:#b6c2d4;font-weight:600}',
+    '*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050a15;color:#f2f6fc;font:16px/1.5 "Segoe UI",system-ui,sans-serif}',
+    'body{display:grid;grid-template-rows:auto 1fr auto}',
+    'header{display:flex;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid rgba(148,178,226,.18);position:relative}',
+    '#pw-num{font:700 15px Consolas,monospace;letter-spacing:.1em;color:#35d6ff}',
+    '#pw-ch{font:600 12px Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8592a8}',
+    '#pw-title{font-size:22px;font-weight:600}',
+    '#pw-step{font:600 13px Consolas,monospace;color:#03131c;background:#35d6ff;border-radius:5px;padding:4px 8px}#pw-step:empty{display:none}',
+    '.tm{margin-left:auto;text-align:right;font:700 30px Consolas,monospace;line-height:1}',
+    '.tm small{display:block;margin-top:6px;font:500 12px Consolas,monospace;color:#8592a8;letter-spacing:.12em}',
+    '.bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,#2f6bff,#35d6ff);transition:width .5s}',
+    'main{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:auto 1fr;gap:18px 22px;padding:20px 24px;min-height:0}',
+    '.lbl{display:block;margin-bottom:8px;font:600 11px Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:#8592a8}',
+    '.cur{grid-row:1 / span 2}',
+    '.cur img,.nx img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#0a1324;border:1px solid rgba(148,178,226,.25)}',
+    '.cur img{border:2px solid #35d6ff}',
+    '.nx b{display:block;margin-top:8px;font-size:15px;color:#b6c2d4}',
+    '.nt{min-height:0;overflow:auto}',
+    '#pw-notes{margin:0;font-size:21px;line-height:1.55}',
+    'footer{display:flex;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid rgba(148,178,226,.18);background:#040812}',
+    'footer .k{color:#5a677d;font-size:13px}',
     'button{font:600 14px "Segoe UI",sans-serif;color:#f2f6fc;background:#101c33;border:1px solid rgba(148,178,226,.3);border-radius:8px;padding:10px 16px;cursor:pointer}',
     'button:hover{border-color:#35d6ff}.sp{margin-left:auto;display:flex;gap:8px}',
     '</style></head><body>',
-    '<header><span id="pw-num"></span><span id="pw-title"></span><span id="pw-step"></span>',
-    '<div class="tm"><span id="pw-timer">00:00</span><small>TEMPO · <span id="pw-clock"></span></small></div></header>',
-    '<main><p id="pw-notes"></p></main>',
-    '<footer><span class="nx">Próximo: <b id="pw-next"></b></span><div class="sp">',
-    '<button data-act="reset">Zerar tempo</button><button data-act="prev">&#8592; Anterior</button><button data-act="next">Próximo &#8594;</button></div></footer>',
+    '<header><span id="pw-num"></span><span id="pw-ch"></span><span id="pw-title"></span><span id="pw-step"></span>',
+    '<div class="tm"><span id="pw-timer">00:00</span><small>CRONÔMETRO · <span id="pw-clock"></span></small></div><div class="bar" id="pw-bar"></div></header>',
+    '<main><section class="cur"><span class="lbl">Agora</span><img id="pw-cur" alt=""></section>',
+    '<section class="nx"><span class="lbl">A seguir</span><img id="pw-nimg" alt=""><b id="pw-next"></b></section>',
+    '<section class="nt"><span class="lbl">Notas</span><p id="pw-notes"></p></section></main>',
+    '<footer><span class="k">Setas, espaço e Page Down funcionam nesta janela.</span><div class="sp">',
+    '<button data-act="reset">Zerar cronômetro</button><button data-act="prev">&#8592; Anterior</button><button data-act="next">Próximo &#8594;</button></div></footer>',
     '</body></html>'
   ].join('');
 })();

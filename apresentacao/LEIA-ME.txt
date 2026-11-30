@@ -12,6 +12,7 @@ TECLAS
   Voltar ............. seta esquerda, Page Up
   Ir para um slide ... digite o número e Enter
   Tela cheia ......... F
+  Visão geral ........ G (miniaturas de todos os slides)
   Notas na tela ...... N
   Janela do apresentador (notas + próximo slide + cronômetro) ... P
   Tela preta ......... B

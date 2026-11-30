@@ -1,0 +1,19 @@
+# Blueprint do Render — publica a pasta "apresentacao" como site estático (sem etapa de build).
+# Publicação com um clique:
+#   https://render.com/deploy?repo=https://github.com/JLeoBRx/Apresenta-oradiofmsian
+services:
+  - type: web
+    name: radio-fm-mec2
+    runtime: static
+    buildCommand: echo "Site estatico - nenhuma etapa de build"
+    staticPublishPath: ./apresentacao
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=86400

@@ -31,6 +31,12 @@ marcadores de anotação:
 No slide 2 a fotografia recebe apenas um leve ajuste de saturação/brilho e um degradê lateral para se
 integrar ao fundo escuro; o conteúdo da imagem não é alterado.
 
+## Imagens geradas a partir dos slides
+
+`apresentacao/assets/miniaturas/` (visão geral e janela do apresentador), `apresentacao/assets/og-capa.jpg`
+(prévia do link) e `apresentacao/assets/icone-180.png` são capturas da própria apresentação, geradas por
+`ferramentas/gerar-imagens.js`. O ícone `apresentacao/assets/icone.svg` é um desenho simples de antena.
+
 ## Fontes tipográficas
 
 Incluídas em `apresentacao/assets/fonts/` (arquivos locais, sem dependência de internet), todas sob a

@@ -93,6 +93,13 @@
 .s3-general em { font-style: normal; color: var(--cyan-2); }
 
 .s3-label { position: absolute; left: 820px; top: 262px; }
+.s3-phases { position: absolute; left: var(--px); top: 720px; width: 640px; }
+.s3-phases ol { display: grid; grid-template-columns: 3fr 2fr 1.6fr; gap: 6px; margin: 16px 0 0; padding: 0; list-style: none; }
+.s3-phases li { padding: 16px 18px 15px; border-top: 3px solid var(--cyan); background: linear-gradient(180deg, rgba(53, 214, 255, .1), rgba(53, 214, 255, .02)); border-radius: 0 0 8px 8px; }
+.s3-phases li:nth-child(2) { border-color: var(--blue-2); background: linear-gradient(180deg, rgba(93, 141, 255, .12), rgba(93, 141, 255, .02)); }
+.s3-phases li:nth-child(3) { border-color: var(--cyan-2); background: linear-gradient(180deg, rgba(147, 235, 255, .1), rgba(147, 235, 255, .02)); }
+.s3-phases b { display: block; font: 600 23px/1.1 var(--f-display); color: #fff; }
+.s3-phases span { display: block; margin-top: 7px; font: 500 13px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
 .s3-grid {
   position: absolute; left: 820px; right: var(--px); top: 300px;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
@@ -110,7 +117,7 @@
   background: linear-gradient(90deg, transparent, rgba(53, 214, 255, .55), transparent);
 }
 .s3-grid .ico { width: 58px; height: 58px; color: var(--cyan); }
-.s3-grid .n { position: absolute; top: 34px; right: 30px; font: 500 15px/1 var(--f-mono); letter-spacing: .12em; color: var(--text-4); }
+.s3-grid .n { position: absolute; top: 36px; right: 28px; font: 500 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
 .s3-grid p { margin: auto 0 0; font: 400 24px/1.38 var(--f-text); color: var(--text); }
 
 /* =========================== 04 · FM =========================== */
