@@ -1,0 +1,107 @@
+/* =====================================================================
+   RÁDIO FM · MEC 2 — versão para impressão / exportação em PDF
+   Ativada por index.html?print (ou automaticamente ao usar Imprimir).
+   Cada slide vira uma página 16:9 com todas as etapas visíveis.
+   ===================================================================== */
+@page { size: 1920px 1080px; margin: 0; }
+
+html.print-mode, .print-mode body {
+  height: auto; overflow: visible; background: #050a15;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.print-mode .viewport { position: static; overflow: visible; background: none; }
+.print-mode .stage {
+  position: static; transform: none; width: 1920px; height: auto;
+  overflow: visible; opacity: 1; transition: none; contain: none; background: none;
+}
+.print-mode .stage > .bg, .print-mode .chrome { display: none; }
+
+.print-mode .slide {
+  position: relative; inset: auto; width: 1920px; height: 1080px; overflow: hidden;
+  opacity: 1 !important; visibility: visible !important; transform: none !important;
+  isolation: isolate;
+  break-after: page; page-break-after: always; break-inside: avoid;
+  /* fundo opaco (sem transparências) para manter o PDF leve */
+  background:
+    radial-gradient(1500px 900px at 8% -10%, #0d1d3d 0%, #081226 45%, #050a15 100%);
+}
+.print-mode .slide:last-child { break-after: auto; page-break-after: auto; }
+.print-mode .slide::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 178, 226, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 178, 226, .045) 1px, transparent 1px),
+    linear-gradient(rgba(148, 178, 226, .06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 178, 226, .06) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 46%, #000 25%, transparent 100%);
+          mask-image: radial-gradient(ellipse 70% 72% at 50% 46%, #000 25%, transparent 100%);
+}
+.print-mode .s1::before, .print-mode .s15::before { opacity: .55; }
+
+/* tudo no estado final, sem animação */
+.print-mode *, .print-mode *::before, .print-mode *::after { animation: none !important; transition: none !important; }
+.print-mode .slide [data-a] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+.print-mode .pin { opacity: 1 !important; transform: translate(-50%, -50%) !important; }
+.print-mode .pin::after { display: none; }
+.print-mode .s1-antenna { opacity: 1; }
+
+/* 04 · ondas da cadeia em posição fixa */
+.print-mode .arcs i { opacity: .85; }
+.print-mode .arcs i:nth-child(1) { transform: translateX(40px); }
+.print-mode .arcs i:nth-child(2) { transform: translateX(130px); }
+.print-mode .arcs i:nth-child(3) { transform: translateX(220px); }
+.print-mode .arcs i:nth-child(4) { transform: translateX(310px); }
+
+/* 07 · todos os blocos destacados e explicados */
+.print-mode .s7 .grp { opacity: 1; }
+.print-mode .s7 .hl { stroke-dashoffset: 0; }
+.print-mode .s7-intro .hint-step { display: none; }
+.print-mode .s7-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; top: 300px; align-items: start; }
+.print-mode .s7-steps li.is-on { border-color: rgba(53, 214, 255, .45); }
+.print-mode .st-head { grid-template-columns: 46px 1fr; row-gap: 6px; padding: 18px 22px 12px; }
+.print-mode .st-head .c { grid-column: 2; justify-self: start; text-align: left; }
+.print-mode .st-in { padding: 0 24px 0 88px; }
+.print-mode .st-in p { font-size: 17px; line-height: 1.45; margin-bottom: 16px; }
+.print-mode .eq-chip { gap: 14px; margin-bottom: 16px; padding: 10px 14px; }
+.print-mode .eq-chip .eq { font-size: 20px; }
+.print-mode .eq-chip .eq-note { font-size: 13px; }
+
+/* 11 · ponteiro do dial em posição intermediária */
+.print-mode .dial .needle { transform: translateX(430px); }
+
+/* 12 · receptores visíveis com o estado final */
+.print-mode .rx, .print-mode .rx-st { opacity: 1 !important; transform: none !important; }
+.print-mode .ring { opacity: 1 !important; transform: translate(-50%, -50%) !important; }
+
+/* texto com gradiente (background-clip) gera moldura em alguns leitores de PDF: cor sólida */
+.print-mode .s1-title .w2, .print-mode .st-tested .num {
+  background: none; color: #4fdcff; -webkit-text-fill-color: #4fdcff;
+}
+
+/* 02 · fusão da foto com o fundo sem máscara (evita imagem rasterizada pesada no PDF) */
+.print-mode .s2-photo img { -webkit-mask-image: none; mask-image: none; filter: none; }
+.print-mode .s2-photo::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, #060d1b 0%, rgba(6, 13, 27, .62) 18%, rgba(6, 13, 27, .12) 42%, rgba(6, 13, 27, .08) 100%);
+}
+
+/* Sombras desfocadas, filtros e máscaras viram imagens pesadas no PDF:
+   na versão impressa ficam só os contornos vetoriais. */
+.print-mode *, .print-mode *::before, .print-mode *::after {
+  box-shadow: none !important; text-shadow: none !important; filter: none !important;
+}
+.print-mode .slide::before { -webkit-mask-image: none; mask-image: none; opacity: .55; }
+.print-mode .ph, .print-mode .s9-main, .print-mode .s10-insc img { box-shadow: 0 0 0 1px rgba(148, 178, 226, .22) !important; }
+.print-mode .s9-zoom { box-shadow: 0 0 0 2px rgba(147, 235, 255, .55) !important; }
+.print-mode .zoom-box { box-shadow: 0 0 0 9999px rgba(2, 6, 14, .28) !important; }
+.print-mode .pin { box-shadow: 0 0 0 5px rgba(53, 214, 255, .16) !important; }
+.print-mode .led { box-shadow: 0 0 0 4px rgba(53, 214, 255, .14) !important; }
+.print-mode .led-alert { box-shadow: 0 0 0 4px rgba(255, 106, 95, .14) !important; }
+
+/* Retícula de instrumento como padrão SVG vetorial (gradientes repetidos viram imagens no PDF) */
+.print-mode .slide::before {
+  opacity: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpath d='M0 48.5H240M0 96.5H240M0 144.5H240M0 192.5H240M48.5 0V240M96.5 0V240M144.5 0V240M192.5 0V240' stroke='%2394b2e2' stroke-opacity='.035' fill='none'/%3E%3Cpath d='M0 .5H240M.5 0V240' stroke='%2394b2e2' stroke-opacity='.06' fill='none'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}

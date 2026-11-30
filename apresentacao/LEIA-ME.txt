@@ -1,0 +1,25 @@
+RÁDIO FMI MEC 2 — APRESENTAÇÃO
+IFSP · Técnico em Mecatrônica · MEC 2 · SIAN · 2026
+
+COMO ABRIR
+  1. Mantenha esta pasta inteira (index.html + css, js, assets).
+  2. Dê dois cliques em index.html (Chrome ou Edge recomendados).
+  3. Pressione F para tela cheia.
+  Não precisa de internet.
+
+TECLAS
+  Avançar ............ seta direita, espaço, Page Down
+  Voltar ............. seta esquerda, Page Up
+  Ir para um slide ... digite o número e Enter
+  Tela cheia ......... F
+  Notas na tela ...... N
+  Janela do apresentador (notas + próximo slide + cronômetro) ... P
+  Tela preta ......... B
+  Atalhos ............ H
+
+  O slide 7 tem 4 etapas: cada avanço destaca um bloco do esquema.
+
+PDF
+  Pronto em: exportacao/Radio_FM_MEC2_apresentacao.pdf
+  Para gerar de novo: abra index.html?print no Chrome/Edge,
+  Ctrl+P > Salvar como PDF > Margens: Nenhuma > marcar "Gráficos de plano de fundo".
