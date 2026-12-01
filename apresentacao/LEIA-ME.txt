@@ -18,7 +18,10 @@ TECLAS
   Tela preta ......... B
   Atalhos ............ H
 
-  São 5 slides. O slide 3 tem 4 etapas: cada avanço destaca um bloco do esquema.
+  São 5 slides. Os slides 3 e 4 têm 4 etapas cada: no 3, cada avanço destaca um
+  bloco do esquema; no 4, a foto se aproxima do ponto de cada etapa da montagem.
+  Clique (ou toque) em uma foto para vê-la ampliada; qualquer tecla fecha.
+  No celular, arraste para os lados para trocar de slide.
 
 PDF
   Pronto em: exportacao/Radio_FM_MEC2_apresentacao.pdf

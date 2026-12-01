@@ -14,7 +14,7 @@ html.print-mode, .print-mode body {
   position: static; transform: none; width: 1920px; height: auto;
   overflow: visible; opacity: 1; transition: none; contain: none; background: none;
 }
-.print-mode .stage > .bg, .print-mode .chrome { display: none; }
+.print-mode .stage > .bg, .print-mode .chrome, .print-mode .tune, .print-mode .leader { display: none; }
 
 .print-mode .slide {
   position: relative; inset: auto; width: 1920px; height: 1080px; overflow: hidden;
@@ -42,7 +42,7 @@ html.print-mode, .print-mode body {
 /* tudo no estado final, sem animação */
 .print-mode *, .print-mode *::before, .print-mode *::after { animation: none !important; transition: none !important; }
 .print-mode .slide [data-a] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-.print-mode .pin { opacity: 1 !important; transform: translate(-50%, -50%) !important; }
+.print-mode .pin { opacity: 1 !important; transform: none !important; }
 .print-mode .pin::after { display: none; }
 .print-mode .s1-antenna { opacity: 1; }
 
@@ -64,7 +64,7 @@ html.print-mode, .print-mode body {
 .print-mode .eq-chip .eq-note { font-size: 13px; }
 
 /* 05 · receptores visíveis com o estado final */
-.print-mode .rx, .print-mode .rx-st { opacity: 1 !important; transform: none !important; }
+.print-mode .rx, .print-mode .rx-led { opacity: 1 !important; transform: none !important; }
 
 /* texto com gradiente (background-clip) gera moldura em alguns leitores de PDF: cor sólida */
 .print-mode .s1-title .w2, .print-mode .st-tested .num {

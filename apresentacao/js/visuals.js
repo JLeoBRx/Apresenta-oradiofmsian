@@ -56,6 +56,7 @@
         if (v.fit) v.fit();
         if (reduce) { if (v.still) v.still(); } else run(v);
       },
+      leave: function () { halt(v); },
       hidden: function () { active = false; halt(v); if (v.reset) v.reset(); },
       print: function () { if (v.fit) v.fit(); if (v.still) v.still(); }
     });
@@ -66,39 +67,34 @@
   }
 
   /* =================================================================
-     1 · ONDAS DE RÁDIO (capa e encerramento)
+     1 · ONDAS DE RÁDIO (capa)
+     Duas camadas: trilhas e pegadas de componentes num canvas estático
+     (desenhado uma vez) e, por cima, só o que se move (frentes de onda,
+     brilho e pulsos). Assim cada quadro custa pouco, mesmo em celulares.
      ================================================================= */
   function Waves(canvas) {
     var S = new Surface(canvas);
+    var base = document.createElement('canvas');
+    base.className = 'fx fx-base';
+    base.setAttribute('aria-hidden', 'true');
+    canvas.parentNode.insertBefore(base, canvas);
+    var B = new Surface(base);
     var cx = +canvas.dataset.cx, cy = +canvas.dataset.cy;
-    var closing = canvas.dataset.mode === 'closing';
-    var R = rng(closing ? 77 : 2026);
-    var layer = document.createElement('canvas'), lg = layer.getContext('2d');
+    var R = rng(2026);
     var G = 24, traces = [], pulses = [];
+    var Z = [1220, 48, 1896, 1040];
 
-    var zones = closing
-      ? [[0, 600, 300, 1080], [1620, 600, 1920, 1080]]
-      : [[1220, 48, 1896, 1040]];
-
-    function inZone(x, y) {
-      for (var i = 0; i < zones.length; i++) {
-        var z = zones[i];
-        if (x >= z[0] && x <= z[2] && y >= z[1] && y <= z[3]) return true;
-      }
-      return false;
-    }
+    function inZone(x, y) { return x >= Z[0] && x <= Z[2] && y >= Z[1] && y <= Z[3]; }
     function nearAntenna(x, y) {
-      if (closing) return false;
       var dx = x - cx, dy = y - cy;
       return (dx * dx + dy * dy < 150 * 150) || (Math.abs(dx) < 60 && y > cy && y < cy + 240);
     }
 
     (function generate() {
-      var count = closing ? 12 : 22, tries = 0;
-      while (traces.length < count && tries++ < 2000) {
-        var z = zones[Math.floor(R() * zones.length)];
-        var x = Math.round((z[0] + R() * (z[2] - z[0])) / G) * G;
-        var y = Math.round((z[1] + R() * (z[3] - z[1])) / G) * G;
+      var tries = 0;
+      while (traces.length < 22 && tries++ < 2000) {
+        var x = Math.round((Z[0] + R() * (Z[2] - Z[0])) / G) * G;
+        var y = Math.round((Z[1] + R() * (Z[3] - Z[1])) / G) * G;
         if (!inZone(x, y) || nearAntenna(x, y)) continue;
         var dir = Math.floor(R() * 8), pts = [[x, y]], ok = true, segs = 2 + Math.floor(R() * 3), len = 0;
         for (var s = 0; s < segs; s++) {
@@ -112,9 +108,8 @@
         }
         if (ok && len > 120) traces.push({ pts: pts, len: len });
       }
-      /* alguns pulsos de sinal percorrendo as trilhas mais longas */
-      traces.slice().sort(function (a, b) { return b.len - a.len; })
-        .slice(0, closing ? 3 : 6)
+      /* pulsos de sinal percorrendo as trilhas mais longas */
+      traces.slice().sort(function (a, b) { return b.len - a.len; }).slice(0, 6)
         .forEach(function (tr, i) { pulses.push({ tr: tr, off: i * 0.37, sp: 150 + 40 * (i % 3) }); });
     })();
 
@@ -143,58 +138,55 @@
       res(1300, 192); cap(1812, 276); to92(1748, 900); coil(1290, 946); res(1710, 470);
     }
 
-    function renderLayer() {
-      layer.width = S.c.width; layer.height = S.c.height;
-      lg.setTransform(S.k, 0, 0, S.k, 0, 0);
-      lg.clearRect(0, 0, S.w, S.h);
-      lg.lineCap = 'round'; lg.lineJoin = 'round';
+    function renderBase() {
+      var g = B.ctx;
+      g.clearRect(0, 0, B.w, B.h);
+      g.lineCap = 'round'; g.lineJoin = 'round';
       traces.forEach(function (tr, i) {
-        var a = closing ? 0.10 : 0.12 + (i % 3) * 0.035;
-        lg.strokeStyle = 'rgba(122,162,228,' + a + ')';
-        lg.fillStyle = 'rgba(122,162,228,' + (a + 0.06) + ')';
-        lg.lineWidth = 1.5;
-        lg.beginPath();
-        tr.pts.forEach(function (p, j) { if (j) lg.lineTo(p[0], p[1]); else lg.moveTo(p[0], p[1]); });
-        lg.stroke();
+        var a = 0.12 + (i % 3) * 0.035;
+        g.strokeStyle = 'rgba(122,162,228,' + a + ')';
+        g.fillStyle = 'rgba(122,162,228,' + (a + 0.06) + ')';
+        g.lineWidth = 1.5;
+        g.beginPath();
+        tr.pts.forEach(function (p, j) { if (j) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); });
+        g.stroke();
         var s = tr.pts[0], e = tr.pts[tr.pts.length - 1];
-        lg.fillRect(s[0] - 3.5, s[1] - 3.5, 7, 7);
-        lg.beginPath(); lg.arc(e[0], e[1], 4.5, 0, TAU); lg.stroke();
+        g.fillRect(s[0] - 3.5, s[1] - 3.5, 7, 7);
+        g.beginPath(); g.arc(e[0], e[1], 4.5, 0, TAU); g.stroke();
       });
-      if (!closing) footprints(lg);
+      footprints(g);
     }
 
-    function draw(t, intro) {
-      var g = S.ctx, w = S.w, h = S.h;
-      g.clearRect(0, 0, w, h);
+    var P = 1.15, L = 7.4, RMAX = 1680, A = 0.6;
+    function draw(t) {
+      var g = S.ctx;
+      g.clearRect(0, 0, S.w, S.h);
 
-      g.globalAlpha = intro;
-      g.drawImage(layer, 0, 0, w, h);
-      g.globalAlpha = 1;
-
-      /* brilho do ponto de emissão */
+      /* brilho do ponto de emissão, limitado à área do próprio brilho */
       var pl = 0.78 + 0.22 * Math.sin(t * 2.3);
-      var gr = g.createRadialGradient(cx, cy, 0, cx, cy, closing ? 560 : 320);
-      gr.addColorStop(0, 'rgba(53,214,255,' + (closing ? 0.14 : 0.2) * pl * intro + ')');
+      var gr = g.createRadialGradient(cx, cy, 0, cx, cy, 320);
+      gr.addColorStop(0, 'rgba(53,214,255,' + 0.2 * pl + ')');
       gr.addColorStop(1, 'rgba(53,214,255,0)');
       g.fillStyle = gr;
-      g.fillRect(0, 0, w, h);
+      g.fillRect(cx - 320, cy - 320, 640, 640);
 
       /* frentes de onda: velocidade constante, intensidade decrescente */
-      var P = closing ? 1.7 : 1.15, L = closing ? 9.5 : 7.4, Rmax = closing ? 1500 : 1680, A = closing ? 0.36 : 0.6;
       var newest = Math.floor(t / P), oldest = newest - Math.ceil(L / P);
       for (var m = newest; m >= oldest; m--) {
         if (m < 0) break;
         var age = t - m * P;
         if (age < 0 || age > L) continue;
-        var q = age / L, r = 12 + q * Rmax, a = Math.pow(1 - q, 1.6) * A * Math.min(1, age * 3);
+        var q = age / L, r = 12 + q * RMAX, a = Math.pow(1 - q, 1.6) * A * Math.min(1, age * 3);
         g.lineWidth = 1.6;
         g.strokeStyle = 'rgba(53,214,255,' + a + ')';
         g.beginPath(); g.arc(cx, cy, r, 0, TAU); g.stroke();
-        g.lineWidth = 1;
-        g.strokeStyle = 'rgba(93,141,255,' + a * 0.5 + ')';
-        g.setLineDash([3, 10]);
-        g.beginPath(); g.arc(cx, cy, r * 0.962, 0, TAU); g.stroke();
-        g.setLineDash([]);
+        if (r < 900) {                      /* anel tracejado só onde ainda é visível */
+          g.lineWidth = 1;
+          g.strokeStyle = 'rgba(93,141,255,' + a * 0.5 + ')';
+          g.setLineDash([3, 10]);
+          g.beginPath(); g.arc(cx, cy, r * 0.962, 0, TAU); g.stroke();
+          g.setLineDash([]);
+        }
       }
 
       /* pulsos percorrendo as trilhas */
@@ -202,9 +194,9 @@
         var total = p.tr.len + 420;
         var d = ((t + p.off * 10) * p.sp) % total;
         if (d > p.tr.len) return;
-        var pt = pointAt(p.tr, d), al = intro * (closing ? 0.5 : 0.85);
+        var pt = pointAt(p.tr, d);
         var rg = g.createRadialGradient(pt[0], pt[1], 0, pt[0], pt[1], 12);
-        rg.addColorStop(0, 'rgba(147,235,255,' + al + ')');
+        rg.addColorStop(0, 'rgba(147,235,255,.85)');
         rg.addColorStop(1, 'rgba(53,214,255,0)');
         g.fillStyle = rg;
         g.fillRect(pt[0] - 12, pt[1] - 12, 24, 24);
@@ -212,9 +204,9 @@
     }
 
     return {
-      fit: function () { if (S.fit()) renderLayer(); },
-      frame: function (t) { draw(t, Math.min(1, t / (closing ? 1.2 : 1.6))); },
-      still: function () { draw(closing ? 7.3 : 5.15, 1); },
+      fit: function () { S.fit(); if (B.fit()) renderBase(); },
+      frame: function (t) { draw(t); },
+      still: function () { draw(5.15); },
       reset: function () { S.ctx.clearRect(0, 0, S.w, S.h); }
     };
   }
@@ -235,8 +227,10 @@
     };
     var lastRo = -1, lastState = '';
 
-    function trace(g, lane, fn, amp, tau, L, span) {
-      var yc = lane * LANE + LANE / 2 + 14, n = Math.ceil(span * 1.6);
+    /* n: pontos por curva (curvas lentas precisam de poucos; a portadora, de mais) */
+    function trace(g, lane, fn, amp, tau, L, span, n) {
+      var yc = lane * LANE + LANE / 2 + 14;
+      n = n || 180;
       g.beginPath();
       for (var i = 0; i <= n; i++) {
         var x = L + span * i / n, u = (x - L) / span + tau, y = yc - amp * fn(u);
@@ -263,14 +257,13 @@
       g.lineWidth = 2.6; g.strokeStyle = 'rgba(242,246,252,.95)';
       var y0 = trace(g, 0, function (u) { return Math.cos(TAU * FMOD * u); }, 40, tau, L, span); g.stroke();
       /* 02 portadora */
+      var nc = Math.ceil(span * 0.8);
       g.lineWidth = 1.6; g.strokeStyle = 'rgba(182,206,240,.6)';
-      trace(g, 1, function (u) { return Math.sin(TAU * FC * u); }, 38, tau, L, span); g.stroke();
-      /* 03 portadora modulada */
-      g.save();
-      g.shadowColor = 'rgba(53,214,255,.85)'; g.shadowBlur = 10;
-      g.lineWidth = 2.1; g.strokeStyle = '#35d6ff';
-      trace(g, 2, function (u) { return Math.sin(TAU * FC * u + (DF / FMOD) * Math.sin(TAU * FMOD * u)); }, 40, tau, L, span); g.stroke();
-      g.restore();
+      trace(g, 1, function (u) { return Math.sin(TAU * FC * u); }, 38, tau, L, span, nc); g.stroke();
+      /* 03 portadora modulada: brilho feito com um traço largo e translúcido (sem shadowBlur, que é caro) */
+      trace(g, 2, function (u) { return Math.sin(TAU * FC * u + (DF / FMOD) * Math.sin(TAU * FMOD * u)); }, 40, tau, L, span, nc);
+      g.lineWidth = 8; g.strokeStyle = 'rgba(53,214,255,.13)'; g.stroke();
+      g.lineWidth = 2.1; g.strokeStyle = '#35d6ff'; g.stroke();
 
       /* 04 frequência instantânea */
       var y3 = 3 * LANE + LANE / 2 + 14, A3 = 40;
@@ -370,47 +363,204 @@
   }
 
   /* =================================================================
-     4 · MONTAGEM
+     4 · CADEIA DO SINAL (slide 2)
+     Um pulso percorre a cadeia e acende cada etapa; a linha do
+     osciloscópio ligada à etapa acende junto. Passar o mouse, focar
+     ou tocar numa etapa destaca a etapa e a linha correspondente.
+     ================================================================= */
+  function Chain(slide) {
+    var wrap = slide.querySelector('.p2-chain');
+    if (!wrap) return null;
+    var lis = wrap.querySelectorAll('.chain li'), pulse = wrap.querySelector('.chain-pulso');
+    var bands = slide.querySelectorAll('.lane-bands i'), labels = slide.querySelectorAll('.lane-labels span');
+    var xs = [], hot = -1, sel = -1, pass = -1;
+    var DELAY = 1.3, TRAVEL = 4.8, PERIOD = 6.6;
+
+    function measure() { xs = []; each(lis, function (li) { xs.push(li.offsetLeft + li.offsetWidth / 2); }); }
+    function lanesOf(i) { return i < 0 ? [] : (lis[i].getAttribute('data-lanes') || '').split(' ').map(Number); }
+    function paint() {
+      var focus = hot >= 0 ? hot : sel >= 0 ? sel : pass, ln = lanesOf(focus);
+      each(lis, function (li, i) {
+        li.classList.toggle('is-hot', i === hot || i === sel);
+        li.classList.toggle('is-pass', i === pass && hot < 0 && sel < 0);
+      });
+      each(bands, function (b, i) { b.classList.toggle('is-hot', ln.indexOf(i) >= 0); });
+      each(labels, function (l, i) { l.classList.toggle('is-hot', ln.indexOf(i) >= 0); });
+    }
+    each(lis, function (li, i) {
+      li.addEventListener('mouseenter', function () { hot = i; paint(); });
+      li.addEventListener('mouseleave', function () { if (hot === i) hot = -1; paint(); });
+      li.addEventListener('focus', function () { hot = i; paint(); });
+      li.addEventListener('blur', function () { if (hot === i) hot = -1; paint(); });
+      li.addEventListener('click', function () { sel = sel === i ? -1 : i; paint(); });
+    });
+
+    return {
+      fit: measure,
+      frame: function (t) {
+        if (!xs.length) measure();
+        var tt = t - DELAY;
+        if (tt < 0) { pulse.style.opacity = 0; return; }
+        var ph = tt % PERIOD, q = Math.min(1, ph / TRAVEL);
+        var x = xs[0] + (xs[xs.length - 1] - xs[0]) * q;
+        var op = Math.min(1, ph / 0.25);
+        /* depois da antena o pulso esmaece: trecho previsto, não confirmado nos testes */
+        if (x > xs[3]) op *= 1 - 0.55 * Math.min(1, (x - xs[3]) / (xs[5] - xs[3]));
+        if (ph > TRAVEL) op *= Math.max(0, 1 - (ph - TRAVEL) / 0.45);
+        pulse.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+        pulse.style.opacity = op.toFixed(3);
+        var np = -1;
+        if (ph < TRAVEL + 0.2) for (var k = 0; k < xs.length; k++) if (Math.abs(x - xs[k]) < 70) np = k;
+        if (np !== pass) { pass = np; paint(); }
+      },
+      still: function () { pass = -1; paint(); pulse.style.opacity = 0; },
+      reset: function () { pass = hot = sel = -1; paint(); pulse.style.opacity = 0; pulse.style.transform = ''; }
+    };
+  }
+
+  /* =================================================================
+     5 · LINHA DE LIGAÇÃO ENTRE MARCADOR E TEXTO
+     As coordenadas são medidas em relação ao próprio SVG da linha
+     (que acompanha o slide), então a linha fica certa mesmo durante
+     a entrada do slide e durante o zoom da foto.
+     ================================================================= */
+  function Leader(slide) {
+    var svg = slide.querySelector('svg.leader');
+    if (!svg) return null;
+    var path = svg.querySelector('.ld-path'), end = svg.querySelector('.ld-end');
+    var cur = null, raf = 0;
+    function geom() {
+      var o = svg.getBoundingClientRect(), k = o.width / 1920 || 1;
+      var a = cur[0].getBoundingClientRect(), b = cur[1].getBoundingClientRect();
+      var ax = (a.left + a.width / 2 - o.left) / k, ay = (a.top + a.height / 2 - o.top) / k, r = a.width / 2 / k + 6;
+      var x2 = (b.left - o.left) / k - 10, y2 = (b.top + b.height / 2 - o.top) / k;
+      var x1 = ax + r, y1 = ay, dx = Math.max(40, x2 - x1);
+      path.setAttribute('d', 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+        'C' + (x1 + dx * 0.45).toFixed(1) + ' ' + y1.toFixed(1) + ' ' + (x2 - dx * 0.45).toFixed(1) + ' ' + y2.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1));
+      end.setAttribute('cx', x2.toFixed(1)); end.setAttribute('cy', y2.toFixed(1));
+    }
+    return {
+      show: function (pin, target) {
+        var same = cur && cur[0] === pin && cur[1] === target;
+        cur = [pin, target];
+        geom();
+        svg.classList.add('is-on');
+        if (!same) { svg.classList.remove('is-draw'); void svg.getBoundingClientRect(); svg.classList.add('is-draw'); }
+      },
+      hide: function () { cur = null; cancelAnimationFrame(raf); svg.classList.remove('is-on', 'is-draw'); },
+      /* continua medindo enquanto o slide entra ou a foto se aproxima */
+      follow: function (ms) {
+        var until = performance.now() + ms;
+        cancelAnimationFrame(raf);
+        (function f() { if (cur) geom(); if (cur && performance.now() < until) raf = requestAnimationFrame(f); })();
+      }
+    };
+  }
+
+  /* Marcadores da foto e itens da lista destacados juntos (data-pin) */
+  function PinSync(slide, opts) {
+    opts = opts || {};
+    var L = Leader(slide), hot = null, sel = null;
+    var all = slide.querySelectorAll('[data-pin]');
+    function q(tag, n) { return slide.querySelector(tag + '[data-pin="' + n + '"]'); }
+    function paint() {
+      var mark = hot != null ? hot : sel;
+      each(all, function (el) { el.classList.toggle('is-hot', mark != null && el.getAttribute('data-pin') === mark); });
+      var act = opts.active ? opts.active() : null;
+      var show = mark != null && (!opts.canLead || opts.canLead(mark)) ? mark : act;
+      var pin = show != null && q('.pin', show), li = show != null && q('li', show);
+      if (L) { if (pin && li) L.show(pin, li.querySelector('.n') || li); else L.hide(); }
+    }
+    each(all, function (el) {
+      var n = el.getAttribute('data-pin');
+      el.addEventListener('mouseenter', function () { hot = n; paint(); });
+      el.addEventListener('mouseleave', function () { if (hot === n) hot = null; paint(); });
+      if (el.tagName === 'BUTTON') {
+        el.addEventListener('focus', function () { hot = n; paint(); });
+        el.addEventListener('blur', function () { if (hot === n) hot = null; paint(); });
+      }
+      el.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (opts.onClick) opts.onClick(n); else { sel = sel === n ? null : n; paint(); }
+        if (el.blur) el.blur();
+      });
+    });
+    return {
+      paint: paint, leader: L,
+      reset: function () { hot = sel = null; each(all, function (el) { el.classList.remove('is-hot'); }); if (L) L.hide(); }
+    };
+  }
+
+  /* =================================================================
+     6 · MONTAGEM DOS SLIDES
      ================================================================= */
   wavePaths();
 
   each(document.querySelectorAll('canvas[data-fx="waves"]'), function (c) { bind(c.closest('.slide'), Waves(c)); });
 
-  var s4 = document.getElementById('fm');
-  if (s4) bind(s4, FMScope(s4.querySelector('canvas[data-fx="fm"]'), s4));
-
-  var s12 = document.getElementById('resultados');
-  if (s12) {
-    receivers(s12);
-    var cnt = s12.querySelector('[data-count]');
-    if (cnt) bind(s12, Counter(cnt));
+  var s2 = document.getElementById('fm');
+  if (s2) {
+    bind(s2, FMScope(s2.querySelector('canvas[data-fx="fm"]'), s2));
+    var chain = Chain(s2);
+    if (chain) bind(s2, chain);
   }
 
-  /* Esquema: blocos clicáveis sincronizados com os passos */
-  var s7 = document.getElementById('esquema');
-  if (s7) {
-    var items = s7.querySelectorAll('.s7-steps li');
-    each(s7.querySelectorAll('.st-head'), function (b) {
-      b.addEventListener('click', function () {
-        var n = +b.parentNode.getAttribute('data-s');
-        Deck.setStep(s7, +s7.dataset.at === n ? 0 : n);
-        b.blur();
-      });
+  /* Esquema: números sobre a imagem e blocos da lista sincronizados com os passos */
+  var s3 = document.getElementById('esquema');
+  if (s3) {
+    var items = s3.querySelectorAll('.s7-steps li'), spins = s3.querySelectorAll('.schem .pin');
+    var peek = function (n) { if (n) s3.dataset.peek = n; else delete s3.dataset.peek; };
+    var toggle = function (n) { Deck.setStep(s3, +s3.dataset.at === n ? 0 : n); };
+    each(items, function (li) {
+      var n = +li.getAttribute('data-s');
+      li.querySelector('.st-head').addEventListener('click', function (e) { toggle(n); peek(0); e.currentTarget.blur(); });
+      li.addEventListener('mouseenter', function () { peek(n); });
+      li.addEventListener('mouseleave', function () { peek(0); });
+    });
+    each(spins, function (pin) {
+      var n = +pin.getAttribute('data-s');
+      pin.addEventListener('click', function (e) { e.stopPropagation(); toggle(n); peek(0); pin.blur(); });
+      pin.addEventListener('mouseenter', function () { peek(n); });
+      pin.addEventListener('mouseleave', function () { peek(0); });
     });
     Deck.register('esquema', {
-      step: function (sl, s) { each(items, function (li) { li.classList.toggle('is-on', +li.getAttribute('data-s') === s); }); },
+      step: function (sl, st) {
+        each(items, function (li) { li.classList.toggle('is-on', +li.getAttribute('data-s') === st); });
+        each(spins, function (p) { p.classList.toggle('is-on', +p.getAttribute('data-s') === st); });
+      },
+      leave: function () { peek(0); },
       print: function () { each(items, function (li) { li.classList.add('is-on'); }); }
     });
   }
 
-  /* Montagem física: legenda e marcadores destacados juntos */
-  var s9 = document.getElementById('montagem');
-  if (s9) {
-    var hot = function (n, on) { each(s9.querySelectorAll('[data-pin="' + n + '"]'), function (el) { el.classList.toggle('is-hot', on); }); };
-    each(s9.querySelectorAll('[data-pin]'), function (el) {
-      el.addEventListener('mouseenter', function () { hot(el.getAttribute('data-pin'), true); });
-      el.addEventListener('mouseleave', function () { hot(el.getAttribute('data-pin'), false); });
-      if (el.tagName === 'BUTTON') el.addEventListener('click', function () { el.blur(); });
+  /* Montagem: cada etapa aproxima a foto do ponto marcado e liga o número à explicação */
+  var s4 = document.getElementById('montagem');
+  if (s4) {
+    var at4 = function () { return +s4.dataset.at || 0; };
+    var sync4 = PinSync(s4, {
+      active: function () { return at4() > 0 ? String(at4()) : null; },
+      canLead: function (n) { return !at4() || +n === at4(); },
+      onClick: function (n) { Deck.setStep(s4, at4() === +n ? 0 : +n); }
     });
+    Deck.register('montagem', {
+      step: function (sl, st) {
+        each(s4.querySelectorAll('[data-pin]'), function (el) { el.classList.toggle('is-on', +el.getAttribute('data-pin') === st); });
+        sync4.paint();
+        if (sync4.leader) sync4.leader.follow(1500);
+      },
+      enter: function () { if (sync4.leader) sync4.leader.follow(1300); },
+      leave: function () { sync4.reset(); },
+      print: function () { each(s4.querySelectorAll('[data-pin]'), function (el) { el.classList.remove('is-on'); }); }
+    });
+  }
+
+  /* Resultados: contador, receptores e pontos a examinar na foto da placa */
+  var s5 = document.getElementById('resultados');
+  if (s5) {
+    receivers(s5);
+    var cnt = s5.querySelector('[data-count]');
+    if (cnt) bind(s5, Counter(cnt));
+    var sync5 = PinSync(s5, {});
+    Deck.register('resultados', { leave: function () { sync5.reset(); } });
   }
 })();

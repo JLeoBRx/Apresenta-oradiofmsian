@@ -67,7 +67,11 @@ Também há botões de **anterior / próximo / visão geral / notas / atalhos / 
 direito (aparecem ao mover o mouse) e uma **barra de progresso segmentada** na borda inferior. O rodapé de cada
 slide mostra o capítulo (Projeto, Circuito, Montagem e testes, Resultados). Em tela cheia, a apresentação pede ao sistema para **não apagar a tela** durante a exposição.
 
-No **celular**, deslize para os lados para trocar de slide; na vertical aparece a sugestão de girar o aparelho.
+No **celular**, arraste para os lados: o slide acompanha o dedo e avança (ou volta) ao soltar; na vertical
+aparece a sugestão de girar o aparelho.
+
+**Clique (ou toque) em qualquer foto** para abri-la ampliada, na versão original do relatório; qualquer tecla
+ou um novo clique fecha a foto.
 
 ### Janela do apresentador (projetor + notebook)
 
@@ -80,10 +84,17 @@ Com o projetor em modo **estender tela**:
 
 Se o navegador bloquear a janela (pop-up), libere pop-ups para o arquivo ou use **N** para ver as notas na própria tela.
 
-### Slide com etapas
+### Slides com etapas e marcadores
 
-O **slide 3 (O circuito)** tem 4 etapas: cada avanço destaca um bloco do esquema original
-(entrada de áudio → polarização → oscilador → saída e alimentação). Também é possível clicar em cada bloco.
+- **Slide 3 (O circuito)** — 4 etapas: cada avanço destaca um bloco do esquema original
+  (entrada de áudio → polarização → oscilador → saída e alimentação). Os números sobre o esquema também
+  são clicáveis, e passar o mouse num número ou num bloco mostra uma prévia do destaque.
+- **Slide 4 (Montagem e testes)** — 4 etapas: a cada avanço a foto se aproxima do ponto da etapa e uma
+  linha liga o número da foto à explicação (placa e ligações → soldas → caixa → antena pela tampa).
+- **Slide 2** — passar o mouse (ou tocar) numa etapa da cadeia do sinal acende a linha correspondente do
+  osciloscópio; o pulso que percorre a cadeia faz o mesmo sozinho.
+- **Slide 5** — passar o mouse (ou tocar) num ponto da lista liga o item ao local correspondente na foto
+  da placa (soldas, transistor, componentes, bobina).
 
 ---
 
@@ -121,8 +132,8 @@ apresentacao/
 │   ├── slides.css             ← composição dos 5 slides
 │   └── print.css              ← versão para impressão / PDF
 ├── js/
-│   ├── deck.js                ← navegação, etapas, tela cheia, notas, janela do apresentador
-│   └── visuals.js             ← animações (ondas de RF, osciloscópio FM, receptores)
+│   ├── deck.js                ← navegação, etapas, toque, fotos ampliadas, tela cheia, notas, apresentador
+│   └── visuals.js             ← animações e interações (ondas, osciloscópio, cadeia, marcadores, receptores)
 ├── assets/
 │   ├── fonts/                 ← Space Grotesk, Inter e JetBrains Mono (licença SIL OFL, inclusas)
 │   ├── miniaturas/            ← miniaturas dos slides (visão geral e janela do apresentador)
@@ -145,10 +156,10 @@ docs/
 | # | Slide | Conteúdo e destaque visual |
 | --- | --- | --- |
 | 1 | Capa | Título, IFSP · MEC 2 · SIAN · 2026 e integrantes; ondas de rádio saindo de uma antena |
-| 2 | Projeto e funcionamento | Proposta, objetivo e teste; osciloscópio animado de FM e cadeia microfone → oscilador BC547 → antena → receptor (fluxo previsto, recepção não confirmada) |
-| 3 | O circuito | Imagem original do esquema com destaques em 4 etapas e valores do esquema (não medidos) |
-| 4 | Montagem e testes | Foto real com marcadores, etapas da montagem, caixa e antena pela tampa; procedimento de teste e o que não foi registrado |
-| 5 | Resultados e conclusão | 10 rádios testados · 0 captaram o sinal; hipóteses (nenhuma comprovada); aprendizados, frase final e integrantes |
+| 2 | Projeto e funcionamento | Proposta, objetivo e teste; osciloscópio animado de FM e cadeia microfone → oscilador BC547 → antena → receptor sincronizada com o gráfico (fluxo previsto, recepção não confirmada) |
+| 3 | O circuito | Imagem original do esquema com números clicáveis e destaques em 4 etapas; valores do esquema (não medidos) |
+| 4 | Montagem e testes | Foto real com marcadores; a cada etapa a foto se aproxima do ponto marcado; caixa e antena pela tampa; procedimento de teste e o que não foi registrado |
+| 5 | Resultados e conclusão | 10 rádios testados · 0 captaram o sinal; foto da placa com os pontos a examinar (hipóteses do relatório, nenhuma comprovada); aprendizados, frase final e integrantes |
 
 ---
 
@@ -160,7 +171,9 @@ docs/
   **não medidos na montagem**.
 - **Não** são informadas frequência de operação nem tensão usada nos testes, porque não foram registradas.
 - O resultado é apresentado como foi obtido: **10 rádios testados, nenhum captou o sinal**. A causa
-  **não foi identificada**; os pontos do slide 5 são hipóteses para diagnóstico posterior.
+  **não foi identificada**; os pontos do slide 5 são os que o relatório indica para um diagnóstico posterior
+  (seção 7) — hipóteses, nenhuma comprovada. Na foto da placa, os números só mostram **onde** ficam as soldas,
+  o transistor, os componentes e a bobina; não indicam defeito.
 - **Divergência encontrada:** a imagem do esquema indica **470 Ω** para o resistor de emissor, enquanto a
   Tabela 1 do relatório registra **4,7 kΩ**. A apresentação usa o valor da imagem e mostra a divergência
   na etapa de polarização (slide 3) e como item de verificação (slide 5).

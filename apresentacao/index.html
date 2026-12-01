@@ -74,6 +74,7 @@
     <symbol id="u-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
     <symbol id="u-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
     <symbol id="u-rotate" viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="30" rx="3"/><path d="M21 31h6"/><path d="M8 38a18 18 0 0 0 26 4"/><path d="M34 42l-1-5 5 .5"/></symbol>
+    <symbol id="u-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="u-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></symbol>
   </defs>
 </svg>
@@ -81,6 +82,7 @@
 <div class="viewport">
 <main class="stage">
   <div class="bg" aria-hidden="true"><div class="bg-grid"></div><div class="bg-glow"></div></div>
+  <div class="tune" aria-hidden="true"></div>
 
   <!-- ======================================================
        01 · CAPA
@@ -134,6 +136,7 @@
     </div>
 
     <div class="scope p2-scope" data-a="fade" style="--d:2">
+      <div class="lane-bands" aria-hidden="true"><i style="--l:0"></i><i style="--l:1"></i><i style="--l:2"></i><i style="--l:3"></i></div>
       <canvas class="fx" data-fx="fm"></canvas>
       <div class="lane-labels">
         <span style="--l:0"><b>01</b> Sinal de áudio · <i class="nc">m(t)</i></span>
@@ -146,28 +149,29 @@
 
     <div class="p2-chain" data-a="up" style="--d:7">
       <ol class="chain">
-        <li><span class="node"><svg class="ico"><use href="#i-mic"/></svg></span><b>Microfone</b><small>capta o som</small></li>
-        <li><span class="node"><svg class="ico"><use href="#i-signal"/></svg></span><b>Sinal elétrico</b><small>áudio na base do transistor</small></li>
-        <li class="core"><span class="node"><svg class="ico"><use href="#i-osc"/></svg></span><b>Oscilador · BC547</b><small>gera a portadora modulada</small></li>
-        <li><span class="node"><svg class="ico"><use href="#i-antenna"/></svg></span><b>Antena</b><small>irradia o sinal</small></li>
-        <li class="exp"><span class="node"><svg class="ico"><use href="#i-waves"/></svg></span><b>Ondas EM</b><small>propagação</small></li>
-        <li class="exp"><span class="node"><svg class="ico"><use href="#i-radio"/></svg></span><b>Receptor FM</b><small>sintonizado na mesma frequência</small></li>
+        <li data-lanes="0" tabindex="0"><span class="node"><svg class="ico"><use href="#i-mic"/></svg></span><b>Microfone</b><small>capta o som</small></li>
+        <li data-lanes="0" tabindex="0"><span class="node"><svg class="ico"><use href="#i-signal"/></svg></span><b>Sinal elétrico</b><small>áudio na base do transistor</small></li>
+        <li class="core" data-lanes="1 2" tabindex="0"><span class="node"><svg class="ico"><use href="#i-osc"/></svg></span><b>Oscilador · BC547</b><small>gera a portadora modulada</small></li>
+        <li data-lanes="2" tabindex="0"><span class="node"><svg class="ico"><use href="#i-antenna"/></svg></span><b>Antena</b><small>irradia o sinal</small></li>
+        <li class="exp" data-lanes="2" tabindex="0"><span class="node"><svg class="ico"><use href="#i-waves"/></svg></span><b>Ondas EM</b><small>propagação</small></li>
+        <li class="exp" data-lanes="3" tabindex="0"><span class="node"><svg class="ico"><use href="#i-radio"/></svg></span><b>Receptor FM</b><small>sintonizado na mesma frequência</small></li>
       </ol>
       <span class="chain-pulso" aria-hidden="true"></span>
       <p class="chain-nota"><span class="led led-alert"></span>Fluxo previsto pelo esquema. Nos testes, a recepção <strong>não foi confirmada</strong>.</p>
     </div>
 
     <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
-    <aside class="notes">Apresentar a proposta: montar um transmissor FM a partir do esquema “Simple FM Transmitter”. No gráfico, mostrar que em FM o áudio muda o espaçamento dos ciclos da portadora, não a altura da onda (o gráfico está fora de escala). Na faixa de baixo, percorrer a cadeia do microfone ao receptor e lembrar que é o funcionamento previsto: nos testes a recepção não foi confirmada.</aside>
+    <aside class="notes">Apresentar a proposta: montar um transmissor FM a partir do esquema “Simple FM Transmitter”. No gráfico, mostrar que em FM o áudio muda o espaçamento dos ciclos da portadora, não a altura da onda (o gráfico está fora de escala). Na faixa de baixo, percorrer a cadeia do microfone ao receptor: o pulso acende cada etapa e a linha correspondente do gráfico (passar o mouse em uma etapa também destaca a linha). Lembrar que é o funcionamento previsto: nos testes a recepção não foi confirmada.</aside>
   </section>
 
   <!-- ======================================================
        03 · O CIRCUITO: ESQUEMA E COMPONENTES (passos de destaque)
        ====================================================== -->
   <section class="slide s7" id="esquema" data-chapter="Circuito" data-title="O circuito" data-steps="4">
-    <figure class="s7-doc" data-a="fade" style="--d:1">
+    <figure class="s7-doc" data-a="fade" style="--d:1" data-full="assets/img/originais/fig1-esquema-referencia.jpg" data-cap="FIG. 1 · Esquema eletrônico utilizado como referência para o transmissor FM">
       <div class="doc-bar"><span>FIG. 1 · Esquema de referência</span><span>Imagem original</span></div>
       <div class="schem">
+        <div class="schem-box">
         <svg viewBox="0 0 691 1235" role="img" aria-label="Esquema eletrônico de referência Simple FM transmitter, com destaques por etapa">
           <defs>
             <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -181,24 +185,25 @@
           <g class="grp" data-g="1">
             <image href="assets/img/originais/fig1-esquema-referencia.jpg" width="691" height="1235" clip-path="url(#cg1)"/>
             <rect class="hl" pathLength="100" x="100" y="180" width="190" height="122" rx="10"/><rect class="hl" pathLength="100" x="420" y="262" width="140" height="64" rx="10"/><rect class="hl" pathLength="100" x="298" y="350" width="100" height="90" rx="10"/>
-            <g class="badge" transform="translate(100 180)"><circle r="22"/><text y="8">1</text></g>
           </g>
           <g class="grp" data-g="2">
             <image href="assets/img/originais/fig1-esquema-referencia.jpg" width="691" height="1235" clip-path="url(#cg2)"/>
             <rect class="hl" pathLength="100" x="124" y="448" width="144" height="72" rx="10"/><rect class="hl" pathLength="100" x="420" y="448" width="140" height="72" rx="10"/><rect class="hl" pathLength="100" x="150" y="550" width="100" height="100" rx="10"/><rect class="hl" pathLength="100" x="120" y="680" width="158" height="84" rx="10"/>
-            <g class="badge" transform="translate(124 448)"><circle r="22"/><text y="8">2</text></g>
           </g>
           <g class="grp" data-g="3">
             <image href="assets/img/originais/fig1-esquema-referencia.jpg" width="691" height="1235" clip-path="url(#cg3)"/>
             <rect class="hl" pathLength="100" x="276" y="652" width="144" height="222" rx="10"/><rect class="hl" pathLength="100" x="455" y="588" width="104" height="132" rx="10"/><rect class="hl" pathLength="100" x="292" y="872" width="102" height="100" rx="10"/>
-            <g class="badge" transform="translate(276 652)"><circle r="22"/><text y="8">3</text></g>
           </g>
           <g class="grp" data-g="4">
             <image href="assets/img/originais/fig1-esquema-referencia.jpg" width="691" height="1235" clip-path="url(#cg4)"/>
             <rect class="hl" pathLength="100" x="424" y="742" width="124" height="336" rx="10"/><rect class="hl" pathLength="100" x="294" y="1022" width="100" height="94" rx="10"/><rect class="hl" pathLength="100" x="60" y="1148" width="92" height="46" rx="10"/><rect class="hl" pathLength="100" x="492" y="1146" width="148" height="48" rx="10"/>
-            <g class="badge" transform="translate(548 742)"><circle r="22"/><text y="8">4</text></g>
           </g>
         </svg>
+        <button type="button" class="pin" data-s="1" style="--x:14.47%;--y:14.57%;--d:4" aria-label="Destacar o bloco 1: entrada de áudio">1</button>
+        <button type="button" class="pin" data-s="2" style="--x:17.95%;--y:36.28%;--d:5" aria-label="Destacar o bloco 2: polarização">2</button>
+        <button type="button" class="pin" data-s="3" style="--x:39.94%;--y:52.79%;--d:6" aria-label="Destacar o bloco 3: oscilador">3</button>
+        <button type="button" class="pin" data-s="4" style="--x:79.31%;--y:60.08%;--d:7" aria-label="Destacar o bloco 4: saída e alimentação">4</button>
+        </div>
       </div>
       <figcaption>Diagrama fornecido para orientar o estudo e a montagem.</figcaption>
     </figure>
@@ -207,7 +212,7 @@
       <div class="kicker" data-a="fade"><b>03</b><span class="rule"></span>O circuito</div>
       <h2 class="title" data-a="up" style="--d:1">Esquema e componentes</h2>
     </header>
-    <p class="s7-intro" data-a="up" style="--d:2">Valores do esquema de referência, <b>não medidos na montagem</b>. <span class="hint-step">Avance para destacar cada bloco.</span></p>
+    <p class="s7-intro" data-a="up" style="--d:2">Valores do esquema de referência, <b>não medidos na montagem</b>. <span class="hint-step">Avance ou toque nos números.</span></p>
 
     <ol class="s7-steps" data-a="up" style="--d:3">
       <li data-s="1">
@@ -233,19 +238,21 @@
     <p class="s7-fidelity" data-a="fade" style="--d:5"><span class="led"></span>Ligações conforme a imagem original — nenhuma conexão foi redesenhada.</p>
 
     <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
-    <aside class="notes">Usar as setas para destacar os quatro blocos no esquema original (também dá para clicar em cada bloco). Todos os valores são do esquema de referência, não medidos. O bloco 3 é o centro do circuito: bobina e capacitâncias definem a frequência, o capacitor de 10 pF realimenta o oscilador e o transistor mantém a oscilação; o áudio na base desloca a frequência, que é a modulação. Citar a divergência do resistor de emissor (470 Ω no esquema, 4,7 kΩ na tabela). Observação: no desenho, o BC547 aparece com os terminais para cima (E-B-C da esquerda para a direita, face plana à frente).</aside>
+    <aside class="notes">Usar as setas para destacar os quatro blocos no esquema original (também dá para clicar nos números sobre o esquema ou em cada bloco da lista; passar o mouse mostra uma prévia). Todos os valores são do esquema de referência, não medidos. O bloco 3 é o centro do circuito: bobina e capacitâncias definem a frequência, o capacitor de 10 pF realimenta o oscilador e o transistor mantém a oscilação; o áudio na base desloca a frequência, que é a modulação. Citar a divergência do resistor de emissor (470 Ω no esquema, 4,7 kΩ na tabela). Observação: no desenho, o BC547 aparece com os terminais para cima (E-B-C da esquerda para a direita, face plana à frente).</aside>
   </section>
 
   <!-- ======================================================
        04 · MONTAGEM E TESTES
        ====================================================== -->
-  <section class="slide p4" id="montagem" data-chapter="Montagem e testes" data-title="Montagem e testes">
-    <figure class="p4-main" data-a="fade" style="--d:0">
-      <img src="assets/img/montagem-geral-recorte.jpg" alt="Montagem do transmissor dentro da caixa, com a tampa ao lado e o fio da antena passando por ela">
-      <button type="button" class="pin" data-pin="1" style="--x:31.7%;--y:73.9%;--d:5">1</button>
-      <button type="button" class="pin" data-pin="2" style="--x:43.9%;--y:40.1%;--d:6">2</button>
-      <button type="button" class="pin" data-pin="3" style="--x:8.6%;--y:54%;--d:7">3</button>
-      <button type="button" class="pin" data-pin="4" style="--x:88.6%;--y:36.7%;--d:8">4</button>
+  <section class="slide p4" id="montagem" data-chapter="Montagem e testes" data-title="Montagem e testes" data-steps="4">
+    <figure class="p4-main" data-a="fade" style="--d:0" data-full="assets/img/originais/fig2-montagem-geral.jpg" data-cap="FIG. 2 · Vista geral da montagem eletrônica acomodada na caixa">
+      <div class="p4-zoom">
+        <img src="assets/img/montagem-geral-recorte.jpg" alt="Montagem do transmissor dentro da caixa, com a tampa ao lado e o fio da antena passando por ela">
+        <button type="button" class="pin" data-pin="1" style="--x:31.7%;--y:73.9%;--d:3" aria-label="Etapa 1: posicionamento e interligações">1</button>
+        <button type="button" class="pin" data-pin="2" style="--x:43.9%;--y:40.1%;--d:4" aria-label="Etapa 2: soldagem">2</button>
+        <button type="button" class="pin" data-pin="3" style="--x:8.6%;--y:54%;--d:5" aria-label="Etapa 3: caixa de acomodação">3</button>
+        <button type="button" class="pin" data-pin="4" style="--x:88.6%;--y:36.7%;--d:6" aria-label="Etapa 4: antena externa">4</button>
+      </div>
       <figcaption><b>FIG. 2</b> Montagem acomodada na caixa</figcaption>
     </figure>
 
@@ -262,11 +269,11 @@
     </ol>
 
     <div class="p4-fotos">
-      <figure class="ph" data-a="scale" style="--d:5">
+      <figure class="ph" data-a="scale" style="--d:5" data-full="assets/img/originais/fig5-caixa-estrutura.jpg" data-cap="FIG. 5 · Estrutura externa e tampa da caixa de acomodação">
         <img src="assets/img/caixa-estrutura-faixa.jpg" alt="Caixa preta aberta com a inscrição Rádio-FM na lateral">
         <figcaption><b>FIG. 5</b> Caixa e inscrição</figcaption>
       </figure>
-      <figure class="ph" data-a="scale" style="--d:6">
+      <figure class="ph" data-a="scale" style="--d:6" data-full="assets/img/originais/fig4-tampa-antena.jpg" data-cap="FIG. 4 · Parte externa da caixa e passagem do fio utilizado como antena">
         <img src="assets/img/tampa-antena-quadrado.jpg" alt="Tampa da caixa com o fio de cobre da antena passando por um furo">
         <figcaption><b>FIG. 4</b> Antena pela tampa</figcaption>
       </figure>
@@ -278,8 +285,10 @@
       <p class="nr">Não registrado: tensão de alimentação aplicada, frequência gerada e medições elétricas.</p>
     </div>
 
+    <svg class="leader" viewBox="0 0 1920 1080" aria-hidden="true"><path class="ld-path" pathLength="1"/><circle class="ld-end" r="5"/></svg>
+
     <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
-    <aside class="notes">Mostrar a montagem real: os números na foto seguem as etapas à direita (placa, soldas, caixa e antena pela tampa). Depois explicar o teste: dez rádios FM da sala, com busca pela sintonia em cada um. Deixar claro o que não foi registrado: a tensão aplicada, a frequência gerada e medições com instrumentos.</aside>
+    <aside class="notes">Mostrar a montagem real: a cada avanço, a foto se aproxima do ponto da etapa (1 placa e ligações, 2 soldas, 3 caixa, 4 antena pela tampa) e a linha liga o número à explicação. Clicar em uma foto abre a imagem original ampliada. Depois explicar o teste: dez rádios FM da sala, com busca pela sintonia em cada um. Deixar claro o que não foi registrado: a tensão aplicada, a frequência gerada e medições com instrumentos.</aside>
   </section>
 
   <!-- ======================================================
@@ -291,44 +300,50 @@
       <h2 class="title" data-a="up" style="--d:1">Resultados e conclusão</h2>
     </header>
 
-    <div class="p5-stats">
-      <div class="stat st-tested" data-a="up" style="--d:2"><span class="num" data-count="10">10</span><span class="cap">Rádios<br>testados</span></div>
-      <div class="stat-rule" data-a="line" style="--d:3"></div>
+    <div class="p5-res">
+      <div class="stat st-tested" data-a="up" style="--d:2"><span class="num" data-count="10">10</span><span class="cap">Rádios FM<br>testados</span></div>
+      <div class="p5-rx" data-a="fade" style="--d:3">
+        <div class="rx-grid">
+          <!-- 10 receptores gerados por JS a partir do modelo abaixo -->
+        </div>
+        <template id="rx-tpl">
+          <div class="rx">
+            <svg viewBox="0 0 120 86" aria-hidden="true">
+              <path class="ant" d="M26 20 82 5"/>
+              <rect class="body" x="6" y="20" width="108" height="62" rx="9"/>
+              <circle class="spk" cx="34" cy="51" r="16"/><circle class="spk" cx="34" cy="51" r="7"/>
+              <rect class="win" x="60" y="34" width="44" height="17" rx="3"/>
+              <path class="tk" d="M66 46v-4M72 46v-3M78 46v-4M84 46v-3M90 46v-4M96 46v-3"/>
+              <line class="ndl" x1="64" y1="36" x2="64" y2="49"/>
+              <path class="flat" d="M60 66h44"/>
+            </svg>
+            <div class="rx-meta"><b class="rx-id">RX 01</b><i class="rx-led" title="Sem recepção"></i></div>
+          </div>
+        </template>
+      </div>
       <div class="stat st-zero" data-a="up" style="--d:4"><span class="num">0</span><span class="cap">Captaram<br>o sinal</span></div>
+      <p class="p5-estado" data-a="up" style="--d:5">Transmissão de áudio não confirmada; frequência de operação não identificada.</p>
     </div>
 
-    <div class="p5-rx" data-a="fade" style="--d:3">
-      <div class="rx-grid">
-        <!-- 10 receptores gerados por JS a partir do modelo abaixo -->
-      </div>
-      <template id="rx-tpl">
-        <div class="rx">
-          <svg viewBox="0 0 120 86" aria-hidden="true">
-            <path class="ant" d="M26 20 82 5"/>
-            <rect class="body" x="6" y="20" width="108" height="62" rx="9"/>
-            <circle class="spk" cx="34" cy="51" r="16"/><circle class="spk" cx="34" cy="51" r="7"/>
-            <rect class="win" x="60" y="34" width="44" height="17" rx="3"/>
-            <path class="tk" d="M66 46v-4M72 46v-3M78 46v-4M84 46v-3M90 46v-4M96 46v-3"/>
-            <line class="ndl" x1="64" y1="36" x2="64" y2="49"/>
-            <path class="flat" d="M60 66h44"/>
-          </svg>
-          <div class="rx-meta"><b class="rx-id">RX 01</b><span class="rx-st"><i></i>Sem recepção</span></div>
-        </div>
-      </template>
-    </div>
-    <p class="p5-estado" data-a="up" style="--d:6">Transmissão de áudio não confirmada; frequência de operação não identificada.</p>
+    <figure class="ph p5-foto" data-a="scale" style="--d:3" data-full="assets/img/originais/fig3-detalhe-placa.jpg" data-cap="FIG. 3 · Detalhe da placa e das conexões soldadas entre os componentes">
+      <img src="assets/img/placa-detalhe-recorte.jpg" alt="Detalhe da placa: pontos de solda, resistores, capacitores, o transistor e parte da bobina de fio de cobre">
+      <button type="button" class="pin" data-pin="1" style="--x:11.1%;--y:48.4%;--d:6" aria-label="Ponto 1: soldas e ligações">1</button>
+      <button type="button" class="pin" data-pin="2" style="--x:54.8%;--y:52.8%;--d:7" aria-label="Ponto 2: transistor">2</button>
+      <button type="button" class="pin" data-pin="3" style="--x:16.8%;--y:18.3%;--d:8" aria-label="Ponto 3: componentes">3</button>
+      <button type="button" class="pin" data-pin="5" style="--x:94%;--y:73.8%;--d:9" aria-label="Ponto 5: bobina">5</button>
+      <figcaption><b>FIG. 3</b> Detalhe da placa</figcaption>
+    </figure>
 
     <div class="p5-hip" data-a="up" style="--d:4">
       <div class="h-topo"><span class="label">Causa da falha</span><b>Não identificada</b></div>
-      <p>Pontos para um diagnóstico posterior — <strong>hipóteses, nenhuma comprovada</strong>:</p>
+      <p>O que examinar em um diagnóstico posterior — <strong>hipóteses, nenhuma comprovada</strong>:</p>
       <ol>
-        <li>Continuidade das conexões e soldagens</li>
-        <li>Identificação e polarização do transistor</li>
-        <li>Valores dos componentes — ex.: 470 Ω no esquema, 4,7 kΩ na tabela</li>
-        <li>Tensão de alimentação</li>
-        <li>Montagem da bobina</li>
-        <li>Funcionamento do oscilador</li>
-        <li>Frequência efetivamente gerada</li>
+        <li data-pin="1"><span class="n">1</span><span class="tx">Soldas e continuidade das ligações</span></li>
+        <li data-pin="2"><span class="n">2</span><span class="tx">Posição dos terminais do transistor</span></li>
+        <li data-pin="3"><span class="n">3</span><span class="tx">Valores dos componentes<small>ex.: 470 Ω no esquema × 4,7 kΩ na tabela do relatório</small></span></li>
+        <li class="sem-foto"><span class="n">4</span><span class="tx">Tensão de alimentação<small>não registrada nos testes</small></span></li>
+        <li data-pin="5"><span class="n">5</span><span class="tx">Montagem da bobina</span></li>
+        <li class="sem-foto"><span class="n">6</span><span class="tx">Frequência gerada pelo oscilador<small>verificar com instrumentos adequados se está na faixa dos rádios FM</small></span></li>
       </ol>
     </div>
 
@@ -338,8 +353,10 @@
       <p class="equipe">Pedro Henrique · Matheus Agabio · Lucas Godoy · Leonardo Henck <span>IFSP · MEC 2 · SIAN · 2026</span></p>
     </div>
 
+    <svg class="leader" viewBox="0 0 1920 1080" aria-hidden="true"><path class="ld-path" pathLength="1"/><circle class="ld-end" r="5"/></svg>
+
     <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
-    <aside class="notes">Dar o resultado de forma direta: dez rádios testados, nenhum captou o sinal. A causa não foi identificada; os sete pontos são hipóteses para um diagnóstico posterior, nenhuma comprovada (exemplo concreto: o resistor de emissor aparece como 470 Ω no esquema e 4,7 kΩ na tabela do relatório). Fechar com os aprendizados, ler a frase final e agradecer.</aside>
+    <aside class="notes">Dar o resultado de forma direta: dez rádios testados, nenhum captou o sinal. A causa não foi identificada. Os seis pontos são os que o relatório indica para um diagnóstico posterior — hipóteses, nenhuma comprovada; na foto da placa, os números mostram onde ficam as soldas, o transistor, os componentes e a bobina (passar o mouse ou tocar em um item liga o número à foto). Exemplo concreto: o resistor de emissor aparece como 470 Ω no esquema e 4,7 kΩ na tabela. Fechar com os aprendizados, ler a frase final e agradecer.</aside>
   </section>
 
 </main>
@@ -360,7 +377,7 @@
     <button class="btn" data-act="help" title="Atalhos (H)" aria-label="Atalhos de teclado"><svg><use href="#u-help"/></svg></button>
     <button class="btn" data-act="fullscreen" title="Tela cheia (F)" aria-label="Tela cheia"><svg class="ic-full"><use href="#u-full"/></svg><svg class="ic-exit"><use href="#u-exit"/></svg></button>
   </nav>
-  <div class="start-hint">Use <kbd>→</kbd> ou <kbd>espaço</kbd> para avançar · <kbd>F</kbd> tela cheia · <kbd>G</kbd> visão geral</div>
+  <div class="start-hint"><span class="sh-keys">Use <kbd>→</kbd> ou <kbd>espaço</kbd> para avançar · <kbd>F</kbd> tela cheia · <kbd>G</kbd> visão geral</span><span class="sh-touch">Deslize para avançar · toque nas fotos para ampliar</span></div>
   <div class="notes-panel" role="region" aria-label="Notas do apresentador"><div class="np-head"><span class="np-title"></span><span class="np-hint">N para fechar · P abre a janela do apresentador</span></div><p class="np-body"></p></div>
   <div class="help-panel" role="dialog" aria-label="Atalhos de teclado">
     <h3>Atalhos</h3>
@@ -375,6 +392,7 @@
       <div><dt><kbd>P</kbd></dt><dd>Janela do apresentador</dd></div>
       <div><dt><kbd>B</kbd> <kbd>.</kbd></dt><dd>Tela preta</dd></div>
       <div><dt><kbd>H</kbd> <kbd>?</kbd></dt><dd>Mostrar / ocultar atalhos</dd></div>
+      <div><dt>clique na foto</dt><dd>Ver a foto original ampliada</dd></div>
     </dl>
     <p>Versão para PDF: abra <code>index.html?print</code> e use Imprimir › Salvar como PDF.</p>
     <a class="dl" href="exportacao/Radio_FM_MEC2_apresentacao.pdf" download><svg><use href="#u-download"/></svg>Baixar a apresentação em PDF</a>
@@ -391,6 +409,11 @@
     <svg class="ico"><use href="#u-rotate"/></svg>
     <p><b>Gire o celular</b> para ver a apresentação na horizontal.</p>
     <button type="button" data-act="dismiss-rotate">Continuar assim</button>
+  </div>
+  <div class="lightbox" role="dialog" aria-label="Foto ampliada" aria-hidden="true">
+    <img class="lb-img" alt="">
+    <p class="lb-cap"></p>
+    <button type="button" class="lb-close" aria-label="Fechar a foto ampliada"><svg><use href="#u-close"/></svg></button>
   </div>
   <div class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div class="goto" aria-hidden="true"></div>
