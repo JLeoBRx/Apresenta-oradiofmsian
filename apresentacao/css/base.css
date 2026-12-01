@@ -1,35 +1,7 @@
 /* =====================================================================
    RÁDIO FM · MEC 2 — base visual
-   Tipografia local, tokens, palco 16:9, transições e interface.
+   Tokens, palco 16:9, transições e interface (fontes em css/fonts.css).
    ===================================================================== */
-
-/* ---------- Fontes (arquivos locais, licença SIL OFL) ---------- */
-@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: block;
-  src: url(../assets/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Space Grotesk"; font-style: normal; font-weight: 300 700; font-display: block;
-  src: url(../assets/fonts/space-grotesk-latin-ext-wght-normal.woff2) format("woff2");
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: block;
-  src: url(../assets/fonts/inter-latin-wght-normal.woff2) format("woff2");
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: block;
-  src: url(../assets/fonts/inter-latin-ext-wght-normal.woff2) format("woff2");
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: block;
-  src: url(../assets/fonts/inter-greek-wght-normal.woff2) format("woff2");
-  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
-
-@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: block;
-  src: url(../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: block;
-  src: url(../assets/fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2");
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: block;
-  src: url(../assets/fonts/jetbrains-mono-greek-wght-normal.woff2) format("woff2");
-  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF; }
 
 /* ---------- Tokens ---------- */
 :root {
@@ -159,6 +131,8 @@ sub, sup { line-height: 0; }
 .slide [data-a="scale"] { transform: scale(.955); }
 .slide [data-a="line"]  { transform: scaleX(0); transform-origin: left center; }
 .slide [data-a="wipe"]  { opacity: 1; transform: none; clip-path: inset(-30% 100% -30% -3%); }
+/* "rise": o título sobe por trás de uma linha invisível (máscara que acompanha o movimento) */
+.slide [data-a="rise"]  { opacity: 1; transform: translate3d(0, 105%, 0); clip-path: inset(-25% -4% 105% -4%); }
 
 .slide.is-active [data-a] {
   opacity: 1; transform: none;
@@ -168,6 +142,10 @@ sub, sup { line-height: 0; }
     clip-path 1.4s var(--ease-out) var(--delay);
 }
 .slide.is-active [data-a="wipe"] { clip-path: inset(-30% -3% -30% -3%); }
+.slide.is-active [data-a="rise"] {
+  clip-path: inset(-25% -4% -25% -4%);
+  transition: transform 1.05s var(--ease-out) var(--delay), clip-path 1.05s var(--ease-out) var(--delay);
+}
 .slide.is-leaving [data-a] { opacity: 1; transform: none; clip-path: none; transition: none; }
 
 /* ---------- Elementos comuns ---------- */
@@ -181,7 +159,10 @@ sub, sup { line-height: 0; }
 .kicker .rule {
   position: relative; width: 64px; height: 1px;
   background: linear-gradient(90deg, var(--cyan), rgba(53, 214, 255, .15));
+  transform: scaleX(0); transform-origin: left center;
 }
+.slide.is-active .kicker .rule { transform: scaleX(1); transition: transform .9s var(--ease-out) .42s; }
+.slide.is-leaving .kicker .rule { transform: scaleX(1); }
 .kicker .rule::before, .kicker .rule::after {
   content: ""; position: absolute; top: -3px; width: 1px; height: 7px; background: var(--cyan);
 }
@@ -536,6 +517,28 @@ kbd {
 .lb-close:hover, .lb-close:focus-visible { border-color: var(--cyan); outline: none; }
 
 .blackout { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .45s var(--ease); }
+
+/* Aviso rápido (por exemplo, quando o navegador bloqueia a janela do apresentador) */
+.toast {
+  position: absolute; left: 50%; bottom: 78px; z-index: 8; max-width: min(760px, calc(100vw - 32px));
+  padding: 13px 18px; border-radius: 12px;
+  background: rgba(6, 12, 24, .97); border: 1px solid rgba(53, 214, 255, .45);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .9);
+  font: 500 15px/1.45 var(--f-text); color: var(--text); text-align: center;
+  opacity: 0; transform: translate(-50%, 12px); pointer-events: none;
+  transition: opacity .3s var(--ease), transform .3s var(--ease);
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast a { color: var(--cyan-2); font-weight: 600; }
+
+/* Prévia ao vivo usada pelo modo apresentador: sem interface e sem animação */
+.is-preview .chrome, .is-preview .tune, .is-preview .leader { display: none !important; }
+.is-preview *, .is-preview *::before, .is-preview *::after { transition: none !important; animation: none !important; }
+.is-preview .slide [data-a] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+.is-preview .pin { opacity: 1 !important; transform: none !important; }
+.is-preview .rx, .is-preview .rx-led { opacity: 1 !important; transform: none !important; }
+.is-preview .s1 .fx { opacity: 1 !important; }
+.is-preview .kicker .rule { transform: none !important; }
 .is-black .blackout { opacity: 1; pointer-events: auto; }
 
 .hide-cursor, .hide-cursor * { cursor: none !important; }

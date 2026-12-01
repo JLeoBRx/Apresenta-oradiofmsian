@@ -14,7 +14,9 @@ TECLAS
   Tela cheia ......... F
   Visão geral ........ G (miniaturas de todos os slides)
   Notas na tela ...... N
-  Janela do apresentador (notas + próximo slide + cronômetro) ... P
+  Modo apresentador (roteiro de falas, prévias, cronômetro) ... P
+    abre presenter.html em outra janela, ligada à projeção;
+    no celular, abre o roteiro na mesma aba (modo consulta)
   Tela preta ......... B
   Atalhos ............ H
 

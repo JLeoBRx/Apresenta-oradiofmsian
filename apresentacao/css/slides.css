@@ -26,9 +26,13 @@
   font: 700 240px/.84 var(--f-display); letter-spacing: -.048em; color: #fff;
 }
 .s1-title .w2 {
-  background: linear-gradient(100deg, #b5f1ff 0%, var(--cyan) 38%, var(--blue-2) 100%);
+  /* o mesmo degradê nas duas pontas, com uma faixa clara no meio que passa uma vez sobre o texto */
+  background: linear-gradient(100deg, #b5f1ff 0%, var(--cyan) 14.6%, var(--blue-2) 38.5%, #f2fdff 50%, #b5f1ff 61.5%, var(--cyan) 76.1%, var(--blue-2) 100%);
+  background-size: 260% 100%; background-position: 0% 50%;
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+.s1.is-active .s1-title .w2 { animation: fmSweep 2.4s cubic-bezier(.45, .05, .25, 1) 1.5s 1 both; }
+@keyframes fmSweep { from { background-position: 100% 50%; } to { background-position: 0% 50%; } }
 .s1-sub { margin: 40px 0 0; font: 400 42px/1.2 var(--f-text); letter-spacing: -.012em; color: var(--text-2); }
 .s1-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
 
@@ -64,7 +68,7 @@
 .scope {
   border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden;
   background: linear-gradient(180deg, rgba(9, 18, 36, .92), rgba(4, 10, 22, .92));
-  box-shadow: inset 0 0 90px rgba(47, 107, 255, .07), 0 50px 100px -50px rgba(0, 0, 0, .9);
+  box-shadow: inset 0 0 90px rgba(47, 107, 255, .07), inset 0 1px 0 rgba(255, 255, 255, .05), 0 50px 100px -50px rgba(0, 0, 0, .9);
 }
 .p2-scope { position: absolute; left: 676px; top: 236px; width: 1140px; height: 560px; }
 /* faixa que acende a linha do gráfico ligada à etapa da cadeia */
@@ -178,6 +182,7 @@
 }
 .s7-steps li {
   border: 1px solid var(--line); border-radius: 12px; background: rgba(9, 18, 36, .45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045);
   transition: border-color .45s var(--ease), background .45s var(--ease);
 }
 .st-head {
@@ -253,7 +258,7 @@
 .p4-fotos .ph:hover img { transform: scale(1.05); }
 .p4-fotos .ph figcaption { padding: 34px 16px 12px; font-size: 13px; }
 .p4-fotos .ph::after { inset: 8px; }
-.p4-teste { position: absolute; left: 1000px; right: var(--px); top: 840px; padding: 16px 20px 18px; border-radius: 12px; border: 1px dashed rgba(148, 178, 226, .35); }
+.p4-teste { position: absolute; left: 1000px; right: var(--px); top: 840px; padding: 16px 20px 18px; border-radius: 12px; border: 1px dashed rgba(148, 178, 226, .35); background: linear-gradient(180deg, rgba(53, 214, 255, .04), rgba(53, 214, 255, 0)); }
 .p4-teste .label { color: var(--cyan); }
 .p4-teste p { margin: 8px 0 0; font: 400 18px/1.4 var(--f-text); color: var(--text-2); }
 .p4-teste p b { color: #fff; font-weight: 600; }
@@ -297,7 +302,8 @@
 .p5-foto figcaption { padding: 46px 20px 16px; font-size: 13px; }
 
 .p5-hip { position: absolute; left: 1136px; right: var(--px); top: 236px; height: 536px; padding: 24px 26px; border-radius: 14px;
-  border: 1px solid rgba(255, 106, 95, .35); background: linear-gradient(90deg, rgba(255, 106, 95, .08), rgba(255, 106, 95, .01)); }
+  border: 1px solid rgba(255, 106, 95, .35); background: linear-gradient(90deg, rgba(255, 106, 95, .08), rgba(255, 106, 95, .01));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
 .h-topo { display: flex; align-items: baseline; gap: 18px; }
 .h-topo .label { color: var(--alert); }
 .h-topo b { font: 600 34px/1 var(--f-display); color: #fff; letter-spacing: -.01em; }
@@ -317,7 +323,8 @@
 .p5-fim { position: absolute; left: var(--px); right: var(--px); top: 800px; padding: 22px 30px; border-radius: 14px;
   display: grid; grid-template-columns: 440px 1fr; column-gap: 40px; align-items: center;
   border: 1px solid rgba(53, 214, 255, .3);
-  background: radial-gradient(700px 260px at 100% 0%, rgba(53, 214, 255, .1), transparent 70%), rgba(8, 16, 32, .72); }
+  background: radial-gradient(700px 260px at 100% 0%, rgba(53, 214, 255, .1), transparent 70%), rgba(8, 16, 32, .72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 40px 80px -50px rgba(0, 0, 0, .9); }
 .p5-fim .aprendi { grid-row: 1 / span 2; margin: 0; padding-right: 36px; border-right: 1px solid var(--line-2); font: 400 18px/1.45 var(--f-text); color: var(--text-2); }
 .p5-fim .aprendi b { color: var(--cyan-2); font-weight: 600; }
 .p5-fim blockquote { margin: 0; }

@@ -1,7 +1,8 @@
 /* =====================================================================
    RÁDIO FM · MEC 2 — motor da apresentação
    Navegação (teclado, botões, toque), passos internos, progresso,
-   tela cheia, notas, janela do apresentador e modo de impressão.
+   tela cheia, notas, fotos ampliadas, modo de impressão e conexão com
+   o modo apresentador (presenter.html), que fica em outra janela.
    Sem dependências externas; funciona abrindo o arquivo localmente.
    ===================================================================== */
 (function () {
@@ -10,11 +11,15 @@
   var W = 1920, H = 1080;
   var root = document.documentElement;
   var PRINT = root.classList.contains('print-mode');
+  /* prévia usada nas miniaturas do modo apresentador: sem interface, sem animação */
+  var PREVIEW = /[?&#]preview\b/.test(location.search + location.hash);
+  if (PREVIEW) root.classList.add('is-preview');
   var hooks = {};
   var listeners = {};
 
   var Deck = window.Deck = {
     isPrint: PRINT,
+    isPreview: PREVIEW,
     scale: 1,
     /* visuals.js registra comportamentos por slide: enter, leave, hidden, step, print */
     register: function (id, h) { hooks[id] = hooks[id] || []; hooks[id].push(h); },
@@ -143,8 +148,8 @@
       ui.npTitle.textContent = pad(cur + 1) + ' · ' + (sl.dataset.title || '');
       ui.npBody.textContent = notes ? notes.textContent.trim() : '';
       var h = '#' + (cur + 1) + (step ? '.' + step : '');
-      if (location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) { /* file:// em alguns navegadores */ } }
-      syncPresenter();
+      if (!PREVIEW && location.hash !== h) { try { history.replaceState(null, '', h); } catch (e) { /* file:// em alguns navegadores */ } }
+      broadcast();
     }
 
     Deck.next = next;
@@ -209,6 +214,7 @@
       else if (a === 'notes') root.classList.toggle('show-notes');
       else if (a === 'help') root.classList.toggle('show-help');
       else if (a === 'overview') toggleOverview(true);
+      else if (a === 'presenter') openPresenter();
       syncButtons();
       b.blur();
     });
@@ -410,61 +416,78 @@
       });
     }
 
-    /* ---------- janela do apresentador ---------- */
-    var pw = null, pwStart = 0, pwTimer = null;
-    function openPresenter() {
-      if (pw && !pw.closed) { pw.focus(); return; }
-      try {
-        pw = window.open('', 'radiofm-apresentador', 'width=1180,height=760');
-        if (!pw) { root.classList.add('show-notes'); syncButtons(); return; }
-        pw.document.open();
-        pw.document.write(PRESENTER_HTML);
-        pw.document.close();
-        pw.document.addEventListener('keydown', onKey);
-        pw.document.addEventListener('click', function (e) {
-          var b = e.target.closest('[data-act]');
-          if (!b) return;
-          if (b.dataset.act === 'next') next();
-          if (b.dataset.act === 'prev') prev();
-          if (b.dataset.act === 'reset') pwStart = Date.now();
-        });
-        pwStart = Date.now();
-        clearInterval(pwTimer);
-        pwTimer = setInterval(tickPresenter, 500);
-        syncPresenter();
-      } catch (err) {
-        pw = null;
-        root.classList.add('show-notes');
-        syncButtons();
+    /* ---------- modo apresentador (presenter.html, em outra janela) ----------
+       Mesmo funcionamento da apresentação "Guerra do Paraguai": a projeção
+       informa o slide e a etapa; o apresentador manda avançar, voltar, ir
+       para um slide ou abrir a foto ampliada. A projeção nunca mostra notas. */
+    var bc = null, presenterWin = null, seen = [], seq = 0;
+    if (!PREVIEW) { try { bc = 'BroadcastChannel' in window ? new BroadcastChannel('rf-apresentacao') : null; } catch (e) { bc = null; } }
+    function send(msg) {
+      msg.rf = 1;
+      msg.mid = 'd' + Date.now().toString(36) + (seq++) + Math.random().toString(36).slice(2, 6);
+      if (bc) { try { bc.postMessage(msg); } catch (e) { /* canal fechado */ } }
+      if (presenterWin && !presenterWin.closed) { try { presenterWin.postMessage(msg, '*'); } catch (e) { /* janela fechada */ } }
+    }
+    function broadcast() {
+      if (PREVIEW || cur < 0) return;
+      var sl = slides[cur];
+      send({ type: 'state', index: cur, step: step, steps: maxSteps[cur], total: N, id: sl.id, title: sl.dataset.title || '' });
+    }
+    function onCommand(d) {
+      if (!d || !d.rf) return;
+      if (d.mid) { if (seen.indexOf(d.mid) > -1) return; seen.push(d.mid); if (seen.length > 60) seen.shift(); }
+      if (d.type === 'hello') { broadcast(); return; }
+      if (d.type !== 'cmd') return;
+      if (d.action === 'closephoto') { closeLightbox(); return; }
+      if (d.action === 'photo') {
+        var fig = slides[cur].querySelector('[data-full]');
+        if (fig) { if (root.classList.contains('show-lightbox')) closeLightbox(); else openLightbox(fig); }
+        return;
       }
+      if (root.classList.contains('show-lightbox')) closeLightbox();
+      root.classList.remove('show-overview', 'show-help');
+      if (d.action === 'next') next();
+      else if (d.action === 'prev') prev();
+      else if (d.action === 'goto') {
+        var to = clamp(d.index | 0, 0, N - 1), st = typeof d.step === 'number' ? clamp(d.step, 0, maxSteps[to]) : 0;
+        if (to !== cur) go(to, st); else setStep(st);
+      }
+      else if (d.action === 'step') setStep(clamp(d.step | 0, 0, maxSteps[cur]));
+      broadcast();
     }
-    function tickPresenter() {
-      if (!pw || pw.closed) { clearInterval(pwTimer); return; }
-      var s = Math.floor((Date.now() - pwStart) / 1000);
-      var el = pw.document.getElementById('pw-timer');
-      if (el) el.textContent = pad(Math.floor(s / 60)) + ':' + pad(s % 60);
-      var ck = pw.document.getElementById('pw-clock');
-      if (ck) { var d = new Date(); ck.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+    if (bc) bc.onmessage = function (e) { onCommand(e.data); };
+    window.addEventListener('message', function (e) { if (presenterWin && e.source === presenterWin) onCommand(e.data); });
+
+    var toastEl = document.querySelector('.toast'), toastT;
+    function toast(html, ms) {
+      if (!toastEl) return;
+      toastEl.innerHTML = html;
+      toastEl.classList.add('is-on');
+      clearTimeout(toastT);
+      toastT = setTimeout(function () { toastEl.classList.remove('is-on'); }, ms || 4000);
     }
-    function syncPresenter() {
-      if (!pw || pw.closed) return;
-      try {
-        var d = pw.document, sl = slides[cur], nx = slides[cur + 1];
-        var thumb = function (n) { return new URL('assets/miniaturas/s' + pad(n) + '.jpg', location.href).href; };
-        d.getElementById('pw-num').textContent = pad(cur + 1) + ' / ' + pad(N);
-        d.getElementById('pw-ch').textContent = sl.dataset.chapter || '';
-        d.getElementById('pw-title').textContent = sl.dataset.title || '';
-        d.getElementById('pw-step').textContent = maxSteps[cur] ? 'Etapa ' + step + ' de ' + maxSteps[cur] : '';
-        var notes = sl.querySelector('.notes');
-        d.getElementById('pw-notes').textContent = notes ? notes.textContent.trim() : '';
-        d.getElementById('pw-next').textContent = nx ? pad(cur + 2) + ' · ' + (nx.dataset.title || '') : 'Fim da apresentação';
-        var ci = d.getElementById('pw-cur'), ni = d.getElementById('pw-nimg');
-        if (ci.dataset.src !== String(cur)) { ci.src = thumb(cur + 1); ci.dataset.src = String(cur); }
-        if (nx) { ni.style.visibility = 'visible'; if (ni.dataset.src !== String(cur + 1)) { ni.src = thumb(cur + 2); ni.dataset.src = String(cur + 1); } }
-        else ni.style.visibility = 'hidden';
-        d.getElementById('pw-bar').style.width = ((cur + (maxSteps[cur] ? step / (maxSteps[cur] + 1) : 0)) / (N - 1) * 100) + '%';
-        tickPresenter();
-      } catch (e) { /* janela fechada */ }
+    function presenterUrl() {
+      return 'presenter.html#' + slides[cur].id + (step ? '/' + step : '');
+    }
+    function openPresenter() {
+      /* celular e tablet: o roteiro abre nesta mesma aba (modo consulta) e volta para o mesmo slide e etapa */
+      if (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) { location.href = presenterUrl(); return; }
+      if (presenterWin && !presenterWin.closed) { try { presenterWin.focus(); } catch (e) { /* ignora */ } return; }
+      try { presenterWin = window.open(presenterUrl(), 'rf-presenter', 'width=1360,height=860'); } catch (e) { presenterWin = null; }
+      if (!presenterWin) toast('O navegador bloqueou a nova janela. <a href="' + presenterUrl() + '" target="_blank" rel="noopener">Abrir o modo apresentador em outra aba</a> ou <a href="' + presenterUrl() + '">nesta aba</a>.', 9000);
+      else { toast('Modo apresentador aberto em outra janela: arraste-a para a tela do notebook.', 5000); setTimeout(broadcast, 900); }
+    }
+    Deck.openPresenter = openPresenter;
+    if (!PREVIEW) { try { localStorage.setItem('rf-deck-url', JSON.stringify(location.href.split('#')[0])); } catch (e) { /* sem armazenamento */ } }
+
+    /* prévia: mostra o slide e a etapa pedidos pela janela do apresentador */
+    if (PREVIEW) {
+      window.addEventListener('message', function (e) {
+        var d = e.data || {};
+        if (e.source !== window.parent || d.type !== 'rf-show' || typeof d.index !== 'number') return;
+        var to = clamp(d.index, 0, N - 1);
+        go(to, clamp(d.step | 0, 0, maxSteps[to]));
+      });
     }
 
     /* ---------- impressão a partir do modo normal ---------- */
@@ -512,39 +535,4 @@
     });
   }
 
-  var PRESENTER_HTML = [
-    '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Apresentador · Rádio FM</title>',
-    '<style>',
-    '*{box-sizing:border-box}html,body{margin:0;height:100%;background:#050a15;color:#f2f6fc;font:16px/1.5 "Segoe UI",system-ui,sans-serif}',
-    'body{display:grid;grid-template-rows:auto 1fr auto}',
-    'header{display:flex;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid rgba(148,178,226,.18);position:relative}',
-    '#pw-num{font:700 15px Consolas,monospace;letter-spacing:.1em;color:#35d6ff}',
-    '#pw-ch{font:600 12px Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:#8592a8}',
-    '#pw-title{font-size:22px;font-weight:600}',
-    '#pw-step{font:600 13px Consolas,monospace;color:#03131c;background:#35d6ff;border-radius:5px;padding:4px 8px}#pw-step:empty{display:none}',
-    '.tm{margin-left:auto;text-align:right;font:700 30px Consolas,monospace;line-height:1}',
-    '.tm small{display:block;margin-top:6px;font:500 12px Consolas,monospace;color:#8592a8;letter-spacing:.12em}',
-    '.bar{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,#2f6bff,#35d6ff);transition:width .5s}',
-    'main{display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:auto 1fr;gap:18px 22px;padding:20px 24px;min-height:0}',
-    '.lbl{display:block;margin-bottom:8px;font:600 11px Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:#8592a8}',
-    '.cur{grid-row:1 / span 2}',
-    '.cur img,.nx img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#0a1324;border:1px solid rgba(148,178,226,.25)}',
-    '.cur img{border:2px solid #35d6ff}',
-    '.nx b{display:block;margin-top:8px;font-size:15px;color:#b6c2d4}',
-    '.nt{min-height:0;overflow:auto}',
-    '#pw-notes{margin:0;font-size:21px;line-height:1.55}',
-    'footer{display:flex;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid rgba(148,178,226,.18);background:#040812}',
-    'footer .k{color:#5a677d;font-size:13px}',
-    'button{font:600 14px "Segoe UI",sans-serif;color:#f2f6fc;background:#101c33;border:1px solid rgba(148,178,226,.3);border-radius:8px;padding:10px 16px;cursor:pointer}',
-    'button:hover{border-color:#35d6ff}.sp{margin-left:auto;display:flex;gap:8px}',
-    '</style></head><body>',
-    '<header><span id="pw-num"></span><span id="pw-ch"></span><span id="pw-title"></span><span id="pw-step"></span>',
-    '<div class="tm"><span id="pw-timer">00:00</span><small>CRONÔMETRO · <span id="pw-clock"></span></small></div><div class="bar" id="pw-bar"></div></header>',
-    '<main><section class="cur"><span class="lbl">Agora</span><img id="pw-cur" alt=""></section>',
-    '<section class="nx"><span class="lbl">A seguir</span><img id="pw-nimg" alt=""><b id="pw-next"></b></section>',
-    '<section class="nt"><span class="lbl">Notas</span><p id="pw-notes"></p></section></main>',
-    '<footer><span class="k">Setas, espaço e Page Down funcionam nesta janela.</span><div class="sp">',
-    '<button data-act="reset">Zerar cronômetro</button><button data-act="prev">&#8592; Anterior</button><button data-act="next">Próximo &#8594;</button></div></footer>',
-    '</body></html>'
-  ].join('');
 })();

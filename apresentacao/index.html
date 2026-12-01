@@ -23,8 +23,11 @@
   (function () {
     var q = location.search + location.hash;
     if (/[?&#]print\b/.test(q)) document.documentElement.classList.add('print-mode');
+    /* Prévia usada pelo modo apresentador (presenter.html) */
+    if (/[?&#]preview\b/.test(q)) document.documentElement.classList.add('is-preview');
   })();
 </script>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/slides.css">
 <link rel="stylesheet" href="css/print.css">
@@ -74,6 +77,7 @@
     <symbol id="u-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></symbol>
     <symbol id="u-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
     <symbol id="u-rotate" viewBox="0 0 48 48"><rect x="15" y="6" width="18" height="30" rx="3"/><path d="M21 31h6"/><path d="M8 38a18 18 0 0 0 26 4"/><path d="M34 42l-1-5 5 .5"/></symbol>
+    <symbol id="u-presenter" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20h10M12 16v4M6.5 8.5h6.5M6.5 11.5h4"/><circle cx="16.8" cy="10" r="1.7"/></symbol>
     <symbol id="u-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
     <symbol id="u-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></symbol>
   </defs>
@@ -122,7 +126,7 @@
   <section class="slide p2" id="fm" data-chapter="Projeto" data-title="Projeto e funcionamento">
     <header class="head">
       <div class="kicker" data-a="fade"><b>02</b><span class="rule"></span>Projeto e funcionamento</div>
-      <h2 class="title" data-a="up" style="--d:1">Um transmissor FM experimental</h2>
+      <h2 class="title" data-a="rise" style="--d:1">Um transmissor FM experimental</h2>
     </header>
 
     <div class="p2-side">
@@ -210,7 +214,7 @@
 
     <header class="head s7-head">
       <div class="kicker" data-a="fade"><b>03</b><span class="rule"></span>O circuito</div>
-      <h2 class="title" data-a="up" style="--d:1">Esquema e componentes</h2>
+      <h2 class="title" data-a="rise" style="--d:1">Esquema e componentes</h2>
     </header>
     <p class="s7-intro" data-a="up" style="--d:2">Valores do esquema de referência, <b>não medidos na montagem</b>. <span class="hint-step">Avance ou toque nos números.</span></p>
 
@@ -258,7 +262,7 @@
 
     <header class="head p4-head">
       <div class="kicker" data-a="fade"><b>04</b><span class="rule"></span>Montagem e testes</div>
-      <h2 class="title" data-a="up" style="--d:1">Montagem e testes</h2>
+      <h2 class="title" data-a="rise" style="--d:1">Montagem e testes</h2>
     </header>
 
     <ol class="p4-passos">
@@ -297,7 +301,7 @@
   <section class="slide p5" id="resultados" data-chapter="Resultados" data-title="Resultados e conclusão">
     <header class="head">
       <div class="kicker" data-a="fade"><b>05</b><span class="rule"></span>Resultados e conclusão</div>
-      <h2 class="title" data-a="up" style="--d:1">Resultados e conclusão</h2>
+      <h2 class="title" data-a="rise" style="--d:1">Resultados e conclusão</h2>
     </header>
 
     <div class="p5-res">
@@ -373,7 +377,8 @@
     <button class="btn" data-act="next" title="Próximo (→ ou espaço)" aria-label="Próximo slide"><svg><use href="#u-next"/></svg></button>
     <span class="sep"></span>
     <button class="btn" data-act="overview" title="Visão geral (G)" aria-label="Visão geral dos slides"><svg><use href="#u-grid"/></svg></button>
-    <button class="btn" data-act="notes" title="Notas do apresentador (N)" aria-label="Notas do apresentador"><svg><use href="#u-notes"/></svg></button>
+    <button class="btn" data-act="presenter" title="Modo apresentador (P)" aria-label="Abrir o modo apresentador"><svg><use href="#u-presenter"/></svg></button>
+    <button class="btn" data-act="notes" title="Notas na tela (N)" aria-label="Notas na tela"><svg><use href="#u-notes"/></svg></button>
     <button class="btn" data-act="help" title="Atalhos (H)" aria-label="Atalhos de teclado"><svg><use href="#u-help"/></svg></button>
     <button class="btn" data-act="fullscreen" title="Tela cheia (F)" aria-label="Tela cheia"><svg class="ic-full"><use href="#u-full"/></svg><svg class="ic-exit"><use href="#u-exit"/></svg></button>
   </nav>
@@ -389,7 +394,7 @@
       <div><dt><kbd>F</kbd></dt><dd>Tela cheia</dd></div>
       <div><dt><kbd>G</kbd></dt><dd>Visão geral dos slides</dd></div>
       <div><dt><kbd>N</kbd></dt><dd>Notas na tela</dd></div>
-      <div><dt><kbd>P</kbd></dt><dd>Janela do apresentador</dd></div>
+      <div><dt><kbd>P</kbd></dt><dd>Modo apresentador (roteiro, prévias e cronômetro)</dd></div>
       <div><dt><kbd>B</kbd> <kbd>.</kbd></dt><dd>Tela preta</dd></div>
       <div><dt><kbd>H</kbd> <kbd>?</kbd></dt><dd>Mostrar / ocultar atalhos</dd></div>
       <div><dt>clique na foto</dt><dd>Ver a foto original ampliada</dd></div>
@@ -417,6 +422,7 @@
   </div>
   <div class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div class="goto" aria-hidden="true"></div>
+  <div class="toast" role="status"></div>
   <div class="blackout" aria-hidden="true"></div>
 </div>
 

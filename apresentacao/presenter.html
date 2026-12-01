@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR" class="pv-html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050a15">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Modo apresentador — Rádio FMI MEC 2</title>
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/presenter.css">
+<script src="js/notes.js" defer></script>
+<script src="js/presenter.js" defer></script>
+</head>
+<body class="pv">
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-first" viewBox="0 0 24 24"><path d="M12.5 5l-7 7 7 7M19 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-last" viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M11.5 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="pv-top">
+  <div class="pv-bar-line">
+    <button class="pv-back" id="pvBack" type="button"><svg aria-hidden="true"><use href="#i-back"/></svg><span id="pvBackLabel">Voltar à apresentação</span></button>
+    <div class="pv-where">
+      <p class="pv-num"><span id="pvNum">--</span><i>/</i><span id="pvTotal">--</span><span class="pv-est" id="pvEst"></span></p>
+      <h1 id="pvTitle">Carregando o roteiro…</h1>
+    </div>
+    <p class="pv-link" id="pvLink" data-state="local" title=""><i aria-hidden="true"></i><span>Modo consulta</span></p>
+    <p class="pv-clock" id="pvClock" aria-label="Horário">--:--</p>
+  </div>
+
+  <section class="pv-speaker" id="pvSpeaker" aria-live="polite" aria-atomic="true">
+    <p class="pv-speaker-label">Fala agora</p>
+    <p class="pv-speaker-name" id="pvSpeakerName">—</p>
+    <p class="pv-speaker-what" id="pvSpeakerWhat"></p>
+    <p class="pv-speaker-next" id="pvSpeakerNext"></p>
+  </section>
+
+  <section class="pv-progress" aria-label="Progresso">
+    <div class="pv-slides" id="pvSlides" aria-hidden="true"></div>
+    <p class="pv-progress-text"><span id="pvStep"></span><span class="pv-progress-next" id="pvStepNext"></span></p>
+  </section>
+</header>
+
+<main class="pv-main" id="pvMain">
+  <p class="pv-mode-note" id="pvModeNote" hidden></p>
+  <ol class="pv-topics" id="pvTopics" aria-label="Etapas deste slide" hidden></ol>
+  <section class="pv-script" id="pvScript" aria-label="Roteiro de falas deste slide"></section>
+  <section class="pv-handoff" id="pvHandoff" aria-live="polite"></section>
+
+  <details class="pv-more" id="pvQA">
+    <summary>Se perguntarem</summary>
+    <ul class="pv-qa" id="pvPerguntas"></ul>
+  </details>
+</main>
+
+<aside class="pv-side" id="pvSide" aria-label="Prévias, tempo e navegação">
+  <details class="pv-more pv-previews" id="pvPreviewBox">
+    <summary>Prévia da projeção</summary>
+    <div class="pv-pair">
+      <figure class="pv-frame">
+        <figcaption>Agora na tela</figcaption>
+        <div class="pv-screen" id="pvCurWrap"><iframe id="pvCur" title="Prévia do slide atual" tabindex="-1"></iframe></div>
+      </figure>
+      <figure class="pv-frame pv-frame-next">
+        <figcaption id="pvNextLabel">A seguir</figcaption>
+        <div class="pv-screen" id="pvNextWrap"><iframe id="pvNext" title="Prévia da próxima etapa ou slide" tabindex="-1"></iframe></div>
+      </figure>
+    </div>
+  </details>
+
+  <details class="pv-more pv-timers-box" id="pvTimersBox">
+    <summary>Tempo <span class="pv-summary-extra" id="pvElapsedMini">00:00</span></summary>
+    <section class="pv-timers">
+      <div class="pv-timer">
+        <span>Tempo total</span>
+        <strong id="pvElapsed">00:00</strong>
+        <small id="pvPlan">Plano: --:--</small>
+      </div>
+      <div class="pv-timer">
+        <span>Neste slide</span>
+        <strong id="pvSlideTime">00:00</strong>
+        <small id="pvEstimate">Estimado: --:--</small>
+        <div class="pv-meter"><i id="pvMeter"></i></div>
+      </div>
+      <div class="pv-timer-btns">
+        <button type="button" id="pvStart" aria-pressed="false">Iniciar cronômetro</button>
+        <button type="button" id="pvReset">Zerar</button>
+      </div>
+      <p class="pv-pace" id="pvPace"></p>
+    </section>
+  </details>
+
+  <details class="pv-more pv-all-box" id="pvAllBox">
+    <summary>Todos os slides e quem fala</summary>
+    <ol class="pv-all" id="pvAll"></ol>
+    <button type="button" class="pv-clear" id="pvClear">Desmarcar todas as falas apresentadas</button>
+  </details>
+
+  <p class="pv-help" id="pvHelp">Atalhos: <kbd>→</kbd>/<kbd>Espaço</kbd> avançar a projeção · <kbd>←</kbd> voltar · <kbd>↓</kbd>/<kbd>Enter</kbd> próxima fala · <kbd>↑</kbd> fala anterior · <kbd>M</kbd> marcar como apresentada · <kbd>T</kbd> cronômetro · <kbd>R</kbd> zerar. As notas nunca aparecem na projeção.</p>
+</aside>
+
+<nav class="pv-nav" id="pvNav" aria-label="Controle do roteiro e da projeção">
+  <button type="button" id="pvSlidePrev" class="pv-nav-slide"><svg aria-hidden="true"><use href="#i-first"/></svg><span>Slide anterior</span></button>
+  <button type="button" id="pvTopicPrev" class="pv-nav-topic"><svg aria-hidden="true"><use href="#i-prev"/></svg><span>Etapa anterior</span></button>
+  <button type="button" id="pvSpeechNext" class="pv-primary"><span class="pv-primary-text"><b id="pvSpeechNextLabel">Avançar fala</b><small id="pvSpeechNextSub"></small></span><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+  <button type="button" id="pvSlideNext" class="pv-nav-slide"><span>Próximo slide</span><svg aria-hidden="true"><use href="#i-last"/></svg></button>
+  <select id="pvGoto" aria-label="Ir para o slide"></select>
+</nav>
+
+<p class="pv-toast" id="pvToast" role="status" hidden></p>
+</body>
+</html>

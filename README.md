@@ -57,8 +57,8 @@ sozinho; sem essa conexão, use **Manual Deploy → Deploy latest commit** no pa
 | número + `Enter` | Ir direto para o slide (ex.: `4` `Enter` abre o slide 4) |
 | `F` | Tela cheia |
 | `G` | Visão geral: miniaturas dos 5 slides para pular direto a qualquer um |
-| `N` | Mostrar notas do apresentador na tela |
-| `P` | Abrir a janela do apresentador (notas, próximo slide e cronômetro) |
+| `N` | Mostrar notas curtas na própria tela |
+| `P` | Abrir o **modo apresentador** (roteiro de falas, prévias e cronômetro) |
 | `B` ou `.` | Tela preta (pausa) |
 | `H` ou `?` | Mostrar os atalhos |
 | `Esc` | Fechar painéis / sair da tela cheia |
@@ -73,16 +73,54 @@ aparece a sugestão de girar o aparelho.
 **Clique (ou toque) em qualquer foto** para abri-la ampliada, na versão original do relatório; qualquer tecla
 ou um novo clique fecha a foto.
 
-### Janela do apresentador (projetor + notebook)
+### Modo apresentador
 
-Com o projetor em modo **estender tela**:
+Funciona como o modo apresentador da apresentação *Guerra do Paraguai*: roteiro de falas por integrante,
+prévias da projeção, cronômetros e botões grandes para conduzir a apresentação.
 
-1. Abra `index.html`, arraste a janela para a tela do projetor e pressione **F**.
-2. Clique na apresentação e pressione **P**: abre uma janela com a miniatura do slide atual, a do próximo,
-   as notas, a etapa atual e um cronômetro. Deixe essa janela no notebook.
-3. As setas funcionam nas duas janelas.
+- **No computador (duas janelas):** tecla **P** ou botão de apresentador na barra de controles. Abre
+  `presenter.html` em outra janela, que vai para a tela do notebook enquanto a projeção fica no projetor
+  (modo **estender tela**). As duas janelas ficam sincronizadas: o apresentador acompanha o slide e a etapa
+  projetados e controla a projeção. **A projeção nunca mostra as falas.**
+- **No celular (modo consulta):** o mesmo botão abre o roteiro na própria aba, no slide e na etapa em que a
+  apresentação estava; **Voltar à apresentação** retorna ao mesmo ponto. Nesse modo o roteiro avança só no
+  aparelho. Se o celular também estiver projetando, a turma vê a tela do roteiro.
+- **O que mostra:**
+  - quem fala agora, em destaque e com uma cor por integrante, e quem fala depois;
+  - o slide, a etapa atual, a próxima e o progresso geral;
+  - o roteiro do slide em cartões: a fala atual destacada (**Agora**), as anteriores esmaecidas e a próxima
+    marcada **A seguir**, com rolagem automática;
+  - as orientações entre colchetes como etiquetas (por exemplo *Apontar para a foto*) e a passagem de palavra
+    (**Passar a palavra: …**) no fim de cada parte;
+  - **Se perguntarem** (respostas curtas, todas tiradas do relatório), a prévia ao vivo da projeção (agora e a
+    seguir), os cronômetros com o ritmo em relação ao plano e a lista de todos os slides com quem fala.
+- **Botões grandes:** slide anterior, etapa anterior, **Avançar fala** (que avança a etapa na projeção quando
+  chega a hora) e próximo slide. Cada cartão tem um botão para marcar a fala como apresentada. Nos slides com
+  foto, a etiqueta **Mostrar a foto ampliada** abre a foto original na projeção.
+- **Atalhos no apresentador:** **→**/Espaço avança a projeção, **←** volta, **↓**/Enter próxima fala,
+  **↑** fala anterior, **M** marca a fala, **T** e **R** controlam o cronômetro.
 
-Se o navegador bloquear a janela (pop-up), libere pop-ups para o arquivo ou use **N** para ver as notas na própria tela.
+Se o navegador bloquear a nova janela, a apresentação mostra um link para abrir o modo apresentador em outra
+aba (que também se conecta) ou na mesma aba.
+
+### Roteiro de falas e divisão do grupo
+
+O roteiro completo fica em [`roteiro/ROTEIRO.md`](roteiro/ROTEIRO.md), com uma folha por integrante
+(`roteiro/FALA_PEDRO_HENRIQUE.md`, `FALA_MATHEUS_AGABIO.md`, `FALA_LUCAS_GODOY.md`, `FALA_LEONARDO_HENCK.md`).
+Tempo total estimado: cerca de 6 a 7 minutos.
+
+| Integrante | Slides (sugestão) |
+| --- | --- |
+| Pedro Henrique | 1 (abertura) e o fechamento do 5 (aprendizados e frase final) |
+| Matheus Agabio | 2 (projeto e funcionamento) |
+| Lucas Godoy | 3 (o circuito) |
+| Leonardo Henck | 4 (montagem e testes) e o início do 5 (resultado e pontos a examinar) |
+
+A divisão é uma sugestão. **Fonte única:** `apresentacao/js/notes.js` — para trocar quem fala, mude os nomes em
+`responsaveis` e em cada `quem`; para mudar uma fala, edite o texto. Depois rode
+`node ferramentas/gerar-roteiro.js` para atualizar os arquivos da pasta `roteiro/`. Todas as falas seguem as
+regras de fidelidade (valores do esquema não medidos, sem frequência nem tensão de teste, transmissão não
+confirmada, hipóteses apresentadas como hipóteses).
 
 ### Slides com etapas e marcadores
 
@@ -126,14 +164,19 @@ Se o navegador bloquear a janela (pop-up), libere pop-ups para o arquivo ou use 
 render.yaml                    ← configuração do site estático no Render
 apresentacao/
 ├── index.html                 ← abrir este arquivo
+├── presenter.html             ← modo apresentador (abre com P ou pelo botão)
 ├── LEIA-ME.txt                ← instruções rápidas (para quem recebe só a pasta)
 ├── css/
-│   ├── base.css               ← fontes, cores, palco 16:9, transições e interface
+│   ├── fonts.css              ← fontes locais (usadas pela apresentação e pelo apresentador)
+│   ├── base.css               ← cores, palco 16:9, transições e interface
 │   ├── slides.css             ← composição dos 5 slides
-│   └── print.css              ← versão para impressão / PDF
+│   ├── print.css              ← versão para impressão / PDF
+│   └── presenter.css          ← visual do modo apresentador
 ├── js/
-│   ├── deck.js                ← navegação, etapas, toque, fotos ampliadas, tela cheia, notas, apresentador
-│   └── visuals.js             ← animações e interações (ondas, osciloscópio, cadeia, marcadores, receptores)
+│   ├── deck.js                ← navegação, etapas, toque, fotos ampliadas, tela cheia, conexão com o apresentador
+│   ├── visuals.js             ← animações e interações (ondas, osciloscópio, cadeia, marcadores, receptores)
+│   ├── notes.js               ← roteiro de falas: fonte única do modo apresentador e da pasta roteiro/
+│   └── presenter.js           ← lógica do modo apresentador
 ├── assets/
 │   ├── fonts/                 ← Space Grotesk, Inter e JetBrains Mono (licença SIL OFL, inclusas)
 │   ├── miniaturas/            ← miniaturas dos slides (visão geral e janela do apresentador)
@@ -144,9 +187,11 @@ apresentacao/
 │       └── *.jpg              ← recortes das fotografias originais usados nos slides anotados
 └── exportacao/
     └── Radio_FM_MEC2_apresentacao.pdf
+roteiro/                       ← ROTEIRO.md e uma folha de fala por integrante (gerados de notes.js)
 ferramentas/
 ├── exportar-pdf.js            ← gera o PDF automaticamente (Playwright)
-└── gerar-imagens.js           ← gera miniaturas, prévia do link e ícone a partir dos slides
+├── gerar-imagens.js           ← gera miniaturas, prévia do link e ícone a partir dos slides
+└── gerar-roteiro.js           ← gera a pasta roteiro/ a partir de apresentacao/js/notes.js
 docs/
 └── recursos-e-fidelidade.md   ← origem de cada imagem e critérios de fidelidade técnica
 ```

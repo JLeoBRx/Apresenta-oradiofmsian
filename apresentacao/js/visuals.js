@@ -10,7 +10,7 @@
 
   var Deck = window.Deck;
   var TAU = Math.PI * 2;
-  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || !!Deck.isPreview;
 
   /* ---------------- utilidades ---------------- */
   function rng(seed) {

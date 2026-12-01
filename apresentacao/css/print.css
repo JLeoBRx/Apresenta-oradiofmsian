@@ -45,6 +45,8 @@ html.print-mode, .print-mode body {
 .print-mode .pin { opacity: 1 !important; transform: none !important; }
 .print-mode .pin::after { display: none; }
 .print-mode .s1-antenna { opacity: 1; }
+.print-mode .kicker .rule { transform: none !important; }
+.print-mode .s1-title .w2 { background-position: 0% 50%; }
 
 /* 02 · pulso da cadeia oculto (é só animação) */
 .print-mode .chain-pulso { display: none; }

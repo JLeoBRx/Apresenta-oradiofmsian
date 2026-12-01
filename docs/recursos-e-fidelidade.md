@@ -89,6 +89,14 @@ A leitura em blocos segue as ligações visíveis na Figura 1:
 As explicações de funcionamento (circuito ressonante LC, realimentação, modulação pela variação do ponto
 de operação) descrevem o princípio desse tipo de circuito; nenhuma grandeza foi calculada ou medida.
 
+## Roteiro de falas (modo apresentador)
+
+As falas de `apresentacao/js/notes.js` (e da pasta `roteiro/`) foram escritas a partir do texto do relatório:
+proposta e objetivos (seções 1 e 2), fundamentação (seção 3), componentes da Tabela 1, montagem (seção 5),
+procedimento de testes (seção 6), análise (seção 7) e conclusão (seção 8). As respostas de **Se perguntarem**
+seguem as mesmas regras: valores do esquema não medidos, frequência e tensão de teste não registradas,
+transmissão não confirmada e causa não identificada. A divisão das falas entre os integrantes é uma sugestão.
+
 ## Elementos ilustrativos
 
 - **Slide 2:** o osciloscópio de FM usa frequências fora de escala para tornar a variação visível
