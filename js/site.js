@@ -2,7 +2,7 @@
    Transmissor de Rádio FM Caseiro · IFSP — comportamento do site
    1. Revelação ao rolar, menu ativo, progresso e botão de topo
    2. Animações: ondas da abertura e gráfico de FM (canvas)
-   3. Interações: arquitetura, mapa do circuito, rádio, espectro e LC
+   3. Interações: arquitetura, rádio, espectro e LC
    4. Modo Apresentação (tela cheia, setas, uma seção por vez)
    Sem bibliotecas externas.
    ===================================================================== */
@@ -24,7 +24,7 @@
 
   /* ---------- 1. Revelação ao rolar ---------- */
   secoes.forEach(function (s) {
-    $$('[data-reveal]', s).forEach(function (el, i) { el.style.setProperty('--i', Math.min(i, 12)); });
+    $$('[data-reveal]', s).forEach(function (el, i) { el.style.setProperty('--i', Math.min(i, 8)); });
   });
   var alvosRevelar = $$('[data-reveal]').concat($$('.linha-tempo'));
   if ('IntersectionObserver' in window) {
@@ -259,28 +259,15 @@
       b.addEventListener('click', function () { mexeu = true; mostrar(i); });
     });
     /* percorre as etapas sozinho enquanto ninguém interage */
-    var sec = $('#arquitetura');
-    quandoVisivel(sec, function () {
+    quandoVisivel($('.fluxo'), function () {
       if (auto || mexeu || reduz) return;
       var i = 0;
       auto = setInterval(function () { if (mexeu) { clearInterval(auto); auto = null; return; } i = (i + 1) % etapas.length; mostrar(i); }, 3200);
     }, function () { clearInterval(auto); auto = null; });
   })();
 
-  /* ---------- 3b. Esquema: mapa das partes e imagem original opcional ---------- */
+  /* ---------- 3b. Esquema original: só aparece se o caminho for informado em data-imagem ---------- */
   (function () {
-    var botoes = $$('.mapa-lista button'), pecas = $$('.peca'), textos = $$('.mapa-info [data-sobre]');
-    function selecionar(nome) {
-      botoes.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.parte === nome ? 'true' : 'false'); });
-      pecas.forEach(function (p) { p.classList.toggle('ativa', p.dataset.peca === nome); });
-      textos.forEach(function (t) { t.hidden = t.dataset.sobre !== nome; });
-    }
-    botoes.forEach(function (b) {
-      b.addEventListener('click', function () { selecionar(b.dataset.parte); });
-      b.addEventListener('mouseenter', function () { selecionar(b.dataset.parte); });
-    });
-    selecionar('alimentacao');
-    /* esquema original: só carrega se o caminho for informado em data-imagem */
     var fig = $('.esquema-original'), img = fig && fig.querySelector('img'), arquivo = fig && fig.getAttribute('data-imagem');
     if (img && arquivo) {
       img.addEventListener('load', function () { fig.hidden = false; });
@@ -298,7 +285,7 @@
       visor.textContent = num(f, 1);
       dial.style.setProperty('--d', ((f - 88) / 20 * 100) + '%');
     }
-    quandoVisivel($('#testes'), function () {
+    quandoVisivel($('.bancada-teste'), function () {
       if (timer || reduz) { visor.textContent = '98,0'; dial.style.setProperty('--d', '50%'); return; }
       timer = setInterval(passo, 70);
     }, function () { clearInterval(timer); timer = null; });

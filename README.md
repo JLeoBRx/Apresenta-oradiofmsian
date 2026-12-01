@@ -22,19 +22,22 @@ Projeto independente, na branch própria **`main-transmissor-fm`** (sem relaçã
 - O menu some sozinho; mexa o mouse para mostrar o contador e os botões.
 - Fora do modo, o site funciona como uma página normal de rolagem, com menu, barra de progresso e botão de voltar ao topo.
 
-## Seções
+## Seções (6 etapas no Modo Apresentação)
 
-1. Abertura · 2. O projeto · 3. Fundamentação teórica (gráfico de FM animado) ·
-4. Arquitetura (etapas clicáveis) · 5. Componentes (galeria) · 6. Esquema (mapa das partes) ·
-7. Montagem (linha do tempo) · 8. Testes · 9. Diagnóstico (espectro e relação LC interativos) · 10. Conclusão
+1. **Abertura** — título, IFSP, alunos e professor.
+2. **Projeto e componentes** — proposta, objetivos e galeria dos componentes do relatório.
+3. **Como funciona** — gráfico animado de FM (teoria) e arquitetura do sistema com etapas clicáveis.
+4. **Montagem e testes** — os 8 passos da montagem e a tentativa de recepção.
+5. **Diagnóstico** — espectro 88–108 MHz interativo, fórmula e simulador LC, fatores do relatório.
+6. **Conclusão** — aprendizados, frase final e créditos.
 
 ## Fidelidade ao relatório
 
 - Todos os dados experimentais, componentes, procedimentos e o diagnóstico vêm do relatório.
 - Etiquetas indicam a origem: **"Teoria"** (explicação complementar) e **"Relatório"** (dados do experimento).
 - Nenhuma frequência medida é mostrada: o relatório só informa que a frequência ficou **muito acima** de 88–108 MHz.
-- O relatório **não traz a imagem do esquema eletrônico**. A seção 6 mostra apenas as partes descritas, sem
-  ligações. Para exibir o esquema original: salve a imagem em `assets/img/` (ex.: `esquema-original.jpg`) e, no
+- O relatório **não traz a imagem do esquema eletrônico**, então o site não reproduz nem desenha ligações (aviso na
+  seção 4). Para exibir o esquema original: salve a imagem em `assets/img/` (ex.: `esquema-original.jpg`) e, no
   `index.html`, preencha `data-imagem="assets/img/esquema-original.jpg"` na tag `<figure class="esquema-original">`.
 - O relatório não menciona soldagem; por isso a etapa de montagem aparece como "Conexões".
 - A fórmula f = 1 / (2π√LC) e o simulador de L e C são fundamentação teórica (circuito LC ideal), não medições.
@@ -43,7 +46,7 @@ Projeto independente, na branch própria **`main-transmissor-fm`** (sem relaçã
 
 ```
 (raiz da branch main-transmissor-fm)
-├── index.html          ← conteúdo das 10 seções e ilustrações dos componentes (SVG)
+├── index.html          ← conteúdo das 6 seções e ilustrações dos componentes (SVG)
 ├── css/estilo.css      ← identidade visual, layout responsivo e Modo Apresentação
 ├── js/site.js          ← animações, interações e Modo Apresentação (sem bibliotecas externas)
 ├── assets/

@@ -58,7 +58,7 @@
       </g>
     </symbol>
     <symbol id="c-antena" viewBox="0 0 160 120">
-      <path d="M80 108V26" stroke="url(#g-metal)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M80 108V26" stroke="#c9d3ce" stroke-width="4" stroke-linecap="round"/>
       <rect x="70" y="100" width="20" height="12" rx="3" fill="#2a302d"/>
       <circle cx="80" cy="22" r="5" fill="#e3e9e6"/>
       <path d="M100 10a28 28 0 0 1 0 26M60 10a28 28 0 0 0 0 26M110 2a40 40 0 0 1 0 42M50 2a40 40 0 0 0 0 42" fill="none" stroke="var(--verde, #1fd17a)" stroke-width="3" stroke-linecap="round"/>
@@ -99,12 +99,8 @@
   </a>
   <nav class="menu" aria-label="Seções">
     <a href="#projeto">Projeto</a>
-    <a href="#teoria">Teoria</a>
-    <a href="#arquitetura">Arquitetura</a>
-    <a href="#componentes">Componentes</a>
-    <a href="#esquema">Esquema</a>
-    <a href="#montagem">Montagem</a>
-    <a href="#testes">Testes</a>
+    <a href="#funcionamento">Funcionamento</a>
+    <a href="#montagem">Montagem e testes</a>
     <a href="#diagnostico">Diagnóstico</a>
     <a href="#conclusao">Conclusão</a>
   </nav>
@@ -138,39 +134,51 @@
     </div>
   </section>
 
-  <!-- 02 · O PROJETO -->
-  <section id="projeto" class="sec" data-nome="O projeto">
-    <div class="wrap duas-colunas">
-      <div class="texto">
-        <p class="kicker" data-reveal>02 · O projeto</p>
-        <h2 data-reveal>Um transmissor FM feito com componentes simples</h2>
-        <p class="lead" data-reveal>A proposta foi construir um transmissor de rádio FM caseiro com componentes eletrônicos simples e de baixo custo: um circuito capaz de <strong>captar os sons do ambiente</strong> por um microfone e <strong>transmiti-los por ondas de radiofrequência</strong>.</p>
-        <h3 class="sub" data-reveal>Objetivos do experimento</h3>
-        <ul class="lista-check" data-reveal>
+  <!-- 02 · PROJETO E COMPONENTES -->
+  <section id="projeto" class="sec" data-nome="Projeto e componentes">
+    <div class="wrap">
+      <div class="proj-topo">
+        <div>
+          <div class="cabeca">
+            <p class="kicker" data-reveal>02 · O projeto</p>
+            <span class="fonte relatorio" data-reveal>Dados do relatório</span>
+          </div>
+          <h2 data-reveal>Um transmissor FM feito com componentes simples</h2>
+          <p class="lead" data-reveal>A proposta foi construir um transmissor de rádio FM caseiro com componentes eletrônicos simples e de baixo custo: um circuito capaz de <strong>captar os sons do ambiente</strong> por um microfone e <strong>transmiti-los por ondas de radiofrequência</strong>, tendo o <strong>transistor BC547</strong> como elemento principal.</p>
+        </div>
+        <div class="objetivos" data-reveal>
+          <h3 class="sub">Objetivos do experimento</h3>
+          <ul class="lista-check">
           <li>Montar um pequeno transmissor de FM seguindo o esquema proposto em sala.</li>
           <li>Entender o papel de cada peça dentro do circuito.</li>
           <li>Compreender como o som captado pelo microfone vira sinal elétrico e gera a transmissão.</li>
           <li>Conectar a teoria de eletrônica com a prática de laboratório.</li>
         </ul>
-      </div>
-      <figure class="peca-destaque" data-reveal>
-        <div class="peca-palco">
-          <span class="anel"></span><span class="anel a2"></span><span class="anel a3"></span>
-          <svg class="peca-svg" viewBox="0 0 160 120" role="img" aria-label="Ilustração do transistor BC547"><use href="#c-transistor"/></svg>
         </div>
-        <figcaption><b>BC547</b> Elemento principal do circuito. Três terminais: coletor, base e emissor.</figcaption>
-      </figure>
+      </div>
+      <h3 class="sub" data-reveal>Componentes utilizados</h3>
+      <ul class="galeria">
+        <li class="destaque" data-reveal><span class="selo-peca">Elemento principal</span><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-transistor"/></svg><h3>Transistor BC547</h3><span class="qtd">1 unidade</span><p>Amplificação e geração do sinal eletrônico. Elemento principal.</p></li>
+        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-microfone"/></svg><h3>Microfone de eletreto</h3><span class="qtd">1 unidade</span><p>Capta os sons do ambiente e os transforma em sinais elétricos.</p></li>
+        <li data-reveal><svg class="ilu ilu-grupo" viewBox="0 0 480 140" aria-hidden="true"><use href="#c-resistor" x="0" width="160" height="120" style="--b1:#7a4a21;--b2:#151515;--b3:#f08a24;--b4:#c9a646"/><use href="#c-resistor" x="160" width="160" height="120" style="--b1:#d22d2d;--b2:#7d3cc8;--b3:#f08a24;--b4:#c9a646"/><use href="#c-resistor" x="320" width="160" height="120" style="--b1:#f2d02c;--b2:#7d3cc8;--b3:#7a4a21;--b4:#c9a646"/><text x="80" y="128" class="rot">10 kΩ ×2</text><text x="240" y="128" class="rot">27 kΩ</text><text x="400" y="128" class="rot">470 Ω</text></svg><h3>Resistores</h3><span class="qtd">2 × 10 kΩ · 27 kΩ · 470 Ω</span><p>Controlam a passagem da corrente e ajudam na polarização do transistor.</p></li>
+        <li data-reveal><svg class="ilu ilu-grupo" viewBox="0 0 480 140" aria-hidden="true"><use href="#c-ceramico" x="0" width="160" height="120"/><use href="#c-ceramico" x="160" width="160" height="120"/><use href="#c-ceramico" x="320" width="160" height="120"/><text x="80" y="55" class="cod">104</text><text x="240" y="55" class="cod">103</text><text x="400" y="55" class="cod pf">10 pF</text><text x="80" y="134" class="rot">0,1 µF ×2</text><text x="240" y="134" class="rot">0,01 µF</text><text x="400" y="134" class="rot">10 pF</text></svg><h3>Capacitores</h3><span class="qtd">2 × 0,1 µF · 0,01 µF · 10 pF</span><p>Participam do acoplamento dos sinais e da formação do circuito oscilador.</p></li>
+        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-bobina"/></svg><h3>Bobina de cobre</h3><span class="qtd">≈ 0,8 mm · 4 espiras</span><p>Com a capacitância do circuito, define a frequência de oscilação.</p></li>
+        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-antena"/></svg><h3>Antena</h3><span class="qtd">1 unidade</span><p>Emite o sinal de radiofrequência para o ambiente.</p></li>
+        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-fonte"/></svg><h3>Fonte de alimentação</h3><span class="qtd">6 V a 12 V</span><p>Energia do circuito, com ligações positiva e negativa.</p></li>
+        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-fios"/></svg><h3>Fios</h3><span class="qtd">conexões</span><p>Fazem as conexões elétricas entre os componentes.</p></li>
+      </ul>
+      <p class="nota" data-reveal>Ilustrações representativas. Os valores são os registrados no relatório; a faixa colorida dos resistores segue o código de cores padrão.</p>
     </div>
   </section>
 
-  <!-- 03 · FUNDAMENTAÇÃO TEÓRICA -->
-  <section id="teoria" class="sec" data-nome="Teoria">
+  <!-- 03 · COMO FUNCIONA: TEORIA FM E ARQUITETURA -->
+  <section id="funcionamento" class="sec" data-nome="Funcionamento">
     <div class="wrap">
       <div class="cabeca">
-        <p class="kicker" data-reveal>03 · Fundamentação teórica</p>
+        <p class="kicker" data-reveal>03 · Como funciona</p>
         <span class="fonte teoria" data-reveal>Teoria · complemento ao relatório</span>
       </div>
-      <h2 data-reveal>Como funciona a transmissão FM</h2>
+      <h2 data-reveal>Do som à onda de rádio</h2>
       <div class="teoria-grid">
         <div class="teoria-texto" data-reveal>
           <p class="lead">Na <strong>modulação em frequência</strong>, o som não muda a altura da onda: ele muda a <strong>frequência da onda portadora</strong>.</p>
@@ -187,19 +195,13 @@
           <figcaption>Ilustração fora de escala.</figcaption>
         </figure>
       </div>
-      <div class="cadeia" data-reveal>
-        <span>Transmissor</span><i class="ondas" aria-hidden="true"><b></b><b></b><b></b></i><span>Ondas eletromagnéticas</span><i class="ondas" aria-hidden="true"><b></b><b></b><b></b></i><span>Receptor FM <small>88–108 MHz no Brasil</small></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 · ARQUITETURA -->
-  <section id="arquitetura" class="sec" data-nome="Arquitetura">
-    <div class="wrap">
-      <p class="kicker" data-reveal>04 · Arquitetura do sistema</p>
-      <h2 data-reveal>Do som à onda de rádio</h2>
-      <p class="lead" data-reveal>Passe o mouse ou clique em cada etapa para ver o que ela faz.</p>
-      <div class="fluxo" data-reveal>
+      <div class="arquitetura">
+        <div class="cabeca">
+          <h3 class="sub" data-reveal>Arquitetura do sistema</h3>
+          <span class="fonte relatorio" data-reveal>Funções descritas no relatório</span>
+          <span class="dica-arq" data-reveal>Passe o mouse ou clique em cada etapa</span>
+        </div>
+        <div class="fluxo" data-reveal>
         <div class="fluxo-linha" aria-hidden="true"><i></i></div>
         <button type="button" class="etapa" data-etapa="0" aria-pressed="true"><span class="n">1</span>Microfone</button>
         <button type="button" class="etapa" data-etapa="1" aria-pressed="false"><span class="n">2</span>Sinal elétrico</button>
@@ -208,7 +210,7 @@
         <button type="button" class="etapa" data-etapa="4" aria-pressed="false"><span class="n">5</span>Antena</button>
         <button type="button" class="etapa" data-etapa="5" aria-pressed="false"><span class="n">6</span>Receptor FM</button>
       </div>
-      <div class="etapa-info" data-reveal aria-live="polite">
+        <div class="etapa-info" data-reveal aria-live="polite">
         <div class="info" data-info="0"><h3>Microfone de eletreto</h3><p>Capta os sons do ambiente e os transforma em sinais elétricos. Fica na etapa de entrada do circuito.</p></div>
         <div class="info" data-info="1" hidden><h3>Sinal elétrico</h3><p>É o som convertido em sinal elétrico: a informação que o circuito vai transmitir por radiofrequência.</p></div>
         <div class="info" data-info="2" hidden><h3>Transistor BC547</h3><p>Elemento principal. Atua na amplificação e na geração do sinal eletrônico. Os resistores controlam a corrente e ajudam a polarizar o transistor.</p></div>
@@ -216,89 +218,20 @@
         <div class="info" data-info="4" hidden><h3>Antena</h3><p>Emite o sinal de radiofrequência para o ambiente.</p></div>
         <div class="info" data-info="5" hidden><h3>Receptor FM</h3><p>Um rádio FM comum só encontra o sinal se a frequência do transmissor estiver dentro da faixa de 88 MHz a 108 MHz.</p></div>
       </div>
-      <p class="nota" data-reveal>Funcionamento previsto. Nos testes, nenhum grupo conseguiu sintonizar o sinal.</p>
+        <p class="nota" data-reveal>Funcionamento previsto. Nos testes, nenhum grupo conseguiu sintonizar o sinal.</p>
+      </div>
     </div>
   </section>
 
-  <!-- 05 · COMPONENTES -->
-  <section id="componentes" class="sec" data-nome="Componentes">
+  <!-- 04 · MONTAGEM E TESTES -->
+  <section id="montagem" class="sec" data-nome="Montagem e testes">
     <div class="wrap">
       <div class="cabeca">
-        <p class="kicker" data-reveal>05 · Componentes</p>
-        <span class="fonte relatorio" data-reveal>Lista do relatório</span>
+        <p class="kicker" data-reveal>04 · Montagem e testes</p>
+        <span class="fonte relatorio" data-reveal>Procedimentos e resultado do relatório</span>
       </div>
-      <h2 data-reveal>Os componentes do circuito</h2>
-      <ul class="galeria">
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-transistor"/></svg><h3>Transistor BC547</h3><span class="qtd">1 unidade</span><p>Amplificação e geração do sinal eletrônico. Elemento principal.</p></li>
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-microfone"/></svg><h3>Microfone de eletreto</h3><span class="qtd">1 unidade</span><p>Capta os sons do ambiente e os transforma em sinais elétricos.</p></li>
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true" style="--b1:#7a4a21;--b2:#151515;--b3:#f08a24;--b4:#c9a646"><use href="#c-resistor"/></svg><h3>Resistor de 10 kΩ</h3><span class="qtd">2 unidades</span><p>Controla a corrente e ajuda na polarização do transistor.</p></li>
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true" style="--b1:#d22d2d;--b2:#7d3cc8;--b3:#f08a24;--b4:#c9a646"><use href="#c-resistor"/></svg><h3>Resistor de 27 kΩ</h3><span class="qtd">1 unidade</span><p>Controla a corrente e ajuda na polarização do transistor.</p></li>
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true" style="--b1:#f2d02c;--b2:#7d3cc8;--b3:#7a4a21;--b4:#c9a646"><use href="#c-resistor"/></svg><h3>Resistor de 470 Ω</h3><span class="qtd">1 unidade</span><p>Controla a corrente e ajuda na polarização do transistor.</p></li>
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-ceramico"/><text x="80" y="55" class="cod">104</text></svg><h3>Capacitor de 0,1 µF (104)</h3><span class="qtd">2 unidades</span><p>Acoplamento dos sinais e formação do circuito oscilador.</p></li>
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-ceramico"/><text x="80" y="55" class="cod">103</text></svg><h3>Capacitor de 0,01 µF (103)</h3><span class="qtd">1 unidade</span><p>Acoplamento dos sinais e formação do circuito oscilador.</p></li>
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-ceramico"/><text x="80" y="55" class="cod pf">10 pF</text></svg><h3>Capacitor de 10 pF</h3><span class="qtd">1 unidade</span><p>Acoplamento dos sinais e formação do circuito oscilador.</p></li>
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-bobina"/></svg><h3>Bobina de cobre</h3><span class="qtd">≈ 0,8 mm · 4 espiras</span><p>Com a capacitância do circuito, define a frequência de oscilação.</p></li>
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-antena"/></svg><h3>Antena</h3><span class="qtd">1 unidade</span><p>Emite o sinal de radiofrequência para o ambiente.</p></li>
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-fonte"/></svg><h3>Fonte de alimentação</h3><span class="qtd">6 V a 12 V</span><p>Energia do circuito, com ligações positiva e negativa.</p></li>
-        <li data-reveal><svg class="ilu" viewBox="0 0 160 120" aria-hidden="true"><use href="#c-fios"/></svg><h3>Fios</h3><span class="qtd">conexões</span><p>Fazem as conexões elétricas entre os componentes.</p></li>
-      </ul>
-      <p class="nota" data-reveal>Ilustrações representativas. Os valores são os registrados no relatório; a faixa colorida dos resistores segue o código de cores padrão.</p>
-    </div>
-  </section>
-
-  <!-- 06 · ESQUEMA -->
-  <section id="esquema" class="sec" data-nome="Esquema">
-    <div class="wrap">
-      <p class="kicker" data-reveal>06 · Esquema eletrônico</p>
-      <h2 data-reveal>As partes do circuito</h2>
-      <div class="aviso" data-reveal>
-        <b>O relatório não inclui a imagem do esquema eletrônico usado em sala.</b>
-        Para não inventar ligações, esta área mostra apenas as partes que o relatório descreve, sem conexões.
-      </div>
-      <!-- Para exibir o esquema original: salve a imagem em assets/img/ e informe o caminho em data-imagem. -->
-      <figure class="esquema-original" data-imagem="" hidden>
-        <img alt="Esquema eletrônico original do transmissor, fornecido em sala">
-        <figcaption>Esquema eletrônico original, fornecido em sala.</figcaption>
-      </figure>
-      <div class="mapa" data-reveal>
-        <div class="mapa-lista" role="tablist" aria-label="Partes do circuito">
-          <button type="button" role="tab" data-parte="alimentacao" aria-selected="true">Alimentação + / −</button>
-          <button type="button" role="tab" data-parte="microfone" aria-selected="false">Microfone</button>
-          <button type="button" role="tab" data-parte="transistor" aria-selected="false">Transistor BC547</button>
-          <button type="button" role="tab" data-parte="resistores" aria-selected="false">Resistores</button>
-          <button type="button" role="tab" data-parte="capacitores" aria-selected="false">Capacitores</button>
-          <button type="button" role="tab" data-parte="bobina" aria-selected="false">Bobina</button>
-          <button type="button" role="tab" data-parte="antena" aria-selected="false">Antena</button>
-        </div>
-        <div class="bancada" aria-hidden="true">
-          <div class="peca" data-peca="alimentacao"><svg viewBox="0 0 160 120"><use href="#c-fonte"/></svg><span>Alimentação</span></div>
-          <div class="peca" data-peca="microfone"><svg viewBox="0 0 160 120"><use href="#c-microfone"/></svg><span>Microfone</span></div>
-          <div class="peca" data-peca="transistor"><svg viewBox="0 0 160 120"><use href="#c-transistor"/></svg><span>BC547</span></div>
-          <div class="peca" data-peca="resistores"><svg viewBox="0 0 160 120" style="--b1:#7a4a21;--b2:#151515;--b3:#f08a24;--b4:#c9a646"><use href="#c-resistor"/></svg><span>Resistores</span></div>
-          <div class="peca" data-peca="capacitores"><svg viewBox="0 0 160 120"><use href="#c-ceramico"/><text x="80" y="55" class="cod">104</text></svg><span>Capacitores</span></div>
-          <div class="peca" data-peca="bobina"><svg viewBox="0 0 160 120"><use href="#c-bobina"/></svg><span>Bobina</span></div>
-          <div class="peca" data-peca="antena"><svg viewBox="0 0 160 120"><use href="#c-antena"/></svg><span>Antena</span></div>
-          <p class="bancada-nota">Mapa didático das partes · não representa as ligações do esquema</p>
-        </div>
-        <div class="mapa-info" aria-live="polite">
-          <div data-sobre="alimentacao"><h3>Alimentação positiva e negativa</h3><p>Fonte de 6 V a 12 V. A montagem respeitou as ligações de alimentação positiva e negativa.</p></div>
-          <div data-sobre="microfone" hidden><h3>Microfone de eletreto</h3><p>Posicionado na etapa de entrada, para a captação do áudio.</p></div>
-          <div data-sobre="transistor" hidden><h3>Transistor BC547</h3><p>Elemento principal. A equipe verificou a posição correta dos seus terminais: coletor, base e emissor.</p></div>
-          <div data-sobre="resistores" hidden><h3>Resistores</h3><p>Dois de 10 kΩ, um de 27 kΩ e um de 470 Ω. Controlam a corrente e ajudam a polarizar o transistor.</p></div>
-          <div data-sobre="capacitores" hidden><h3>Capacitores</h3><p>Dois de 0,1 µF (104), um de 0,01 µF (103) e um de 10 pF. Fazem o acoplamento dos sinais e formam o oscilador.</p></div>
-          <div data-sobre="bobina" hidden><h3>Bobina</h3><p>Cobre de aproximadamente 0,8 mm, com quatro espiras. Integrada ao circuito para determinar a frequência de operação.</p></div>
-          <div data-sobre="antena" hidden><h3>Antena</h3><p>Emite o sinal de radiofrequência para o ambiente.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 07 · MONTAGEM -->
-  <section id="montagem" class="sec" data-nome="Montagem">
-    <div class="wrap">
-      <p class="kicker" data-reveal>07 · Processo de montagem</p>
-      <h2 data-reveal>Do esquema ao circuito alimentado</h2>
-      <ol class="linha-tempo">
+      <h2 data-reveal>Da montagem à tentativa de recepção</h2>
+      <ol class="linha-tempo compacta">
         <li data-reveal><span class="n">01</span><div><h3>Análise do esquema</h3><p>Leitura do esquema fornecido para identificar cada peça necessária.</p></div></li>
         <li data-reveal><span class="n">02</span><div><h3>Separação dos componentes</h3><p>Todos os materiais separados antes de começar.</p></div></li>
         <li data-reveal><span class="n">03</span><div><h3>Conferência dos valores</h3><p>Resistores e capacitores conferidos para evitar trocas acidentais.</p></div></li>
@@ -308,26 +241,16 @@
         <li data-reveal><span class="n">07</span><div><h3>Revisão visual</h3><p>Todas as conexões revisadas para descartar erros de ligação ou maus contatos.</p></div></li>
         <li data-reveal><span class="n">08</span><div><h3>Alimentação do circuito</h3><p>Circuito ligado à fonte para o teste de recepção.</p></div></li>
       </ol>
-    </div>
-  </section>
-
-  <!-- 08 · TESTES -->
-  <section id="testes" class="sec" data-nome="Testes">
-    <div class="wrap duas-colunas">
-      <div class="texto">
-        <div class="cabeca">
-          <p class="kicker" data-reveal>08 · Testes experimentais</p>
-          <span class="fonte relatorio" data-reveal>Resultado do relatório</span>
-        </div>
-        <h2 data-reveal>A tentativa de recepção</h2>
-        <p class="lead" data-reveal>Com o circuito alimentado, a equipe tentou captar o sinal com um aparelho de rádio FM comum, buscando a transmissão pela sintonia.</p>
-        <div class="resultado" data-reveal>
+      <div class="teste-linha">
+        <div class="teste-texto">
+          <p class="lead" data-reveal>Com o circuito alimentado, a equipe tentou captar o sinal com um aparelho de rádio FM comum, buscando a transmissão pela sintonia.</p>
+          <div class="resultado" data-reveal>
           <span class="rotulo">Resultado</span>
           <p>Nenhum dos grupos da turma conseguiu sintonizar o sinal emitido pelo transmissor nos aparelhos receptores.</p>
         </div>
-        <p class="nota" data-reveal>O relatório não informa quantos aparelhos foram usados nem medições do sinal.</p>
-      </div>
-      <figure class="bancada-teste" data-reveal aria-label="Representação do teste: transmissor, ondas e rádio FM sem sinal">
+          <p class="nota" data-reveal>O relatório não informa quantos aparelhos foram usados nem medições do sinal.</p>
+        </div>
+        <figure class="bancada-teste" data-reveal aria-label="Representação do teste: transmissor, ondas e rádio FM sem sinal">
         <div class="tx"><svg viewBox="0 0 160 120" aria-hidden="true"><use href="#c-antena"/></svg><span>Transmissor</span></div>
         <div class="ar" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="radio">
@@ -337,14 +260,21 @@
           <span class="radio-nome">Rádio FM comum</span>
         </div>
       </figure>
+      </div>
+      <p class="aviso-esquema" data-reveal>O relatório não inclui a imagem do esquema eletrônico usado em sala; por isso ele não é reproduzido aqui, e nenhuma ligação foi desenhada.</p>
+      <!-- Para exibir o esquema original: salve a imagem em assets/img/ e informe o caminho em data-imagem. -->
+      <figure class="esquema-original" data-imagem="" hidden>
+        <img alt="Esquema eletrônico original do transmissor, fornecido em sala">
+        <figcaption>Esquema eletrônico original, fornecido em sala.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- 09 · DIAGNÓSTICO -->
+  <!-- 05 · DIAGNÓSTICO -->
   <section id="diagnostico" class="sec" data-nome="Diagnóstico">
     <div class="wrap">
       <div class="cabeca">
-        <p class="kicker" data-reveal>09 · Diagnóstico técnico</p>
+        <p class="kicker" data-reveal>05 · Diagnóstico técnico</p>
         <span class="fonte relatorio" data-reveal>Diagnóstico do relatório</span>
       </div>
       <h2 data-reveal>A frequência ficou acima da faixa FM</h2>
@@ -419,10 +349,10 @@
     </div>
   </section>
 
-  <!-- 10 · CONCLUSÃO -->
+  <!-- 06 · CONCLUSÃO -->
   <section id="conclusao" class="sec" data-nome="Conclusão">
     <div class="wrap">
-      <p class="kicker" data-reveal>10 · Conclusão</p>
+      <p class="kicker" data-reveal>06 · Conclusão</p>
       <h2 data-reveal>O que o experimento ensinou</h2>
       <ul class="aprendizados">
         <li data-reveal><b>Componentes na prática</b>Funcionamento real de resistores, capacitores, transistores, microfones e bobinas.</li>
