@@ -1,0 +1,67 @@
+# Transmissor de Rádio FM Caseiro — site do projeto
+
+Site de apresentação do projeto **Construção de um Transmissor de Rádio FM Caseiro**
+(IFSP · atividade prática de eletrônica).
+
+- **Alunos:** Gabriel Willian, Clara Maria, Emanuella Vitória, Danilo Pietro
+- **Professor:** Anderson Carlos
+
+Projeto independente: não depende de nenhum outro site deste repositório.
+
+## Como abrir
+
+1. Copie a pasta `site-transmissor-fm-caseiro/` inteira.
+2. Dê dois cliques em `index.html` (Chrome, Edge ou Firefox atualizados). Não precisa de internet.
+
+## Como apresentar em sala
+
+- Clique em **Modo Apresentação** (canto superior direito) ou aperte **P**.
+- O site entra em tela cheia e cada seção vira uma etapa da apresentação.
+- **→ / ↓ / espaço / Page Down**: próxima seção · **← / ↑ / Page Up**: seção anterior.
+- **Home / End**: primeira / última seção · **F**: tela cheia · **Esc**: sair do modo.
+- O menu some sozinho; mexa o mouse para mostrar o contador e os botões.
+- Fora do modo, o site funciona como uma página normal de rolagem, com menu, barra de progresso e botão de voltar ao topo.
+
+## Seções
+
+1. Abertura · 2. O projeto · 3. Fundamentação teórica (gráfico de FM animado) ·
+4. Arquitetura (etapas clicáveis) · 5. Componentes (galeria) · 6. Esquema (mapa das partes) ·
+7. Montagem (linha do tempo) · 8. Testes · 9. Diagnóstico (espectro e relação LC interativos) · 10. Conclusão
+
+## Fidelidade ao relatório
+
+- Todos os dados experimentais, componentes, procedimentos e o diagnóstico vêm do relatório.
+- Etiquetas indicam a origem: **"Teoria"** (explicação complementar) e **"Relatório"** (dados do experimento).
+- Nenhuma frequência medida é mostrada: o relatório só informa que a frequência ficou **muito acima** de 88–108 MHz.
+- O relatório **não traz a imagem do esquema eletrônico**. A seção 6 mostra apenas as partes descritas, sem
+  ligações. Para exibir o esquema original: salve a imagem em `assets/img/` (ex.: `esquema-original.jpg`) e, no
+  `index.html`, preencha `data-imagem="assets/img/esquema-original.jpg"` na tag `<figure class="esquema-original">`.
+- O relatório não menciona soldagem; por isso a etapa de montagem aparece como "Conexões".
+- A fórmula f = 1 / (2π√LC) e o simulador de L e C são fundamentação teórica (circuito LC ideal), não medições.
+
+## Estrutura
+
+```
+site-transmissor-fm-caseiro/
+├── index.html          ← conteúdo das 10 seções e ilustrações dos componentes (SVG)
+├── css/estilo.css      ← identidade visual, layout responsivo e Modo Apresentação
+├── js/site.js          ← animações, interações e Modo Apresentação (sem bibliotecas externas)
+├── assets/
+│   ├── fontes/         ← IBM Plex Sans e IBM Plex Mono (licença SIL OFL)
+│   ├── img/            ← lugar para a imagem do esquema original (veja LEIA-ME.txt)
+│   └── icone.svg
+└── netlify.toml        ← configuração para publicar no Netlify
+```
+
+## Manutenção
+
+- **Textos:** estão em `index.html`, um bloco `<section>` por seção.
+- **Cores e fontes:** variáveis no início de `css/estilo.css` (`--verde`, `--verde-luz`, `--fundo` etc.).
+- **Componentes:** cada cartão da galeria usa uma ilustração do `<svg class="sprite">` no início do `index.html`.
+
+## Publicar no Netlify
+
+- **Sem configurar nada:** entre em [app.netlify.com/drop](https://app.netlify.com/drop) com sua conta e arraste a
+  pasta `site-transmissor-fm-caseiro`. O Netlify cria um site novo, com endereço próprio, sem mexer em outros sites.
+- **Pelo GitHub:** no Netlify, *Add new site → Import an existing project*, escolha este repositório e use
+  `site-transmissor-fm-caseiro` como **Base directory** (o `netlify.toml` já define o resto).
