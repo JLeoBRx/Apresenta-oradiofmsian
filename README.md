@@ -50,7 +50,8 @@ Projeto independente, na branch própria **`main-transmissor-fm`** (sem relaçã
 │   ├── fontes/         ← IBM Plex Sans e IBM Plex Mono (licença SIL OFL)
 │   ├── img/            ← lugar para a imagem do esquema original (veja LEIA-ME.txt)
 │   └── icone.svg
-└── netlify.toml        ← configuração para publicar no Netlify
+├── netlify.toml        ← configuração para publicar no Netlify
+└── render.yaml         ← configuração para publicar no Render
 ```
 
 ## Manutenção
@@ -58,6 +59,20 @@ Projeto independente, na branch própria **`main-transmissor-fm`** (sem relaçã
 - **Textos:** estão em `index.html`, um bloco `<section>` por seção.
 - **Cores e fontes:** variáveis no início de `css/estilo.css` (`--verde`, `--verde-luz`, `--fundo` etc.).
 - **Componentes:** cada cartão da galeria usa uma ilustração do `<svg class="sprite">` no início do `index.html`.
+
+## Publicar no Render
+
+Esta branch tem o arquivo `render.yaml`, que cria um **site estático novo** no Render chamado
+`transmissor-fm-caseiro` (sem etapa de build e sem alterar nenhum outro site).
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/JLeoBRx/Apresenta-oradiofmsian/tree/main-transmissor-fm)
+
+1. Clique no botão acima e entre na sua conta do Render (dá para entrar com a conta do GitHub).
+2. Confira o serviço **transmissor-fm-caseiro** e confirme em **Deploy Blueprint**.
+3. Em cerca de um minuto o site fica no ar num endereço `https://….onrender.com`, mostrado no painel do Render.
+
+**Sem o botão:** no Render, **New → Static Site** → repositório `https://github.com/JLeoBRx/Apresenta-oradiofmsian`
+→ branch `main-transmissor-fm` → Build Command `echo ok` → Publish Directory `.` → **Deploy Static Site**.
 
 ## Publicar no Netlify
 

@@ -1,0 +1,20 @@
+# Blueprint do Render — publica este site estático (sem etapa de build).
+# Serviço novo e independente: não altera nenhum outro site.
+# Publicação com um clique:
+#   https://render.com/deploy?repo=https://github.com/JLeoBRx/Apresenta-oradiofmsian/tree/main-transmissor-fm
+services:
+  - type: web
+    name: transmissor-fm-caseiro
+    runtime: static
+    buildCommand: echo "Site estatico - nenhuma etapa de build"
+    staticPublishPath: ./
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
