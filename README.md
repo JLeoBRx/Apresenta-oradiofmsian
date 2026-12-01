@@ -103,6 +103,10 @@ prévias da projeção, cronômetros e botões grandes para conduzir a apresenta
 Se o navegador bloquear a nova janela, a apresentação mostra um link para abrir o modo apresentador em outra
 aba (que também se conecta) ou na mesma aba.
 
+**No link publicado no Claude** a página não pode abrir janelas novas. Para usar com o projetor, abra o mesmo
+link em **duas abas ou janelas** do mesmo navegador: numa fica a apresentação (no projetor); na outra, toque no
+botão do apresentador e em **Abrir o roteiro nesta aba**. As duas se conectam sozinhas, como no modo de duas janelas.
+
 ### Roteiro de falas e divisão do grupo
 
 O roteiro completo fica em [`roteiro/ROTEIRO.md`](roteiro/ROTEIRO.md), com uma folha por integrante

@@ -474,7 +474,13 @@
       if (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) { location.href = presenterUrl(); return; }
       if (presenterWin && !presenterWin.closed) { try { presenterWin.focus(); } catch (e) { /* ignora */ } return; }
       try { presenterWin = window.open(presenterUrl(), 'rf-presenter', 'width=1360,height=860'); } catch (e) { presenterWin = null; }
-      if (!presenterWin) toast('O navegador bloqueou a nova janela. <a href="' + presenterUrl() + '" target="_blank" rel="noopener">Abrir o modo apresentador em outra aba</a> ou <a href="' + presenterUrl() + '">nesta aba</a>.', 9000);
+      if (!presenterWin) {
+        /* dentro de uma página que não pode abrir janelas (como o link do Claude), as abas se conectam sozinhas */
+        var framed = true;
+        try { framed = window.top !== window.self; } catch (e) { framed = true; }
+        if (framed) toast('Esta página não pode abrir outra janela. Para usar com o projetor, abra <b>este mesmo link em outra aba ou janela</b> e, nela, toque no botão do apresentador: as duas se conectam sozinhas. <a href="' + presenterUrl() + '">Abrir o roteiro nesta aba</a>', 14000);
+        else toast('O navegador bloqueou a nova janela. <a href="' + presenterUrl() + '" target="_blank" rel="noopener">Abrir o modo apresentador em outra aba</a> ou <a href="' + presenterUrl() + '">nesta aba</a>.', 9000);
+      }
       else { toast('Modo apresentador aberto em outra janela: arraste-a para a tela do notebook.', 5000); setTimeout(broadcast, 900); }
     }
     Deck.openPresenter = openPresenter;
