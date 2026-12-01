@@ -1,0 +1,4 @@
+Coloque aqui a imagem do esquema eletrônico original (por exemplo, esquema-original.jpg).
+Depois, no index.html, na seção 06, preencha o atributo data-imagem:
+  <figure class="esquema-original" data-imagem="assets/img/esquema-original.jpg" hidden>
+A imagem passa a aparecer automaticamente na seção "Esquema eletrônico".
