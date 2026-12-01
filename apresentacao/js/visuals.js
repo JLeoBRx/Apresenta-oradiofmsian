@@ -1,9 +1,8 @@
 /* =====================================================================
    RÁDIO FM · MEC 2 — visualizações animadas
-   - Ondas de RF da capa e do encerramento (canvas)
+   - Ondas de RF da capa (canvas)
    - Osciloscópio didático de FM (canvas)
-   - Fluxo do sinal na arquitetura do circuito
-   - Dial de sintonia, receptores e contadores
+   - Receptores e contador dos resultados
    Cada visual roda apenas enquanto o slide está visível.
    ===================================================================== */
 (function () {
@@ -329,48 +328,7 @@
   }
 
   /* =================================================================
-     3 · FLUXO DO SINAL (arquitetura)
-     ================================================================= */
-  function Flow(el) {
-    var nodes = el.querySelectorAll('.flow-nodes li');
-    var glyphs = el.querySelectorAll('.flow-links .glyph');
-    var pulse = el.querySelector('.pulse');
-    var STEP = 285.333, TRACK = STEP * 5, PER = 7.4, DELAY = 1.3;
-
-    function paint(x, hold) {
-      each(nodes, function (n, i) {
-        var on = Math.abs(x - i * STEP) < 84 || (hold && i === 5);
-        n.classList.toggle('on', on && i < 4);
-        n.classList.toggle('exp', on && i >= 4);
-      });
-      each(glyphs, function (gl, k) { gl.classList.toggle('on', x > k * STEP + 60 && x < (k + 1) * STEP - 60); });
-    }
-
-    return {
-      frame: function (t) {
-        var tt = t - DELAY;
-        if (tt < 0) { el.classList.remove('is-running'); return; }
-        el.classList.add('is-running');
-        var ph = (tt % PER) / PER, tr = Math.min(1, ph / 0.8), x = tr * TRACK;
-        pulse.style.transform = 'translateX(' + x + 'px)';
-        /* após a antena o pulso esmaece: trecho previsto, não confirmado */
-        var op = x > STEP * 3 ? 1 - 0.55 * Math.min(1, (x - STEP * 3) / (STEP * 2)) : 1;
-        if (ph > 0.9) op *= Math.max(0, 1 - (ph - 0.9) / 0.1);
-        pulse.style.opacity = op;
-        paint(x, tr >= 1 && ph < 0.97);
-      },
-      still: function () { each(glyphs, function (gl) { gl.classList.add('on'); }); },
-      reset: function () {
-        el.classList.remove('is-running');
-        pulse.style.transform = ''; pulse.style.opacity = '';
-        each(nodes, function (n) { n.classList.remove('on', 'exp'); });
-        each(glyphs, function (gl) { gl.classList.remove('on'); });
-      }
-    };
-  }
-
-  /* =================================================================
-     4 · ELEMENTOS ESTÁTICOS GERADOS (ondas em ícones, dial, receptores)
+     3 · ELEMENTOS ESTÁTICOS GERADOS (ondas em ícones, receptores)
      ================================================================= */
   function wavePaths() {
     each(document.querySelectorAll('path[data-wave]'), function (p) {
@@ -384,18 +342,6 @@
       } else return;
       p.setAttribute('d', 'M' + pts.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L'));
     });
-  }
-
-  function dialTicks(slide) {
-    var g = slide.querySelector('.dial .ticks');
-    if (!g) return;
-    var s = '';
-    for (var mhz = 88; mhz <= 108; mhz++) {
-      var x = 60 + (mhz - 88) * 37, mj = mhz % 2 === 0;
-      s += '<line class="tick' + (mj ? ' mj' : '') + '" x1="' + x + '" y1="182" x2="' + x + '" y2="' + (mj ? 140 : 158) + '"/>';
-      if ((mhz - 88) % 4 === 0) s += '<text class="tlabel" x="' + x + '" y="118">' + mhz + '</text>';
-    }
-    g.innerHTML = s;
   }
 
   function receivers(slide) {
@@ -424,7 +370,7 @@
   }
 
   /* =================================================================
-     5 · MONTAGEM
+     4 · MONTAGEM
      ================================================================= */
   wavePaths();
 
@@ -432,12 +378,6 @@
 
   var s4 = document.getElementById('fm');
   if (s4) bind(s4, FMScope(s4.querySelector('canvas[data-fx="fm"]'), s4));
-
-  var s5 = document.getElementById('arquitetura');
-  if (s5) bind(s5, Flow(s5.querySelector('.flow')));
-
-  var s11 = document.getElementById('testes');
-  if (s11) dialTicks(s11);
 
   var s12 = document.getElementById('resultados');
   if (s12) {

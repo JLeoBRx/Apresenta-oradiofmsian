@@ -9,27 +9,21 @@ As imagens foram extraídas do relatório **sem edição** e estão em `apresent
 
 | Arquivo | Origem no relatório | Uso na apresentação |
 | --- | --- | --- |
-| `fig1-esquema-referencia.jpg` | Figura 1 – Esquema eletrônico utilizado como referência | Slide 7 (com destaques sobrepostos, sem redesenho) |
-| `fig2-montagem-geral.jpg` | Figura 2 – Vista geral da montagem acomodada na caixa | Slides 2 e 9 |
-| `fig3-detalhe-placa.jpg` | Figura 3 – Detalhe da placa e das conexões soldadas | Slide 8 |
-| `fig4-tampa-antena.jpg` | Figura 4 – Parte externa da caixa e passagem do fio da antena | Slides 8 e 10 |
-| `fig5-caixa-estrutura.jpg` | Figura 5 – Estrutura externa e tampa da caixa | Slides 8 e 10 |
+| `fig1-esquema-referencia.jpg` | Figura 1 – Esquema eletrônico utilizado como referência | Slide 3 (com destaques sobrepostos, sem redesenho) |
+| `fig2-montagem-geral.jpg` | Figura 2 – Vista geral da montagem acomodada na caixa | Slide 4 (recorte com marcadores) |
+| `fig3-detalhe-placa.jpg` | Figura 3 – Detalhe da placa e das conexões soldadas | Não exibida na versão de 5 slides (mantida em `originais/`) |
+| `fig4-tampa-antena.jpg` | Figura 4 – Parte externa da caixa e passagem do fio da antena | Slide 4 |
+| `fig5-caixa-estrutura.jpg` | Figura 5 – Estrutura externa e tampa da caixa | Slide 4 |
 
-Os demais arquivos em `apresentacao/assets/img/` são **recortes** dessas fotografias, usados para os
-marcadores de anotação:
+Os demais arquivos em `apresentacao/assets/img/` são **recortes** dessas fotografias, usados no slide 4:
 
 | Arquivo | Recorte de | Região (px no original) |
 | --- | --- | --- |
 | `montagem-geral-recorte.jpg` | Figura 2 | x 60–864, y 360–1240 |
-| `montagem-detalhe-componentes.jpg` | Figura 2 | x 240–560, y 640–880 (ampliado 2,5× por interpolação Lanczos) |
-| `tampa-antena-recorte.jpg` | Figura 4 | x 0–864, y 60–1280 |
 | `tampa-antena-quadrado.jpg` | Figura 4 | x 0–864, y 200–1064 |
-| `caixa-estrutura-recorte.jpg` | Figura 5 | x 0–864, y 240–1460 |
 | `caixa-estrutura-faixa.jpg` | Figura 5 | x 0–864, y 640–1233 |
-| `caixa-inscricao-detalhe.jpg` | Figura 5 | x 150–850, y 1080–1220 (ampliado 1,5×) |
 
-No slide 2 a fotografia recebe apenas um leve ajuste de saturação/brilho e um degradê lateral para se
-integrar ao fundo escuro; o conteúdo da imagem não é alterado.
+Os recortes não alteram o conteúdo das fotografias; os marcadores numerados são sobrepostos à imagem.
 
 ## Imagens geradas a partir dos slides
 
@@ -65,12 +59,12 @@ A Tabela 1 do relatório lista os resistores como “10 kΩ, 27 kΩ e 4,7 kΩ”
 (Figura 1), o resistor ligado ao emissor do BC547 está identificado como **470 Ω**. A apresentação segue
 a imagem do esquema e registra a divergência:
 
-- slide 6 — nota de rodapé na lista de componentes;
-- slide 13 — exemplo de verificação no item “Valores dos componentes”.
+- slide 3 — etapa “Polarização”, com a observação de que a tabela registra 4,7 kΩ;
+- slide 5 — exemplo de verificação no item “Valores dos componentes”.
 
 O valor efetivamente montado não foi medido, portanto a divergência **não** é apresentada como causa da falha.
 
-## Interpretação do esquema (slide 7)
+## Interpretação do esquema (slide 3)
 
 A leitura em blocos segue as ligações visíveis na Figura 1:
 
@@ -84,9 +78,8 @@ de operação) descrevem o princípio desse tipo de circuito; nenhuma grandeza f
 
 ## Elementos ilustrativos
 
-- **Slide 4:** o osciloscópio de FM usa frequências fora de escala para tornar a variação visível
-  (identificado no próprio gráfico).
-- **Slide 11:** a escala 88–108 MHz do dial representa a faixa de FM comercial de forma genérica
-  (identificada como “escala ilustrativa”); não indica a frequência do circuito.
-- **Slide 12:** cada receptor (RX 01 a RX 10) representa um dos dez aparelhos testados; os ícones são
+- **Slide 2:** o osciloscópio de FM usa frequências fora de escala para tornar a variação visível
+  (identificado no próprio gráfico). A cadeia microfone → receptor mostra o funcionamento previsto
+  pelo esquema e está marcada como não confirmada nos testes.
+- **Slide 5:** cada receptor (RX 01 a RX 10) representa um dos dez aparelhos testados; os ícones são
   ilustrações, não fotografias dos aparelhos.

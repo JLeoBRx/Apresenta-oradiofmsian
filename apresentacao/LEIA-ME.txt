@@ -18,7 +18,7 @@ TECLAS
   Tela preta ......... B
   Atalhos ............ H
 
-  O slide 7 tem 4 etapas: cada avanço destaca um bloco do esquema.
+  São 5 slides. O slide 3 tem 4 etapas: cada avanço destaca um bloco do esquema.
 
 PDF
   Pronto em: exportacao/Radio_FM_MEC2_apresentacao.pdf

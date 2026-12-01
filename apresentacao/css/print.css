@@ -37,7 +37,7 @@ html.print-mode, .print-mode body {
   -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 46%, #000 25%, transparent 100%);
           mask-image: radial-gradient(ellipse 70% 72% at 50% 46%, #000 25%, transparent 100%);
 }
-.print-mode .s1::before, .print-mode .s15::before { opacity: .55; }
+.print-mode .s1::before { opacity: .55; }
 
 /* tudo no estado final, sem animação */
 .print-mode *, .print-mode *::before, .print-mode *::after { animation: none !important; transition: none !important; }
@@ -46,14 +46,10 @@ html.print-mode, .print-mode body {
 .print-mode .pin::after { display: none; }
 .print-mode .s1-antenna { opacity: 1; }
 
-/* 04 · ondas da cadeia em posição fixa */
-.print-mode .arcs i { opacity: .85; }
-.print-mode .arcs i:nth-child(1) { transform: translateX(40px); }
-.print-mode .arcs i:nth-child(2) { transform: translateX(130px); }
-.print-mode .arcs i:nth-child(3) { transform: translateX(220px); }
-.print-mode .arcs i:nth-child(4) { transform: translateX(310px); }
+/* 02 · pulso da cadeia oculto (é só animação) */
+.print-mode .chain-pulso { display: none; }
 
-/* 07 · todos os blocos destacados e explicados */
+/* 03 · todos os blocos destacados e explicados */
 .print-mode .s7 .grp { opacity: 1; }
 .print-mode .s7 .hl { stroke-dashoffset: 0; }
 .print-mode .s7-intro .hint-step { display: none; }
@@ -67,23 +63,12 @@ html.print-mode, .print-mode body {
 .print-mode .eq-chip .eq { font-size: 20px; }
 .print-mode .eq-chip .eq-note { font-size: 13px; }
 
-/* 11 · ponteiro do dial em posição intermediária */
-.print-mode .dial .needle { transform: translateX(430px); }
-
-/* 12 · receptores visíveis com o estado final */
+/* 05 · receptores visíveis com o estado final */
 .print-mode .rx, .print-mode .rx-st { opacity: 1 !important; transform: none !important; }
-.print-mode .ring { opacity: 1 !important; transform: translate(-50%, -50%) !important; }
 
 /* texto com gradiente (background-clip) gera moldura em alguns leitores de PDF: cor sólida */
 .print-mode .s1-title .w2, .print-mode .st-tested .num {
   background: none; color: #4fdcff; -webkit-text-fill-color: #4fdcff;
-}
-
-/* 02 · fusão da foto com o fundo sem máscara (evita imagem rasterizada pesada no PDF) */
-.print-mode .s2-photo img { -webkit-mask-image: none; mask-image: none; filter: none; }
-.print-mode .s2-photo::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: linear-gradient(90deg, #060d1b 0%, rgba(6, 13, 27, .62) 18%, rgba(6, 13, 27, .12) 42%, rgba(6, 13, 27, .08) 100%);
 }
 
 /* Sombras desfocadas, filtros e máscaras viram imagens pesadas no PDF:
@@ -92,9 +77,7 @@ html.print-mode, .print-mode body {
   box-shadow: none !important; text-shadow: none !important; filter: none !important;
 }
 .print-mode .slide::before { -webkit-mask-image: none; mask-image: none; opacity: .55; }
-.print-mode .ph, .print-mode .s9-main, .print-mode .s10-insc img { box-shadow: 0 0 0 1px rgba(148, 178, 226, .22) !important; }
-.print-mode .s9-zoom { box-shadow: 0 0 0 2px rgba(147, 235, 255, .55) !important; }
-.print-mode .zoom-box { box-shadow: 0 0 0 9999px rgba(2, 6, 14, .28) !important; }
+.print-mode .ph, .print-mode .p4-main { box-shadow: 0 0 0 1px rgba(148, 178, 226, .22) !important; }
 .print-mode .pin { box-shadow: 0 0 0 5px rgba(53, 214, 255, .16) !important; }
 .print-mode .led { box-shadow: 0 0 0 4px rgba(53, 214, 255, .14) !important; }
 .print-mode .led-alert { box-shadow: 0 0 0 4px rgba(255, 106, 95, .14) !important; }

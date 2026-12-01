@@ -5,7 +5,7 @@ desenvolvido no curso **Técnico em Mecatrônica do IFSP**, turma **MEC 2**, dis
 
 **Integrantes:** Pedro Henrique · Matheus Agabio · Lucas Godoy · Leonardo Henck
 
-A apresentação foi feita em HTML, CSS e JavaScript, em formato 16:9, com animações e navegação própria.
+A apresentação tem **5 slides**, feita em HTML, CSS e JavaScript, em formato 16:9, com animações e navegação própria.
 Funciona **offline**, abrindo o arquivo direto do computador ou de um pendrive — não depende de internet,
 servidor ou programa extra.
 
@@ -54,9 +54,9 @@ sozinho; sem essa conexão, use **Manual Deploy → Deploy latest commit** no pa
 | `→` `espaço` `Page Down` `Enter` | Avançar (slide ou etapa interna) |
 | `←` `Page Up` `Backspace` | Voltar |
 | `Home` / `End` | Primeiro / último slide |
-| número + `Enter` | Ir direto para o slide (ex.: `1` `2` `Enter` abre o slide 12) |
+| número + `Enter` | Ir direto para o slide (ex.: `4` `Enter` abre o slide 4) |
 | `F` | Tela cheia |
-| `G` | Visão geral: miniaturas dos 15 slides para pular direto a qualquer um |
+| `G` | Visão geral: miniaturas dos 5 slides para pular direto a qualquer um |
 | `N` | Mostrar notas do apresentador na tela |
 | `P` | Abrir a janela do apresentador (notas, próximo slide e cronômetro) |
 | `B` ou `.` | Tela preta (pausa) |
@@ -65,8 +65,7 @@ sozinho; sem essa conexão, use **Manual Deploy → Deploy latest commit** no pa
 
 Também há botões de **anterior / próximo / visão geral / notas / atalhos / tela cheia** no canto inferior
 direito (aparecem ao mover o mouse) e uma **barra de progresso segmentada** na borda inferior. O rodapé de cada
-slide mostra o capítulo (I · Projeto, II · Fundamentos, III · Circuito, IV · Construção, V · Validação,
-VI · Conclusão). Em tela cheia, a apresentação pede ao sistema para **não apagar a tela** durante a exposição.
+slide mostra o capítulo (Projeto, Circuito, Montagem e testes, Resultados). Em tela cheia, a apresentação pede ao sistema para **não apagar a tela** durante a exposição.
 
 No **celular**, deslize para os lados para trocar de slide; na vertical aparece a sugestão de girar o aparelho.
 
@@ -83,7 +82,7 @@ Se o navegador bloquear a janela (pop-up), libere pop-ups para o arquivo ou use 
 
 ### Slide com etapas
 
-O **slide 7 (Esquema eletrônico)** tem 4 etapas: cada avanço destaca um bloco do esquema original
+O **slide 3 (O circuito)** tem 4 etapas: cada avanço destaca um bloco do esquema original
 (entrada de áudio → polarização → oscilador → saída e alimentação). Também é possível clicar em cada bloco.
 
 ---
@@ -91,7 +90,7 @@ O **slide 7 (Esquema eletrônico)** tem 4 etapas: cada avanço destaca um bloco 
 ## Versão em PDF / impressão
 
 - **PDF pronto:** [`apresentacao/exportacao/Radio_FM_MEC2_apresentacao.pdf`](apresentacao/exportacao/Radio_FM_MEC2_apresentacao.pdf)
-  — 15 páginas 16:9, com todas as etapas visíveis e as animações no estado final. Também pode ser baixado
+  — 5 páginas 16:9, com todas as etapas visíveis e as animações no estado final. Também pode ser baixado
   pelo botão **PDF** da visão geral (`G`) ou do painel de atalhos (`H`).
 - **Gerar pelo navegador (sem instalar nada):**
   1. Abra `apresentacao/index.html?print` no Chrome ou Edge (acrescente `?print` ao final do endereço).
@@ -119,11 +118,11 @@ apresentacao/
 ├── LEIA-ME.txt                ← instruções rápidas (para quem recebe só a pasta)
 ├── css/
 │   ├── base.css               ← fontes, cores, palco 16:9, transições e interface
-│   ├── slides.css             ← composição de cada slide
+│   ├── slides.css             ← composição dos 5 slides
 │   └── print.css              ← versão para impressão / PDF
 ├── js/
 │   ├── deck.js                ← navegação, etapas, tela cheia, notas, janela do apresentador
-│   └── visuals.js             ← animações (ondas de RF, osciloscópio FM, fluxo do sinal, dial, receptores)
+│   └── visuals.js             ← animações (ondas de RF, osciloscópio FM, receptores)
 ├── assets/
 │   ├── fonts/                 ← Space Grotesk, Inter e JetBrains Mono (licença SIL OFL, inclusas)
 │   ├── miniaturas/            ← miniaturas dos slides (visão geral e janela do apresentador)
@@ -141,41 +140,31 @@ docs/
 └── recursos-e-fidelidade.md   ← origem de cada imagem e critérios de fidelidade técnica
 ```
 
-### Roteiro dos 15 slides
+### Roteiro dos 5 slides
 
-| # | Slide | Destaque visual |
+| # | Slide | Conteúdo e destaque visual |
 | --- | --- | --- |
-| 1 | Capa | Abertura com ondas de rádio se propagando a partir de uma antena e trilhas de circuito |
-| 2 | Apresentação do projeto | Fotografia da montagem integrada ao fundo |
-| 3 | Objetivos | Objetivo geral + seis objetivos específicos com ícones técnicos |
-| 4 | Como funciona a transmissão FM | Osciloscópio animado: áudio, portadora, portadora modulada e frequência instantânea |
-| 5 | Arquitetura do circuito | Diagrama de blocos com pulso de sinal percorrendo cada etapa |
-| 6 | Componentes eletrônicos | Símbolos esquemáticos, valores do esquema e função de cada componente |
-| 7 | Esquema eletrônico | Imagem original do esquema com destaques por etapa (4 passos) |
-| 8 | Desenvolvimento e montagem | Linha do tempo + fotografias reais |
-| 9 | A montagem física | Foto grande com marcadores e ampliação da região dos componentes |
-| 10 | Estrutura externa | Caixa, passagem da antena pela tampa e inscrição “Rádio-FM” |
-| 11 | Procedimento de testes | Dial de sintonia animado e lista do que não foi registrado |
-| 12 | Resultados obtidos | 10 rádios testados · 0 captaram o sinal |
-| 13 | Análise das dificuldades | Matriz de hipóteses de diagnóstico (nenhuma comprovada) |
-| 14 | Conclusão e aprendizados | Aprendizados práticos e conclusão |
-| 15 | Encerramento | Frase final, integrantes e IFSP |
+| 1 | Capa | Título, IFSP · MEC 2 · SIAN · 2026 e integrantes; ondas de rádio saindo de uma antena |
+| 2 | Projeto e funcionamento | Proposta, objetivo e teste; osciloscópio animado de FM e cadeia microfone → oscilador BC547 → antena → receptor (fluxo previsto, recepção não confirmada) |
+| 3 | O circuito | Imagem original do esquema com destaques em 4 etapas e valores do esquema (não medidos) |
+| 4 | Montagem e testes | Foto real com marcadores, etapas da montagem, caixa e antena pela tampa; procedimento de teste e o que não foi registrado |
+| 5 | Resultados e conclusão | 10 rádios testados · 0 captaram o sinal; hipóteses (nenhuma comprovada); aprendizados, frase final e integrantes |
 
 ---
 
 ## Fidelidade técnica
 
 - As fotografias e o esquema são os **originais do relatório do projeto**; nenhuma imagem foi substituída
-  por circuito fictício e o esquema **não foi redesenhado** (os destaques do slide 7 são sobrepostos à imagem).
+  por circuito fictício e o esquema **não foi redesenhado** (os destaques do slide 3 são sobrepostos à imagem).
 - Todos os valores de componentes são os **indicados no esquema de referência** e estão sinalizados como
   **não medidos na montagem**.
 - **Não** são informadas frequência de operação nem tensão usada nos testes, porque não foram registradas.
 - O resultado é apresentado como foi obtido: **10 rádios testados, nenhum captou o sinal**. A causa
-  **não foi identificada**; os pontos do slide 13 são hipóteses para diagnóstico posterior.
+  **não foi identificada**; os pontos do slide 5 são hipóteses para diagnóstico posterior.
 - **Divergência encontrada:** a imagem do esquema indica **470 Ω** para o resistor de emissor, enquanto a
   Tabela 1 do relatório registra **4,7 kΩ**. A apresentação usa o valor da imagem e mostra a divergência
-  em nota (slide 6) e como item de verificação (slide 13).
-- O gráfico de FM (slide 4) e a escala do dial (slide 11) são **ilustrativos** e estão identificados como tal.
+  na etapa de polarização (slide 3) e como item de verificação (slide 5).
+- O gráfico de FM (slide 2) é **ilustrativo** e está identificado como “representação fora de escala”.
 
 Detalhes em [`docs/recursos-e-fidelidade.md`](docs/recursos-e-fidelidade.md).
 
