@@ -228,37 +228,30 @@
 .p4-teste .nr { font-size: 16px; color: var(--text-3); }
 
 /* =========================== 05 · CONCLUSÃO (só o nosso rádio) =========================== */
-/* o que fizemos: quatro cartões com ícone */
-.conc-fizemos { position: absolute; left: var(--px); right: var(--px); top: 250px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+/* à esquerda, o que fizemos (grade 2 × 2); à direita, o nosso rádio e a lição */
+.conc-fizemos { position: absolute; left: var(--px); top: 280px; width: 840px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .conc-fizemos li {
-  display: grid; grid-template-columns: 64px 1fr; column-gap: 18px; align-items: center;
-  padding: 22px 22px; border-radius: 16px; border: 1px solid var(--line-2);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 300px;
+  padding: 30px 32px; border-radius: 18px; border: 1px solid var(--line-2);
   background: linear-gradient(180deg, rgba(10, 20, 40, .7), rgba(5, 11, 24, .5)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
 }
 .conc-fizemos .node {
-  grid-row: 1 / span 2; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; color: var(--cyan-2);
+  width: 76px; height: 76px; margin-bottom: 20px; border-radius: 20px; display: grid; place-items: center; color: var(--cyan-2);
   border: 1px solid rgba(53, 214, 255, .45); background: radial-gradient(circle at 50% 30%, rgba(53, 214, 255, .2), #07101f 75%);
 }
-.conc-fizemos .ico { width: 36px; height: 36px; }
-.conc-fizemos b { font: 600 24px/1.15 var(--f-display); color: #fff; }
-.conc-fizemos small { margin-top: 4px; font: 400 16px/1.35 var(--f-text); color: var(--text-3); }
+.conc-fizemos .ico { width: 42px; height: 42px; }
+.conc-fizemos b { font: 600 30px/1.15 var(--f-display); color: #fff; }
+.conc-fizemos small { margin-top: 8px; min-height: 2.8em; font: 400 20px/1.4 var(--f-text); color: var(--text-3); } /* duas linhas sempre: ícones alinhados */
 
-/* sobre o nosso rádio e a lição */
-.conc-cards { position: absolute; left: var(--px); right: var(--px); top: 452px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-.conc-card { padding: 26px 30px 28px; border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
-.conc-card .label { display: inline-flex; align-items: center; gap: 12px; }
-.conc-card p { margin: 12px 0 0; font: 400 23px/1.45 var(--f-text); color: var(--text-2); }
+.conc-cards { position: absolute; left: 980px; right: var(--px); top: 280px; display: flex; flex-direction: column; gap: 24px; }
+.conc-card { min-height: 300px; padding: 34px 38px; border-radius: 18px; display: flex; flex-direction: column; justify-content: center; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.conc-card .label { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; }
+.conc-card p { margin: 16px 0 0; font: 400 28px/1.45 var(--f-text); color: var(--text-2); }
 .conc-card p b { color: #fff; font-weight: 600; }
 .conc-radio { border: 1px solid var(--line-2); background: linear-gradient(90deg, rgba(148, 178, 226, .08), rgba(148, 178, 226, .01)); }
 .conc-radio .label { color: var(--cyan-2); }
 .conc-licao { border: 1px solid rgba(53, 214, 255, .35); background: linear-gradient(90deg, rgba(53, 214, 255, .09), rgba(53, 214, 255, .01)); }
 .conc-licao .label { color: var(--cyan); }
-
-/* a frase final em destaque */
-.conc-frase { position: absolute; left: 200px; right: 200px; top: 718px; margin: 0; padding-top: 34px; text-align: center; }
-.conc-frase::before { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 3px; margin-left: -60px; border-radius: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
-.conc-frase p { margin: 0; font: 500 46px/1.28 var(--f-display); letter-spacing: -.018em; color: #fff; text-wrap: balance; }
-.conc-frase em { font-style: normal; background: linear-gradient(100deg, #b5f1ff, var(--cyan) 45%, var(--blue-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* =========================== 06 · FIM (par com a capa) =========================== */
 .fim .fx { z-index: 0; opacity: 0; transition: opacity 1.6s var(--ease) .1s; }

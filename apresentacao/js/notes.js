@@ -13,7 +13,7 @@
      topicos       nome de cada etapa do slide (vazio = slide sem etapas);
                    a etapa 0 é a visão geral, sem destaque
      falas         na ordem: { etapa, quem, rotulo, texto }
-     encerramento  frase final e transição: { quem, texto }
+     encerramento  frase de encerramento e transição: { quem, texto }
      perguntas     respostas curtas, caso a turma pergunte: "Pergunta? Resposta."
 
    Orientações entre colchetes NÃO são faladas:
@@ -126,9 +126,7 @@ window.RF_NOTES = {
       { etapa: 0, quem: "Leonardo Henck", rotulo: "Sobre o nosso rádio",
         texto: "[APONTAR PARA A TELA] O nosso rádio foi montado, com a placa, as soldas, a caixa e a antena. O próximo passo é revisar o circuito e fazer medições elétricas, para confirmar o funcionamento." },
       { etapa: 0, quem: "Pedro Henrique", rotulo: "A lição",
-        texto: "A experiência mostrou que montar um circuito não garante, por si só, que ele funcione: é preciso testar cada etapa e fazer medições para localizar erros e confirmar o resultado." },
-      { etapa: 0, quem: "Pedro Henrique", rotulo: "Frase final",
-        texto: "[OLHAR PARA A TURMA] Fica a nossa conclusão: na engenharia, o desenvolvimento não termina na montagem; é a validação experimental que permite confirmar o funcionamento de um sistema." }
+        texto: "A experiência mostrou que montar um circuito não garante, por si só, que ele funcione: é preciso testar cada etapa e fazer medições para localizar erros e confirmar o resultado." }
     ],
     encerramento: { quem: "Pedro Henrique", texto: "E assim chegamos ao fim da nossa apresentação." },
     perguntas: [

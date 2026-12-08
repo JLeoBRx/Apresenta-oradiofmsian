@@ -2,7 +2,7 @@
 
 > Gerado automaticamente de `apresentacao/js/notes.js` por `node ferramentas/gerar-roteiro.js`. Não edite à mão.
 
-**Tempo total estimado:** cerca de 6 minutos (06:05).
+**Tempo total estimado:** cerca de 6 minutos (05:55).
 
 As orientações entre colchetes, como *[APONTAR PARA A FOTO]*, **não são faladas**.
 
@@ -14,12 +14,12 @@ As orientações entre colchetes, como *[APONTAR PARA A FOTO]*, **não são fala
 | 2 | Projeto e funcionamento | Matheus Agabio | 01:05 |
 | 3 | O circuito | Lucas Godoy | 01:45 |
 | 4 | Montagem e testes | Leonardo Henck | 01:15 |
-| 5 | Conclusão | Leonardo Henck e Pedro Henrique | 01:00 |
+| 5 | Conclusão | Leonardo Henck e Pedro Henrique | 00:50 |
 | 6 | Fim | Pedro Henrique | 00:15 |
 
 | Integrante | Tempo de fala |
 | --- | --- |
-| Pedro Henrique | 01:12 |
+| Pedro Henrique | 01:01 |
 | Matheus Agabio | 00:58 |
 | Lucas Godoy | 01:39 |
 | Leonardo Henck | 01:36 |
@@ -184,7 +184,7 @@ E agora, a nossa conclusão.
 
 ## 5. Conclusão
 
-**Quem fala:** Leonardo Henck e Pedro Henrique · **Tempo estimado:** 01:00
+**Quem fala:** Leonardo Henck e Pedro Henrique · **Tempo estimado:** 00:50
 
 ### O que fizemos — Leonardo Henck (≈ 13 s)
 
@@ -199,10 +199,6 @@ E agora, a nossa conclusão.
 ### A lição — Pedro Henrique (≈ 13 s)
 
 A experiência mostrou que montar um circuito não garante, por si só, que ele funcione: é preciso testar cada etapa e fazer medições para localizar erros e confirmar o resultado.
-
-### Frase final — Pedro Henrique (≈ 11 s)
-
-*[OLHAR PARA A TURMA]* Fica a nossa conclusão: na engenharia, o desenvolvimento não termina na montagem; é a validação experimental que permite confirmar o funcionamento de um sistema.
 
 ### Encerramento e transição — Pedro Henrique (≈ 3 s)
 

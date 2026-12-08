@@ -65,7 +65,7 @@ html.print-mode, .print-mode body {
 /* 05 · receptores visíveis com o estado final */
 
 /* texto com gradiente (background-clip) gera moldura em alguns leitores de PDF: cor sólida */
-.print-mode .s1-title .w2, .print-mode .fim-title, .print-mode .conc-frase em {
+.print-mode .s1-title .w2, .print-mode .fim-title {
   background: none; color: #4fdcff; -webkit-text-fill-color: #4fdcff;
 }
 

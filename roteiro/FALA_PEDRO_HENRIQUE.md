@@ -2,7 +2,7 @@
 
 > Gerado automaticamente de `apresentacao/js/notes.js`. Não edite à mão.
 
-**Seu tempo de fala:** cerca de 01:12. As orientações entre colchetes não são faladas.
+**Seu tempo de fala:** cerca de 01:01. As orientações entre colchetes não são faladas.
 
 ---
 
@@ -36,10 +36,6 @@ Para começar, o Matheus explica o projeto e como funciona a transmissão em FM.
 ### A lição (≈ 13 s)
 
 A experiência mostrou que montar um circuito não garante, por si só, que ele funcione: é preciso testar cada etapa e fazer medições para localizar erros e confirmar o resultado.
-
-### Frase final (≈ 11 s)
-
-*[OLHAR PARA A TURMA]* Fica a nossa conclusão: na engenharia, o desenvolvimento não termina na montagem; é a validação experimental que permite confirmar o funcionamento de um sistema.
 
 ### Encerramento e transição (≈ 3 s)
 
