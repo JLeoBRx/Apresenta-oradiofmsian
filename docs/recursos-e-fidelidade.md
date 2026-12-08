@@ -11,7 +11,7 @@ As imagens foram extraídas do relatório **sem edição** e estão em `apresent
 | --- | --- | --- |
 | `fig1-esquema-referencia.jpg` | Figura 1 – Esquema eletrônico utilizado como referência | Slide 3 (com destaques e números sobrepostos, sem redesenho) |
 | `fig2-montagem-geral.jpg` | Figura 2 – Vista geral da montagem acomodada na caixa | Slide 4 (recorte com marcadores) |
-| `fig3-detalhe-placa.jpg` | Figura 3 – Detalhe da placa e das conexões soldadas | Slide 5 (recorte com os pontos a examinar) |
+| `fig3-detalhe-placa.jpg` | Figura 3 – Detalhe da placa e das conexões soldadas | Não exibida na versão atual (mantida em `originais/`) |
 | `fig4-tampa-antena.jpg` | Figura 4 – Parte externa da caixa e passagem do fio da antena | Slide 4 |
 | `fig5-caixa-estrutura.jpg` | Figura 5 – Estrutura externa e tampa da caixa | Slide 4 |
 
@@ -24,19 +24,9 @@ Os demais arquivos em `apresentacao/assets/img/` são **recortes** dessas fotogr
 | `montagem-geral-recorte.jpg` | Figura 2 | x 60–864, y 360–1240 | Slide 4 |
 | `tampa-antena-quadrado.jpg` | Figura 4 | x 0–864, y 200–1064 | Slide 4 |
 | `caixa-estrutura-faixa.jpg` | Figura 5 | x 0–864, y 640–1233 | Slide 4 |
-| `placa-detalhe-recorte.jpg` | Figura 3 | x 267–864, y 640–1280 | Slide 5 |
 
 Os recortes não alteram o conteúdo das fotografias; os marcadores numerados são sobrepostos à imagem.
 No slide 4, a aproximação de cada etapa é só um zoom de exibição sobre o mesmo recorte.
-
-### Marcadores da foto da placa (slide 5)
-
-O relatório afirma que “nas fotografias é possível observar resistores, capacitores, o transistor e as
-bobinas feitas com fio de cobre” (seção 5). Os números na Figura 3 indicam apenas **onde** estão as soldas,
-o transistor, um dos resistores e a bobina, para localizar os pontos que a seção 7 manda examinar
-(soldas e continuidade, posição dos terminais do transistor, valores dos componentes, bobina). Os itens
-“tensão de alimentação” e “frequência gerada pelo oscilador” não têm marcador, porque não correspondem a um
-ponto da foto. Nenhum marcador indica defeito: a causa da falha não foi identificada.
 
 ## Imagens geradas a partir dos slides
 
@@ -73,7 +63,7 @@ A Tabela 1 do relatório lista os resistores como “10 kΩ, 27 kΩ e 4,7 kΩ”
 a imagem do esquema e registra a divergência:
 
 - slide 3 — etapa “Polarização”, com a observação de que a tabela registra 4,7 kΩ;
-- slide 5 — exemplo de verificação no item “Valores dos componentes”.
+- roteiro do apresentador — respostas de “Se perguntarem” (slides 3 e 5).
 
 O valor efetivamente montado não foi medido, portanto a divergência **não** é apresentada como causa da falha.
 
@@ -99,9 +89,8 @@ transmissão não confirmada e causa não identificada. A divisão das falas ent
 
 ## Elementos ilustrativos
 
-- **Slide 2:** o osciloscópio de FM usa frequências fora de escala para tornar a variação visível
-  (identificado no próprio gráfico). A cadeia microfone → receptor mostra o funcionamento previsto
-  pelo esquema e está marcada como não confirmada nos testes.
-- **Slide 5:** a conclusão fala só do nosso rádio. Os indicadores coloridos do painel (verde: montado;
-  vermelho: transmissão não confirmada; contorno amarelo: não identificado ou não registrado) apenas
-  resumem o que o relatório diz; não são medições.
+- **Capa e fim:** as ondas e as trilhas de circuito ao fundo são decorativas; não representam o sinal do circuito.
+- **Slide 2:** “Como funciona” descreve o funcionamento previsto de um transmissor FM, com o texto da seção 3
+  do relatório (fundamentação); não é o resultado do teste.
+- **Slide 5:** a conclusão fala só do nosso rádio e não afirma que a transmissão funcionou; aponta o próximo
+  passo indicado na seção 8 do relatório (revisar o circuito e fazer medições elétricas).

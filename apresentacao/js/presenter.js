@@ -20,7 +20,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var CUE_SECONDS = {
     "AGUARDAR A ANIMAÇÃO": 2, "FAZER UMA PAUSA": 2, "OLHAR PARA A TURMA": 1, "APONTAR PARA O GRÁFICO": 1,
-    "APONTAR PARA A CADEIA": 1, "APONTAR PARA O ESQUEMA": 1, "APONTAR PARA A FOTO": 1, "MOSTRAR A FOTO AMPLIADA": 3
+    "APONTAR PARA A CADEIA": 1, "APONTAR PARA O ESQUEMA": 1, "APONTAR PARA A FOTO": 1, "APONTAR PARA A TELA": 1, "MOSTRAR A FOTO AMPLIADA": 3
   };
   var LIST = Object.keys(NOTES).map(function (id) {
     var n = NOTES[id];

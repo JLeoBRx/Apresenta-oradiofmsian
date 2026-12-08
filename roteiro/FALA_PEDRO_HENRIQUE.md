@@ -2,7 +2,7 @@
 
 > Gerado automaticamente de `apresentacao/js/notes.js`. Não edite à mão.
 
-**Seu tempo de fala:** cerca de 01:17. As orientações entre colchetes não são faladas.
+**Seu tempo de fala:** cerca de 01:12. As orientações entre colchetes não são faladas.
 
 ---
 
@@ -29,13 +29,13 @@ Para começar, o Matheus explica o projeto e como funciona a transmissão em FM.
 
 ---
 
-## Slide 5 · Resultados e conclusão
+## Slide 5 · Conclusão
 
-*Antes de você, Leonardo Henck termina com: “Os números na foto só mostram onde ficam essas peças: são hipóteses, nenhuma comprovada.”*
+*Antes de você, Leonardo Henck termina com: “O próximo passo é revisar o circuito e fazer medições elétricas, para confirmar o funcionamento.”*
 
-### Aprendizados (≈ 17 s)
+### A lição (≈ 13 s)
 
-Mesmo sem a recepção, o projeto ensinou muito: ler um esquema, identificar componentes, soldar e montar o circuito. E mostrou que montar um circuito não garante, por si só, que ele funcione: é preciso testar cada etapa e fazer medições.
+A experiência mostrou que montar um circuito não garante, por si só, que ele funcione: é preciso testar cada etapa e fazer medições para localizar erros e confirmar o resultado.
 
 ### Frase final (≈ 11 s)
 
@@ -49,10 +49,9 @@ E assim chegamos ao fim da nossa apresentação.
 
 **Se perguntarem:**
 
-- **Então o projeto não deu certo?** A transmissão não foi confirmada. O relatório apresenta o resultado como foi obtido, sem atribuir a falha a um componente específico.
-- **Qual foi o problema?** Não foi identificado. Os pontos da lista são hipóteses para um diagnóstico posterior; nenhum foi comprovado.
-- **O que fariam numa nova tentativa?** Conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes e a tensão de alimentação; revisar a bobina; e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM.
-- **Os números na foto mostram defeitos?** Não. Indicam só onde ficam as soldas, o transistor, um dos componentes e a bobina.
+- **O que vocês fariam diferente?** Testaríamos cada etapa e faríamos medições elétricas para localizar possíveis erros e confirmar o resultado, como o relatório recomenda.
+- **O projeto valeu a pena sem a transmissão confirmada?** Sim: o trabalho envolveu a leitura do esquema, a identificação dos componentes, a soldagem e a montagem, e mostrou na prática por que é preciso validar com medições.
+- **Por que não funcionou?** A causa não foi identificada. Para um diagnóstico posterior, o relatório indica conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes (o resistor de emissor aparece como 470 Ω no esquema e 4,7 kΩ na tabela) e a tensão de alimentação, revisar a bobina e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM. São hipóteses: nenhuma foi comprovada.
 
 ---
 
@@ -66,6 +65,6 @@ E assim chegamos ao fim da nossa apresentação.
 
 - **O rádio funcionou?** A transmissão de áudio não foi confirmada, e a causa não foi identificada.
 - **Qual é a frequência do transmissor?** Não foi identificada: não foi possível descobrir em que frequência o circuito estava operando.
-- **Qual foi o problema?** Não foi identificado. Os pontos do slide 5 são hipóteses para um diagnóstico posterior; nenhum foi comprovado.
+- **Qual foi o problema?** Não foi identificado. O relatório lista pontos a examinar num diagnóstico posterior (soldas, terminais do transistor, valores dos componentes, alimentação, bobina e frequência do oscilador), mas nenhum foi comprovado.
 - **O que fariam numa nova tentativa?** Conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes e a tensão de alimentação; revisar a bobina; e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM.
 - **Os valores dos componentes foram medidos?** Não. Todos os valores citados são os do esquema de referência.

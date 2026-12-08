@@ -48,9 +48,6 @@ html.print-mode, .print-mode body {
 .print-mode .kicker .rule { transform: none !important; }
 .print-mode .s1-title .w2 { background-position: 0% 50%; }
 
-/* 02 · pulso da cadeia oculto (é só animação) */
-.print-mode .chain-pulso { display: none; }
-
 /* 03 · todos os blocos destacados e explicados */
 .print-mode .s7 .grp { opacity: 1; }
 .print-mode .s7 .hl { stroke-dashoffset: 0; }
@@ -66,10 +63,9 @@ html.print-mode, .print-mode body {
 .print-mode .eq-chip .eq-note { font-size: 13px; }
 
 /* 05 · receptores visíveis com o estado final */
-.print-mode .p5-status .st-led { opacity: 1 !important; }
 
 /* texto com gradiente (background-clip) gera moldura em alguns leitores de PDF: cor sólida */
-.print-mode .s1-title .w2, .print-mode .fim-title {
+.print-mode .s1-title .w2, .print-mode .fim-title, .print-mode .conc-frase em {
   background: none; color: #4fdcff; -webkit-text-fill-color: #4fdcff;
 }
 

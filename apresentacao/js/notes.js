@@ -18,8 +18,8 @@
 
    Orientações entre colchetes NÃO são faladas:
      [AGUARDAR A ANIMAÇÃO] [FAZER UMA PAUSA] [OLHAR PARA A TURMA]
-     [APONTAR PARA O GRÁFICO] [APONTAR PARA A CADEIA] [APONTAR PARA O ESQUEMA]
-     [APONTAR PARA A FOTO] [MOSTRAR A FOTO AMPLIADA]
+     [APONTAR PARA O ESQUEMA]
+     [APONTAR PARA A FOTO] [APONTAR PARA A TELA] [MOSTRAR A FOTO AMPLIADA]
    Fidelidade: tudo vem do relatório do projeto. Valores são do esquema
    (não medidos); frequência e tensão de teste não foram registradas; a
    transmissão não foi confirmada; hipóteses não são fatos.
@@ -52,16 +52,15 @@ window.RF_NOTES = {
     falas: [
       { etapa: 0, quem: "Matheus Agabio", rotulo: "A proposta",
         texto: "[AGUARDAR A ANIMAÇÃO] A proposta foi montar um transmissor de rádio FM usando componentes eletrônicos e um esquema de referência, o “Simple FM Transmitter”. O objetivo geral era montar o transmissor e observar, na prática, conceitos básicos de eletrônica e radiofrequência." },
-      { etapa: 0, quem: "Matheus Agabio", rotulo: "Modulação em frequência",
-        texto: "[APONTAR PARA O GRÁFICO] FM é modulação em frequência: a frequência da onda portadora varia de acordo com o som. No gráfico, a linha 1 é o áudio e a linha 2 é a portadora, com frequência constante. Na linha 3, quando o áudio sobe, os ciclos ficam mais próximos; quando desce, mais espaçados. A altura da onda não muda. [FAZER UMA PAUSA] O gráfico é didático e está fora de escala." },
-      { etapa: 0, quem: "Matheus Agabio", rotulo: "A cadeia do sinal",
-        texto: "[APONTAR PARA A CADEIA] Embaixo está o caminho previsto: o microfone capta o som e o transforma em sinal elétrico; o oscilador, com o transistor BC547, gera a portadora modulada; a antena irradia o sinal; e um rádio FM sintonizado na mesma frequência poderia recebê-lo. Esse é o funcionamento esperado: nos testes, a recepção não foi confirmada." }
+      { etapa: 0, quem: "Matheus Agabio", rotulo: "O que é FM",
+        texto: "FM é a sigla de Frequency Modulation, modulação em frequência: nesse tipo de transmissão, a frequência do sinal de rádio varia de acordo com o som." },
+      { etapa: 0, quem: "Matheus Agabio", rotulo: "Como funciona",
+        texto: "[APONTAR PARA A TELA] O transmissor funciona em quatro etapas: o microfone capta o som e o transforma em sinal elétrico; o oscilador, com o transistor BC547, gera o sinal de rádio, e o som faz a frequência variar; a antena conduz esse sinal para o espaço; e um rádio FM sintonizado na mesma frequência pode recebê-lo." }
     ],
     encerramento: { quem: "Matheus Agabio", texto: "Agora o Lucas mostra o esquema e como cada parte do circuito participa disso." },
     perguntas: [
-      "Qual é a frequência do transmissor? Não se sabe: nenhum rádio captou o sinal, então não foi possível descobrir em que frequência o circuito estava operando.",
-      "O gráfico mostra o sinal do nosso circuito? Não. É uma representação didática, fora de escala; nenhuma medição foi feita no circuito.",
-      "O que é a portadora? É o sinal periódico gerado pelo oscilador; em FM, a frequência dela varia de acordo com o áudio."
+      "Qual é a frequência do transmissor? Não foi identificada: não foi possível descobrir em que frequência o circuito estava operando.",
+      "O que é a portadora? É o sinal periódico gerado pelo oscilador; em FM, a frequência dela varia de acordo com o som."
     ]
   },
 
@@ -108,7 +107,7 @@ window.RF_NOTES = {
       { etapa: 4, quem: "Leonardo Henck", rotulo: "Procedimento de teste",
         texto: "E o teste: depois da montagem, tentamos localizar o sinal em dez rádios FM da sala, buscando pela sintonia em cada aparelho. [FAZER UMA PAUSA] O que não foi registrado: a tensão de alimentação aplicada, a frequência gerada e medições elétricas." }
     ],
-    encerramento: { quem: "Leonardo Henck", texto: "E agora, o resultado desses testes." },
+    encerramento: { quem: "Leonardo Henck", texto: "E agora, a nossa conclusão." },
     perguntas: [
       "Que rádios foram usados? Dez aparelhos de rádio FM disponíveis na sala.",
       "Como foi feita a busca pelo sinal? Por meio da sintonia de cada receptor.",
@@ -117,26 +116,25 @@ window.RF_NOTES = {
     ]
   },
 
-  resultados: {
-    titulo: "Resultados e conclusão",
+  conclusao: {
+    titulo: "Conclusão",
     responsaveis: ["Leonardo Henck", "Pedro Henrique"],
     topicos: [],
     falas: [
-      { etapa: 0, quem: "Leonardo Henck", rotulo: "Resultado",
-        texto: "[AGUARDAR A ANIMAÇÃO] Agora, o resultado do nosso rádio. O circuito foi montado, com a placa, as soldas, a caixa e a antena, mas a transmissão de áudio não foi confirmada. [FAZER UMA PAUSA] Também não foi possível descobrir em que frequência ele estava operando, e a tensão usada nos testes não foi registrada." },
-      { etapa: 0, quem: "Leonardo Henck", rotulo: "Causa e pontos a examinar",
-        texto: "A causa não foi identificada. [APONTAR PARA A FOTO] O relatório lista o que examinar num diagnóstico posterior: as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes, a tensão de alimentação, a bobina e, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM. Os números na foto só mostram onde ficam essas peças: são hipóteses, nenhuma comprovada." },
-      { etapa: 0, quem: "Pedro Henrique", rotulo: "Aprendizados",
-        texto: "Mesmo sem a recepção, o projeto ensinou muito: ler um esquema, identificar componentes, soldar e montar o circuito. E mostrou que montar um circuito não garante, por si só, que ele funcione: é preciso testar cada etapa e fazer medições." },
+      { etapa: 0, quem: "Leonardo Henck", rotulo: "O que fizemos",
+        texto: "[AGUARDAR A ANIMAÇÃO] Durante o projeto, trabalhamos com a leitura de um esquema eletrônico, a identificação dos componentes, a soldagem das ligações e a montagem do circuito em uma caixa." },
+      { etapa: 0, quem: "Leonardo Henck", rotulo: "Sobre o nosso rádio",
+        texto: "[APONTAR PARA A TELA] O nosso rádio foi montado, com a placa, as soldas, a caixa e a antena. O próximo passo é revisar o circuito e fazer medições elétricas, para confirmar o funcionamento." },
+      { etapa: 0, quem: "Pedro Henrique", rotulo: "A lição",
+        texto: "A experiência mostrou que montar um circuito não garante, por si só, que ele funcione: é preciso testar cada etapa e fazer medições para localizar erros e confirmar o resultado." },
       { etapa: 0, quem: "Pedro Henrique", rotulo: "Frase final",
         texto: "[OLHAR PARA A TURMA] Fica a nossa conclusão: na engenharia, o desenvolvimento não termina na montagem; é a validação experimental que permite confirmar o funcionamento de um sistema." }
     ],
     encerramento: { quem: "Pedro Henrique", texto: "E assim chegamos ao fim da nossa apresentação." },
     perguntas: [
-      "Então o projeto não deu certo? A transmissão não foi confirmada. O relatório apresenta o resultado como foi obtido, sem atribuir a falha a um componente específico.",
-      "Qual foi o problema? Não foi identificado. Os pontos da lista são hipóteses para um diagnóstico posterior; nenhum foi comprovado.",
-      "O que fariam numa nova tentativa? Conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes e a tensão de alimentação; revisar a bobina; e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM.",
-      "Os números na foto mostram defeitos? Não. Indicam só onde ficam as soldas, o transistor, um dos componentes e a bobina."
+      "O que vocês fariam diferente? Testaríamos cada etapa e faríamos medições elétricas para localizar possíveis erros e confirmar o resultado, como o relatório recomenda.",
+      "O projeto valeu a pena sem a transmissão confirmada? Sim: o trabalho envolveu a leitura do esquema, a identificação dos componentes, a soldagem e a montagem, e mostrou na prática por que é preciso validar com medições.",
+      "Por que não funcionou? A causa não foi identificada. Para um diagnóstico posterior, o relatório indica conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes (o resistor de emissor aparece como 470 Ω no esquema e 4,7 kΩ na tabela) e a tensão de alimentação, revisar a bobina e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM. São hipóteses: nenhuma foi comprovada."
     ]
   },
 
@@ -152,7 +150,7 @@ window.RF_NOTES = {
     perguntas: [
       "O rádio funcionou? A transmissão de áudio não foi confirmada, e a causa não foi identificada.",
       "Qual é a frequência do transmissor? Não foi identificada: não foi possível descobrir em que frequência o circuito estava operando.",
-      "Qual foi o problema? Não foi identificado. Os pontos do slide 5 são hipóteses para um diagnóstico posterior; nenhum foi comprovado.",
+      "Qual foi o problema? Não foi identificado. O relatório lista pontos a examinar num diagnóstico posterior (soldas, terminais do transistor, valores dos componentes, alimentação, bobina e frequência do oscilador), mas nenhum foi comprovado.",
       "O que fariam numa nova tentativa? Conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes e a tensão de alimentação; revisar a bobina; e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM.",
       "Os valores dos componentes foram medidos? Não. Todos os valores citados são os do esquema de referência."
     ]

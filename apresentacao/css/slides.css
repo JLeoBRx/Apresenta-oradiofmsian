@@ -53,73 +53,41 @@
 .hud-br { right: 104px; bottom: 74px; align-items: flex-end; }
 
 /* =========================== 02 · PROJETO E FUNCIONAMENTO =========================== */
-/* coluna de texto com a mesma altura do osciloscópio: a frase do projeto em cima, a ideia de FM embaixo */
-.p2-side { position: absolute; left: var(--px); top: 236px; width: 520px; height: 480px; display: flex; flex-direction: column; justify-content: space-between; }
-.p2-side .lead { font-size: 31px; line-height: 1.42; }
+/* à esquerda o projeto e a ideia de FM; à direita, o funcionamento em quatro etapas (sem gráficos de onda) */
+.p2-side { position: absolute; left: var(--px); top: 318px; width: 660px; }
+.p2-side .lead { font-size: 34px; line-height: 1.42; color: var(--text-2); }
 .p2-side .lead em { font-style: normal; color: var(--cyan-2); }
-.p2-fm { margin: 0; padding: 18px 22px; border-left: 3px solid var(--cyan); border-radius: 0 12px 12px 0; background: linear-gradient(90deg, rgba(53, 214, 255, .1), rgba(53, 214, 255, .02) 85%); font: 400 24px/1.42 var(--f-text); color: var(--text); }
+.p2-fm {
+  display: flex; align-items: center; gap: 28px; margin-top: 48px; padding: 26px 30px; border-radius: 16px;
+  border: 1px solid rgba(53, 214, 255, .35); background: linear-gradient(90deg, rgba(53, 214, 255, .1), rgba(53, 214, 255, .02));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+.p2-fm-sigla { flex: none; font: 700 88px/.9 var(--f-display); letter-spacing: -.04em; background: linear-gradient(170deg, #c4f4ff, var(--cyan) 45%, var(--blue-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.p2-fm p { margin: 0; font: 400 26px/1.4 var(--f-text); color: var(--text); }
 .p2-fm b { color: var(--cyan-2); font-weight: 600; }
 
-.scope {
-  border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden;
-  background: linear-gradient(180deg, rgba(9, 18, 36, .92), rgba(4, 10, 22, .92));
-  box-shadow: inset 0 0 90px rgba(47, 107, 255, .07), inset 0 1px 0 rgba(255, 255, 255, .05), 0 50px 100px -50px rgba(0, 0, 0, .9);
+.p2-como { position: absolute; left: 870px; top: 250px; color: var(--cyan); }
+.p2-etapas { position: absolute; left: 870px; right: var(--px); top: 290px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px; }
+.p2-etapas::before { content: ""; position: absolute; left: 21px; top: 60px; bottom: 60px; width: 2px; background: linear-gradient(180deg, rgba(53, 214, 255, .6), rgba(53, 214, 255, .15)); }
+.p2-etapas li { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 22px; align-items: center; }
+.p2-etapas .n {
+  position: relative; z-index: 1; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  font: 600 18px/1 var(--f-mono); color: #03131c; background: var(--cyan); box-shadow: 0 0 0 6px rgba(53, 214, 255, .12);
 }
-.p2-scope { position: absolute; left: 676px; top: 236px; width: 1140px; height: 480px; }
-/* faixa que acende a linha do gráfico ligada à etapa da cadeia */
-.lane-bands i {
-  position: absolute; left: 0; right: 0; top: calc(var(--l) * 160px); height: 160px; opacity: 0;
-  background: linear-gradient(90deg, rgba(53, 214, 255, .14), rgba(53, 214, 255, .035) 55%, rgba(53, 214, 255, 0));
-  box-shadow: inset 3px 0 0 var(--cyan);
-  transition: opacity .45s var(--ease);
+.p2-card {
+  display: grid; grid-template-columns: 76px 1fr; gap: 24px; align-items: center; padding: 26px 30px;
+  border-radius: 16px; border: 1px solid var(--line-2);
+  background: linear-gradient(180deg, rgba(10, 20, 40, .72), rgba(5, 11, 24, .55)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
 }
-.lane-bands i.is-hot { opacity: 1; }
-.lane-labels span {
-  position: absolute; left: 22px; top: calc(var(--l) * 160px + 16px); z-index: 2;
-  font: 500 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-3);
-  transition: color .35s var(--ease);
+.p2-etapas .node {
+  width: 76px; height: 76px; border-radius: 20px; display: grid; place-items: center; color: var(--cyan-2);
+  border: 1px solid rgba(53, 214, 255, .45); background: radial-gradient(circle at 50% 30%, rgba(53, 214, 255, .2), #07101f 75%);
 }
-.lane-labels span.is-hot { color: var(--cyan-2); }
-.lane-labels b { color: var(--cyan); margin-right: 8px; font-weight: 600; }
-.nc { font-style: normal; text-transform: none; letter-spacing: .04em; }
-.scope-tag {
-  position: absolute; right: 18px; top: 14px; z-index: 2;
-  font: 500 12px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-4);
-  padding: 7px 9px; border: 1px dashed var(--line-2); border-radius: 4px;
-}
-
-/* cadeia do sinal: o pulso acende cada etapa; passar o mouse (ou tocar) destaca a linha do gráfico */
-.p2-chain { position: absolute; left: var(--px); right: var(--px); top: 768px; }
-.chain { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
-.chain::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 34px; height: 2px; z-index: -1;
-  background: repeating-linear-gradient(90deg, rgba(148, 178, 226, .4) 0 8px, transparent 8px 16px); }
-.chain li { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
-.chain .node {
-  width: 68px; height: 68px; border-radius: 18px; display: grid; place-items: center; color: var(--text-2);
-  border: 1px solid var(--line-2); background: radial-gradient(circle at 50% 30%, rgba(47, 107, 255, .2), #07101f 72%);
-  transition: border-color .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease), transform .45s var(--ease-out), background-color .35s var(--ease);
-}
-.chain .node .ico { width: 38px; height: 38px; }
-.chain .core .node { border-color: rgba(53, 214, 255, .6); color: #fff; box-shadow: 0 0 26px rgba(53, 214, 255, .25); }
-.chain .exp .node { border-style: dashed; }
-.chain b { margin-top: 12px; font: 600 23px/1.15 var(--f-display); color: #fff; transition: color .35s var(--ease); }
-.chain small { margin-top: 5px; font: 400 17px/1.3 var(--f-text); color: var(--text-3); }
-.chain li.is-pass .node, .chain li.is-hot .node {
-  border-color: var(--cyan); color: #fff; background-color: rgba(53, 214, 255, .16);
-  box-shadow: 0 0 0 5px rgba(53, 214, 255, .12), 0 0 30px rgba(53, 214, 255, .5); transform: translateY(-4px);
-}
-.chain li.is-pass b, .chain li.is-hot b { color: var(--cyan-2); }
-/* etapas após a antena: previstas, não confirmadas — destaque mais contido */
-.chain li.exp.is-pass .node, .chain li.exp.is-hot .node { background-color: rgba(53, 214, 255, .06); box-shadow: 0 0 22px rgba(53, 214, 255, .2); }
-.chain li:focus-visible .node { outline: 2px solid #fff; outline-offset: 4px; }
-.chain-pulso {
-  position: absolute; top: 35px; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; z-index: 2;
-  background: #fff; box-shadow: 0 0 0 4px rgba(53, 214, 255, .25), 0 0 18px 5px rgba(53, 214, 255, .8);
-  opacity: 0; will-change: transform, opacity; pointer-events: none;
-}
-.chain-nota { margin: 20px 0 0; text-align: center; font: 400 18px/1.3 var(--f-text); color: var(--text-2); }
-.chain-nota strong { color: #fff; font-weight: 600; }
-.chain-nota .led { display: inline-block; vertical-align: middle; margin: -3px 12px 0 0; }
+.p2-etapas .ico { width: 42px; height: 42px; }
+.p2-etapas b { display: block; font: 600 30px/1.15 var(--f-display); color: #fff; }
+.p2-etapas p { margin: 6px 0 0; font: 400 22px/1.4 var(--f-text); color: var(--text-2); }
+.p2-etapas li.core .p2-card { border-color: rgba(53, 214, 255, .55); background: linear-gradient(90deg, rgba(53, 214, 255, .12), rgba(5, 11, 24, .55)); }
+.p2-etapas li.core .node { border-color: var(--cyan); box-shadow: 0 0 26px rgba(53, 214, 255, .35); }
 
 /* =========================== 03 · O CIRCUITO (ESQUEMA) =========================== */
 .s7-doc {
@@ -259,71 +227,38 @@
 .p4-teste p b { color: #fff; font-weight: 600; }
 .p4-teste .nr { font-size: 16px; color: var(--text-3); }
 
-/* =========================== 05 · RESULTADOS E CONCLUSÃO (só o nosso rádio) =========================== */
-.p5-res { position: absolute; left: var(--px); top: 236px; width: 452px; height: 536px; }
-/* painel de estado do nosso rádio (como o mostrador de um instrumento) */
-.p5-radio .label { color: var(--cyan); }
-.p5-radio-nome { display: block; margin-top: 8px; font: 600 38px/1.05 var(--f-display); letter-spacing: -.02em; color: #fff; }
-.p5-status {
-  margin: 22px 0 0; padding: 6px 22px; list-style: none; border-radius: 14px;
-  border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(10, 20, 40, .75), rgba(5, 11, 24, .6));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+/* =========================== 05 · CONCLUSÃO (só o nosso rádio) =========================== */
+/* o que fizemos: quatro cartões com ícone */
+.conc-fizemos { position: absolute; left: var(--px); right: var(--px); top: 250px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.conc-fizemos li {
+  display: grid; grid-template-columns: 64px 1fr; column-gap: 18px; align-items: center;
+  padding: 22px 22px; border-radius: 16px; border: 1px solid var(--line-2);
+  background: linear-gradient(180deg, rgba(10, 20, 40, .7), rgba(5, 11, 24, .5)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
 }
-.p5-status li {
-  display: grid; grid-template-columns: 18px 1fr; column-gap: 16px; align-items: center;
-  padding: 15px 0; border-top: 1px solid var(--line);
+.conc-fizemos .node {
+  grid-row: 1 / span 2; width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; color: var(--cyan-2);
+  border: 1px solid rgba(53, 214, 255, .45); background: radial-gradient(circle at 50% 30%, rgba(53, 214, 255, .2), #07101f 75%);
 }
-.p5-status li:first-child { border-top: 0; }
-.st-led { grid-row: 1 / span 2; width: 14px; height: 14px; border-radius: 50%; }
-.st-k { font: 500 14px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
-.st-v { grid-column: 2; margin-top: 5px; font: 600 27px/1.1 var(--f-display); letter-spacing: -.01em; }
-.p5-status small { grid-column: 2; margin-top: 4px; font: 400 16px/1.35 var(--f-text); color: var(--text-3); }
-.p5-status .ok .st-led { background: #6fdc8c; box-shadow: 0 0 0 4px rgba(111, 220, 140, .14), 0 0 14px rgba(111, 220, 140, .8); }
-.p5-status .ok .st-v { color: #a9f0bd; }
-.p5-status .bad .st-led { background: var(--alert); box-shadow: 0 0 0 4px rgba(255, 106, 95, .16), 0 0 16px var(--alert); }
-.p5-status .bad .st-v { color: #ff9a92; }
-.p5-status .unk .st-led { background: transparent; border: 2px solid #ffc94d; box-shadow: 0 0 10px rgba(255, 201, 77, .35); }
-.p5-status .unk .st-v { color: #ffd98a; }
-.p5.is-active .p5-status .bad .st-led { animation: ledPulse 2.4s var(--ease) 1.6s infinite; }
-@keyframes ledPulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
-.p5-estado { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding-left: 20px; border-left: 3px solid var(--alert);
-  font: 500 21px/1.38 var(--f-display); color: var(--text); }
+.conc-fizemos .ico { width: 36px; height: 36px; }
+.conc-fizemos b { font: 600 24px/1.15 var(--f-display); color: #fff; }
+.conc-fizemos small { margin-top: 4px; font: 400 16px/1.35 var(--f-text); color: var(--text-3); }
 
-/* foto da placa com os pontos a examinar */
-.p5-foto { left: 596px; top: 236px; width: 500px; height: 536px; }
-.p5-foto figcaption { padding: 46px 20px 16px; font-size: 13px; }
+/* sobre o nosso rádio e a lição */
+.conc-cards { position: absolute; left: var(--px); right: var(--px); top: 452px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.conc-card { padding: 26px 30px 28px; border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
+.conc-card .label { display: inline-flex; align-items: center; gap: 12px; }
+.conc-card p { margin: 12px 0 0; font: 400 23px/1.45 var(--f-text); color: var(--text-2); }
+.conc-card p b { color: #fff; font-weight: 600; }
+.conc-radio { border: 1px solid var(--line-2); background: linear-gradient(90deg, rgba(148, 178, 226, .08), rgba(148, 178, 226, .01)); }
+.conc-radio .label { color: var(--cyan-2); }
+.conc-licao { border: 1px solid rgba(53, 214, 255, .35); background: linear-gradient(90deg, rgba(53, 214, 255, .09), rgba(53, 214, 255, .01)); }
+.conc-licao .label { color: var(--cyan); }
 
-.p5-hip { position: absolute; left: 1136px; right: var(--px); top: 236px; height: 536px; padding: 24px 26px; border-radius: 14px;
-  border: 1px solid rgba(255, 106, 95, .35); background: linear-gradient(90deg, rgba(255, 106, 95, .08), rgba(255, 106, 95, .01));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05); }
-.h-topo { display: flex; align-items: baseline; gap: 18px; }
-.h-topo .label { color: var(--alert); }
-.h-topo b { font: 600 34px/1 var(--f-display); color: #fff; letter-spacing: -.01em; }
-.p5-hip > p { margin: 12px 0 0; font: 400 18px/1.4 var(--f-text); color: var(--text-2); }
-.p5-hip strong { color: #fff; font-weight: 600; }
-.p5-hip ol { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
-.p5-hip li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; padding: 7px 12px 7px 8px; margin: 0 -8px; border-radius: 10px; border: 1px solid transparent; transition: background .3s var(--ease), border-color .3s var(--ease); }
-.p5-hip li[data-pin] { cursor: pointer; }
-.p5-hip li .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 600 15px/1 var(--f-mono); color: var(--cyan); border: 1.5px solid rgba(53, 214, 255, .55); transition: background .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease); }
-.p5-hip li.sem-foto .n { border-style: dashed; border-color: rgba(148, 178, 226, .4); color: var(--text-3); }
-.p5-hip .tx { font: 400 20px/1.3 var(--f-text); color: var(--text); }
-.p5-hip .tx small { display: block; margin-top: 2px; font: 400 15px/1.3 var(--f-text); color: var(--text-3); }
-.p5-hip li.is-hot { background: rgba(53, 214, 255, .08); border-color: rgba(53, 214, 255, .35); }
-.p5-hip li.is-hot .n { background: var(--cyan); border-color: var(--cyan); color: #03131c; box-shadow: 0 0 16px rgba(53, 214, 255, .55); }
-
-/* conclusão em faixa: aprendizados à esquerda, frase final e equipe à direita */
-.p5-fim { position: absolute; left: var(--px); right: var(--px); top: 800px; padding: 22px 30px; border-radius: 14px;
-  display: grid; grid-template-columns: 440px 1fr; column-gap: 40px; align-items: center;
-  border: 1px solid rgba(53, 214, 255, .3);
-  background: radial-gradient(700px 260px at 100% 0%, rgba(53, 214, 255, .1), transparent 70%), rgba(8, 16, 32, .72);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 40px 80px -50px rgba(0, 0, 0, .9); }
-.p5-fim .aprendi { grid-row: 1 / span 2; margin: 0; padding-right: 36px; border-right: 1px solid var(--line-2); font: 400 18px/1.45 var(--f-text); color: var(--text-2); }
-.p5-fim .aprendi b { color: var(--cyan-2); font-weight: 600; }
-.p5-fim blockquote { margin: 0; }
-.p5-fim blockquote p { margin: 0; font: 500 30px/1.26 var(--f-display); letter-spacing: -.015em; color: #fff; }
-.p5-fim blockquote em { font-style: normal; color: var(--cyan-2); }
-.p5-fim .equipe { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line-2); font: 600 18px/1.3 var(--f-display); color: #fff; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.p5-fim .equipe span { font: 500 13px/1.7 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+/* a frase final em destaque */
+.conc-frase { position: absolute; left: 200px; right: 200px; top: 718px; margin: 0; padding-top: 34px; text-align: center; }
+.conc-frase::before { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 3px; margin-left: -60px; border-radius: 2px; background: linear-gradient(90deg, var(--blue), var(--cyan)); }
+.conc-frase p { margin: 0; font: 500 46px/1.28 var(--f-display); letter-spacing: -.018em; color: #fff; text-wrap: balance; }
+.conc-frase em { font-style: normal; background: linear-gradient(100deg, #b5f1ff, var(--cyan) 45%, var(--blue-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* =========================== 06 · FIM (par com a capa) =========================== */
 .fim .fx { z-index: 0; opacity: 0; transition: opacity 1.6s var(--ease) .1s; }
@@ -354,7 +289,5 @@
 
 /* =========================== Movimento reduzido =========================== */
 @media (prefers-reduced-motion: reduce) {
-  .chain-pulso { display: none; }
   .p4-zoom { transition: none; }
-  .p5.is-active .p5-status .bad .st-led { animation: none; }
 }

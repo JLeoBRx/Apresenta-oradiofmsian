@@ -52,6 +52,7 @@
     <symbol id="i-signal" viewBox="0 0 48 48"><path d="M4 24h40" opacity=".35"/><path d="M4 24c3.3-11 6.7-11 10 0s6.7 11 10 0 6.7-11 10 0 6.7 11 10 0"/></symbol>
     <symbol id="i-osc" viewBox="0 0 48 48"><circle cx="25" cy="24" r="15"/><path d="M19 15v18M5 24h14M19 20l10-6.5V3M19 28l10 6.5V45"/><path d="M27.6 33.4l-4.7-.3 2.6-3.9z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-antenna" viewBox="0 0 48 48"><path d="M24 45V17"/><path d="M17 45h14"/><circle cx="24" cy="13" r="3"/><path d="M31 6.5a10 10 0 0 1 0 13M17 6.5a10 10 0 0 0 0 13M36 2.5a16 16 0 0 1 0 21M12 2.5a16 16 0 0 0 0 21"/></symbol>
+    <symbol id="i-antena" viewBox="0 0 48 48"><path d="M24 44V20"/><path d="M16 44h16"/><path d="M24 20 13 6M24 20 35 6"/><circle cx="24" cy="20" r="2.4"/></symbol>
     <symbol id="i-waves" viewBox="0 0 48 48"><circle cx="8" cy="24" r="2.6"/><path d="M15.8 16.2a11 11 0 0 1 0 15.6M22.8 9.2a21 21 0 0 1 0 29.6M29.9 2.1a31 31 0 0 1 0 43.8"/></symbol>
     <symbol id="i-scope" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="28" rx="3"/><path d="M8 26h6l3-9 4 13 4-17 4 12h11"/><path d="M15 42h18M24 36v6"/></symbol>
     <symbol id="i-dial" viewBox="0 0 48 48"><rect x="3" y="13" width="42" height="22" rx="4"/><path d="M9 21v7M15 23v5M21 21v7M27 23v5M33 21v7M39 23v5"/><path d="M25 8v32"/></symbol>
@@ -131,33 +132,22 @@
 
     <div class="p2-side">
       <p class="lead" data-a="up" style="--d:2">Montamos um transmissor de rádio FM a partir do esquema de referência <em>“Simple FM Transmitter”</em>, para observar na prática conceitos de eletrônica e radiofrequência.</p>
-      <p class="p2-fm" data-a="up" style="--d:4"><b>Em FM,</b> o som faz variar a frequência da onda portadora. A altura da onda não muda.</p>
-    </div>
-
-    <div class="scope p2-scope" data-a="fade" style="--d:2">
-      <div class="lane-bands" aria-hidden="true"><i style="--l:0"></i><i style="--l:1"></i><i style="--l:2"></i></div>
-      <canvas class="fx" data-fx="fm"></canvas>
-      <div class="lane-labels">
-        <span style="--l:0"><b>01</b> Som (sinal de áudio)</span>
-        <span style="--l:1"><b>02</b> Onda portadora</span>
-        <span style="--l:2"><b>03</b> Portadora modulada em FM</span>
+      <div class="p2-fm" data-a="up" style="--d:4">
+        <span class="p2-fm-sigla" aria-hidden="true">FM</span>
+        <p><b>Modulação em frequência:</b> a frequência do sinal de rádio varia de acordo com o som.</p>
       </div>
-      <span class="scope-tag">Representação fora de escala</span>
     </div>
 
-    <div class="p2-chain" data-a="up" style="--d:6">
-      <ol class="chain">
-        <li data-lanes="0" tabindex="0"><span class="node"><svg class="ico"><use href="#i-mic"/></svg></span><b>Microfone</b><small>transforma o som em sinal elétrico</small></li>
-        <li class="core" data-lanes="1 2" tabindex="0"><span class="node"><svg class="ico"><use href="#i-osc"/></svg></span><b>Oscilador · BC547</b><small>gera a portadora modulada</small></li>
-        <li data-lanes="2" tabindex="0"><span class="node"><svg class="ico"><use href="#i-antenna"/></svg></span><b>Antena</b><small>irradia o sinal</small></li>
-        <li class="exp" data-lanes="2" tabindex="0"><span class="node"><svg class="ico"><use href="#i-radio"/></svg></span><b>Receptor FM</b><small>sintonizado na mesma frequência</small></li>
-      </ol>
-      <span class="chain-pulso" aria-hidden="true"></span>
-      <p class="chain-nota"><span class="led led-alert"></span>Funcionamento previsto pelo esquema. Nos testes, a recepção <strong>não foi confirmada</strong>.</p>
-    </div>
+    <span class="label p2-como" data-a="fade" style="--d:2">Como funciona</span>
+    <ol class="p2-etapas" aria-label="Como funciona o transmissor">
+      <li data-a="left" style="--d:3"><span class="n">1</span><div class="p2-card"><span class="node"><svg class="ico"><use href="#i-mic"/></svg></span><div><b>Microfone</b><p>Capta o som e o transforma em sinal elétrico.</p></div></div></li>
+      <li class="core" data-a="left" style="--d:4"><span class="n">2</span><div class="p2-card"><span class="node"><svg class="ico"><use href="#i-osc"/></svg></span><div><b>Oscilador · transistor BC547</b><p>Gera o sinal de rádio; o som faz a frequência variar.</p></div></div></li>
+      <li data-a="left" style="--d:5"><span class="n">3</span><div class="p2-card"><span class="node"><svg class="ico"><use href="#i-antena"/></svg></span><div><b>Antena</b><p>Conduz o sinal para o espaço.</p></div></div></li>
+      <li data-a="left" style="--d:6"><span class="n">4</span><div class="p2-card"><span class="node"><svg class="ico"><use href="#i-radio"/></svg></span><div><b>Rádio FM</b><p>Sintonizado na mesma frequência, pode receber o sinal.</p></div></div></li>
+    </ol>
 
     <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
-    <aside class="notes">Apresentar a proposta: montar um transmissor FM a partir do esquema “Simple FM Transmitter”. No gráfico, mostrar que em FM o áudio muda o espaçamento dos ciclos da portadora, não a altura da onda (o gráfico está fora de escala). Na faixa de baixo, percorrer a cadeia do microfone ao receptor: o pulso acende cada etapa e a linha correspondente do gráfico (passar o mouse em uma etapa também destaca a linha). Lembrar que é o funcionamento previsto: nos testes a recepção não foi confirmada.</aside>
+    <aside class="notes">Apresentar a proposta: montar um transmissor FM a partir do esquema “Simple FM Transmitter”, para observar na prática conceitos de eletrônica e radiofrequência. Explicar em uma frase o que é FM e percorrer as quatro etapas do quadro “Como funciona”: microfone, oscilador com o BC547, antena e rádio FM.</aside>
   </section>
 
   <!-- ======================================================
@@ -288,60 +278,38 @@
   </section>
 
   <!-- ======================================================
-       05 · RESULTADOS E CONCLUSÃO
+       05 · CONCLUSÃO
        ====================================================== -->
-  <section class="slide p5" id="resultados" data-chapter="Resultados" data-title="Resultados e conclusão">
+  <section class="slide conc" id="conclusao" data-chapter="Conclusão" data-title="Conclusão">
     <header class="head">
-      <div class="kicker" data-a="fade"><b>05</b><span class="rule"></span>Resultados e conclusão</div>
-      <h2 class="title" data-a="rise" style="--d:1">Resultados e conclusão</h2>
+      <div class="kicker" data-a="fade"><b>05</b><span class="rule"></span>Conclusão</div>
+      <h2 class="title" data-a="rise" style="--d:1">O que o nosso rádio nos ensinou</h2>
     </header>
 
-    <div class="p5-res">
-      <header class="p5-radio" data-a="up" style="--d:2">
-        <span class="label">O nosso rádio</span>
-        <b class="p5-radio-nome">Rádio FMI MEC 2</b>
-      </header>
-      <ul class="p5-status">
-        <li class="ok" data-a="left" style="--d:3"><i class="st-led" aria-hidden="true"></i><span class="st-k">Circuito</span><b class="st-v">Montado</b><small>placa, soldas, caixa e antena externa</small></li>
-        <li class="bad" data-a="left" style="--d:4"><i class="st-led" aria-hidden="true"></i><span class="st-k">Transmissão de áudio</span><b class="st-v">Não confirmada</b></li>
-        <li class="unk" data-a="left" style="--d:5"><i class="st-led" aria-hidden="true"></i><span class="st-k">Frequência de operação</span><b class="st-v">Não identificada</b></li>
-        <li class="unk" data-a="left" style="--d:6"><i class="st-led" aria-hidden="true"></i><span class="st-k">Tensão usada nos testes</span><b class="st-v">Não registrada</b></li>
-      </ul>
-      <p class="p5-estado" data-a="up" style="--d:7">O nosso rádio foi montado, mas o funcionamento não pôde ser confirmado.</p>
+    <ul class="conc-fizemos" aria-label="O que fizemos no projeto">
+      <li data-a="up" style="--d:2"><span class="node"><svg class="ico"><use href="#i-sheet"/></svg></span><b>Leitura do esquema</b><small>interpretação do diagrama de referência</small></li>
+      <li data-a="up" style="--d:3"><span class="node"><svg class="ico"><use href="#i-component"/></svg></span><b>Componentes</b><small>identificação de cada peça e da sua função</small></li>
+      <li data-a="up" style="--d:4"><span class="node"><svg class="ico"><use href="#i-solder"/></svg></span><b>Soldagem</b><small>ligações feitas por solda na placa</small></li>
+      <li data-a="up" style="--d:5"><span class="node"><svg class="ico"><use href="#i-box"/></svg></span><b>Montagem</b><small>circuito acomodado na caixa, com antena</small></li>
+    </ul>
+
+    <div class="conc-cards">
+      <div class="conc-card conc-radio" data-a="up" style="--d:6">
+        <span class="label"><i class="led"></i>Sobre o nosso rádio</span>
+        <p>O circuito foi montado, com placa, soldas, caixa e antena externa. O próximo passo é <b>revisar o circuito e fazer medições elétricas</b> para confirmar o funcionamento.</p>
+      </div>
+      <div class="conc-card conc-licao" data-a="up" style="--d:7">
+        <span class="label"><i class="led"></i>A lição</span>
+        <p>Montar um circuito não garante, por si só, que ele funcione: é preciso <b>testar cada etapa e fazer medições</b> para localizar erros e confirmar o resultado.</p>
+      </div>
     </div>
 
-    <figure class="ph p5-foto" data-a="scale" style="--d:3" data-full="assets/img/originais/fig3-detalhe-placa.jpg" data-cap="FIG. 3 · Detalhe da placa e das conexões soldadas entre os componentes">
-      <img src="assets/img/placa-detalhe-recorte.jpg" alt="Detalhe da placa: pontos de solda, resistores, capacitores, o transistor e parte da bobina de fio de cobre">
-      <button type="button" class="pin" data-pin="1" style="--x:11.1%;--y:48.4%;--d:6" aria-label="Ponto 1: soldas e ligações">1</button>
-      <button type="button" class="pin" data-pin="2" style="--x:54.8%;--y:52.8%;--d:7" aria-label="Ponto 2: transistor">2</button>
-      <button type="button" class="pin" data-pin="3" style="--x:16.8%;--y:18.3%;--d:8" aria-label="Ponto 3: componentes">3</button>
-      <button type="button" class="pin" data-pin="5" style="--x:94%;--y:73.8%;--d:9" aria-label="Ponto 5: bobina">5</button>
-      <figcaption><b>FIG. 3</b> Detalhe da placa</figcaption>
-    </figure>
-
-    <div class="p5-hip" data-a="up" style="--d:4">
-      <div class="h-topo"><span class="label">Causa da falha</span><b>Não identificada</b></div>
-      <p>O que examinar em um diagnóstico posterior — <strong>hipóteses, nenhuma comprovada</strong>:</p>
-      <ol>
-        <li data-pin="1"><span class="n">1</span><span class="tx">Soldas e continuidade das ligações</span></li>
-        <li data-pin="2"><span class="n">2</span><span class="tx">Posição dos terminais do transistor</span></li>
-        <li data-pin="3"><span class="n">3</span><span class="tx">Valores dos componentes<small>ex.: 470 Ω no esquema × 4,7 kΩ na tabela do relatório</small></span></li>
-        <li class="sem-foto"><span class="n">4</span><span class="tx">Tensão de alimentação<small>não registrada nos testes</small></span></li>
-        <li data-pin="5"><span class="n">5</span><span class="tx">Montagem da bobina</span></li>
-        <li class="sem-foto"><span class="n">6</span><span class="tx">Frequência gerada pelo oscilador<small>verificar com instrumentos adequados se está dentro da faixa de FM</small></span></li>
-      </ol>
-    </div>
-
-    <div class="p5-fim" data-a="up" style="--d:6">
-      <p class="aprendi"><b>Aprendizados:</b> interpretação de esquemas, identificação de componentes, soldagem, montagem e testes. Montar um circuito não garante o seu funcionamento: cada etapa precisa ser verificada com medições.</p>
-      <blockquote><p>“Na engenharia, o desenvolvimento não termina na montagem: é a <em>validação experimental</em> que permite confirmar o funcionamento de um sistema.”</p></blockquote>
-      <p class="equipe">Pedro Henrique · Matheus Agabio · Lucas Godoy · Leonardo Henck <span>IFSP · MEC 2 · SIAN · 2026</span></p>
-    </div>
-
-    <svg class="leader" viewBox="0 0 1920 1080" aria-hidden="true"><path class="ld-path" pathLength="1"/><circle class="ld-end" r="5"/></svg>
+    <blockquote class="conc-frase" data-a="up" style="--d:9">
+      <p>“Na engenharia, o desenvolvimento não termina na montagem: é a <em>validação experimental</em> que permite confirmar o funcionamento de um sistema.”</p>
+    </blockquote>
 
     <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
-    <aside class="notes">Apresentar o estado do nosso rádio: o circuito foi montado (placa, soldas, caixa e antena), mas a transmissão de áudio não foi confirmada, a frequência de operação não foi identificada e a tensão usada nos testes não foi registrada. A causa não foi identificada: os seis pontos são os que o relatório indica para um diagnóstico posterior — hipóteses, nenhuma comprovada; na foto da placa, os números mostram onde ficam as soldas, o transistor, os componentes e a bobina. Exemplo concreto: o resistor de emissor aparece como 470 Ω no esquema e 4,7 kΩ na tabela. Fechar com os aprendizados, ler a frase final e agradecer.</aside>
+    <aside class="notes">Fechar o trabalho: o que fizemos (leitura do esquema, componentes, soldagem e montagem na caixa), o nosso rádio (montado; o próximo passo é revisar o circuito e fazer medições elétricas para confirmar o funcionamento) e a lição (montar não garante funcionar: é preciso testar cada etapa e medir). Terminar lendo a frase final com calma.</aside>
   </section>
 
   <!-- ======================================================
