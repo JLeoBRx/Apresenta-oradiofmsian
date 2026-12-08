@@ -123,9 +123,9 @@ window.RF_NOTES = {
     topicos: [],
     falas: [
       { etapa: 0, quem: "Leonardo Henck", rotulo: "Resultado",
-        texto: "[AGUARDAR A ANIMAÇÃO] O resultado, de forma direta: dez rádios testados, nenhum captou o sinal. [FAZER UMA PAUSA] Assim, não foi possível confirmar a transmissão de áudio nem descobrir em que frequência o circuito estava operando." },
+        texto: "[AGUARDAR A ANIMAÇÃO] Agora, o resultado do nosso rádio. O circuito foi montado, com a placa, as soldas, a caixa e a antena, mas a transmissão de áudio não foi confirmada. [FAZER UMA PAUSA] Também não foi possível descobrir em que frequência ele estava operando, e a tensão usada nos testes não foi registrada." },
       { etapa: 0, quem: "Leonardo Henck", rotulo: "Causa e pontos a examinar",
-        texto: "A causa não foi identificada. [APONTAR PARA A FOTO] O relatório lista o que examinar num diagnóstico posterior: as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes, a tensão de alimentação, a bobina e, com instrumentos adequados, se o oscilador gera uma frequência na faixa dos rádios FM. Os números na foto só mostram onde ficam essas peças: são hipóteses, nenhuma comprovada." },
+        texto: "A causa não foi identificada. [APONTAR PARA A FOTO] O relatório lista o que examinar num diagnóstico posterior: as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes, a tensão de alimentação, a bobina e, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM. Os números na foto só mostram onde ficam essas peças: são hipóteses, nenhuma comprovada." },
       { etapa: 0, quem: "Pedro Henrique", rotulo: "Aprendizados",
         texto: "Mesmo sem a recepção, o projeto ensinou muito: ler um esquema, identificar componentes, soldar e montar o circuito. E mostrou que montar um circuito não garante, por si só, que ele funcione: é preciso testar cada etapa e fazer medições." },
       { etapa: 0, quem: "Pedro Henrique", rotulo: "Frase final",
@@ -135,7 +135,7 @@ window.RF_NOTES = {
     perguntas: [
       "Então o projeto não deu certo? A transmissão não foi confirmada. O relatório apresenta o resultado como foi obtido, sem atribuir a falha a um componente específico.",
       "Qual foi o problema? Não foi identificado. Os pontos da lista são hipóteses para um diagnóstico posterior; nenhum foi comprovado.",
-      "O que fariam numa nova tentativa? Conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes e a tensão de alimentação; revisar a bobina; e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa dos rádios FM.",
+      "O que fariam numa nova tentativa? Conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes e a tensão de alimentação; revisar a bobina; e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM.",
       "Os números na foto mostram defeitos? Não. Indicam só onde ficam as soldas, o transistor, um dos componentes e a bobina."
     ]
   }

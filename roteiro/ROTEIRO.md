@@ -2,7 +2,7 @@
 
 > Gerado automaticamente de `apresentacao/js/notes.js` por `node ferramentas/gerar-roteiro.js`. Não edite à mão.
 
-**Tempo total estimado:** cerca de 7 minutos (06:30).
+**Tempo total estimado:** cerca de 7 minutos (06:35).
 
 As orientações entre colchetes, como *[APONTAR PARA A FOTO]*, **não são faladas**.
 
@@ -14,14 +14,14 @@ As orientações entre colchetes, como *[APONTAR PARA A FOTO]*, **não são fala
 | 2 | Projeto e funcionamento | Matheus Agabio | 01:20 |
 | 3 | O circuito | Lucas Godoy | 01:45 |
 | 4 | Montagem e testes | Leonardo Henck | 01:15 |
-| 5 | Resultados e conclusão | Leonardo Henck e Pedro Henrique | 01:25 |
+| 5 | Resultados e conclusão | Leonardo Henck e Pedro Henrique | 01:30 |
 
 | Integrante | Tempo de fala |
 | --- | --- |
 | Pedro Henrique | 01:11 |
 | Matheus Agabio | 01:17 |
 | Lucas Godoy | 01:39 |
-| Leonardo Henck | 01:54 |
+| Leonardo Henck | 02:02 |
 
 ---
 
@@ -184,15 +184,15 @@ E agora, o resultado desses testes.
 
 ## 5. Resultados e conclusão
 
-**Quem fala:** Leonardo Henck e Pedro Henrique · **Tempo estimado:** 01:25
+**Quem fala:** Leonardo Henck e Pedro Henrique · **Tempo estimado:** 01:30
 
-### Resultado — Leonardo Henck (≈ 17 s)
+### Resultado — Leonardo Henck (≈ 24 s)
 
-*[AGUARDAR A ANIMAÇÃO]* O resultado, de forma direta: dez rádios testados, nenhum captou o sinal. *[FAZER UMA PAUSA]* Assim, não foi possível confirmar a transmissão de áudio nem descobrir em que frequência o circuito estava operando.
+*[AGUARDAR A ANIMAÇÃO]* Agora, o resultado do nosso rádio. O circuito foi montado, com a placa, as soldas, a caixa e a antena, mas a transmissão de áudio não foi confirmada. *[FAZER UMA PAUSA]* Também não foi possível descobrir em que frequência ele estava operando, e a tensão usada nos testes não foi registrada.
 
 ### Causa e pontos a examinar — Leonardo Henck (≈ 29 s)
 
-A causa não foi identificada. *[APONTAR PARA A FOTO]* O relatório lista o que examinar num diagnóstico posterior: as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes, a tensão de alimentação, a bobina e, com instrumentos adequados, se o oscilador gera uma frequência na faixa dos rádios FM. Os números na foto só mostram onde ficam essas peças: são hipóteses, nenhuma comprovada.
+A causa não foi identificada. *[APONTAR PARA A FOTO]* O relatório lista o que examinar num diagnóstico posterior: as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes, a tensão de alimentação, a bobina e, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM. Os números na foto só mostram onde ficam essas peças: são hipóteses, nenhuma comprovada.
 
 *[PASSAR A PALAVRA: Pedro Henrique]*
 
@@ -214,5 +214,5 @@ Agora, abrimos para as perguntas da turma.
 
 - **Então o projeto não deu certo?** A transmissão não foi confirmada. O relatório apresenta o resultado como foi obtido, sem atribuir a falha a um componente específico.
 - **Qual foi o problema?** Não foi identificado. Os pontos da lista são hipóteses para um diagnóstico posterior; nenhum foi comprovado.
-- **O que fariam numa nova tentativa?** Conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes e a tensão de alimentação; revisar a bobina; e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa dos rádios FM.
+- **O que fariam numa nova tentativa?** Conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes e a tensão de alimentação; revisar a bobina; e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM.
 - **Os números na foto mostram defeitos?** Não. Indicam só onde ficam as soldas, o transistor, um dos componentes e a bobina.

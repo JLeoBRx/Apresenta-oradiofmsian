@@ -102,5 +102,6 @@ transmissão não confirmada e causa não identificada. A divisão das falas ent
 - **Slide 2:** o osciloscópio de FM usa frequências fora de escala para tornar a variação visível
   (identificado no próprio gráfico). A cadeia microfone → receptor mostra o funcionamento previsto
   pelo esquema e está marcada como não confirmada nos testes.
-- **Slide 5:** cada receptor (RX 01 a RX 10) representa um dos dez aparelhos testados; os ícones são
-  ilustrações, não fotografias dos aparelhos.
+- **Slide 5:** a conclusão fala só do nosso rádio. Os indicadores coloridos do painel (verde: montado;
+  vermelho: transmissão não confirmada; contorno amarelo: não identificado ou não registrado) apenas
+  resumem o que o relatório diz; não são medições.

@@ -2,7 +2,7 @@
    RÁDIO FM · MEC 2 — visualizações animadas
    - Ondas de RF da capa (canvas)
    - Osciloscópio didático de FM (canvas)
-   - Receptores e contador dos resultados
+   - Cadeia do sinal, marcadores e linhas de ligação
    Cada visual roda apenas enquanto o slide está visível.
    ===================================================================== */
 (function () {
@@ -321,7 +321,7 @@
   }
 
   /* =================================================================
-     3 · ELEMENTOS ESTÁTICOS GERADOS (ondas em ícones, receptores)
+     3 · ELEMENTOS ESTÁTICOS GERADOS (ondas em ícones)
      ================================================================= */
   function wavePaths() {
     each(document.querySelectorAll('path[data-wave]'), function (p) {
@@ -335,31 +335,6 @@
       } else return;
       p.setAttribute('d', 'M' + pts.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L'));
     });
-  }
-
-  function receivers(slide) {
-    var grid = slide.querySelector('.rx-grid'), tpl = slide.querySelector('#rx-tpl');
-    if (!grid || !tpl) return;
-    for (var i = 0; i < 10; i++) {
-      var node = tpl.content.firstElementChild.cloneNode(true);
-      node.style.setProperty('--i', i);
-      node.querySelector('.rx-id').textContent = 'RX ' + (i < 9 ? '0' : '') + (i + 1);
-      grid.appendChild(node);
-    }
-  }
-
-  function Counter(el) {
-    var target = +el.getAttribute('data-count');
-    var v = {
-      frame: function (t) {
-        var n = Math.max(1, Math.min(target, Math.floor((t - 0.5) / 0.09) + 1));
-        if (el._n !== n) { el.textContent = n; el._n = n; }
-        if (n >= target) halt(v);
-      },
-      still: function () { el.textContent = target; el._n = target; },
-      reset: function () { el.textContent = target; el._n = target; }
-    };
-    return v;
   }
 
   /* =================================================================
@@ -554,12 +529,9 @@
     });
   }
 
-  /* Resultados: contador, receptores e pontos a examinar na foto da placa */
+  /* Resultados: estado do nosso rádio e pontos a examinar na foto da placa */
   var s5 = document.getElementById('resultados');
   if (s5) {
-    receivers(s5);
-    var cnt = s5.querySelector('[data-count]');
-    if (cnt) bind(s5, Counter(cnt));
     var sync5 = PinSync(s5, {});
     Deck.register('resultados', { leave: function () { sync5.reset(); } });
   }

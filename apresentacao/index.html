@@ -305,28 +305,17 @@
     </header>
 
     <div class="p5-res">
-      <div class="stat st-tested" data-a="up" style="--d:2"><span class="num" data-count="10">10</span><span class="cap">Rádios FM<br>testados</span></div>
-      <div class="p5-rx" data-a="fade" style="--d:3">
-        <div class="rx-grid">
-          <!-- 10 receptores gerados por JS a partir do modelo abaixo -->
-        </div>
-        <template id="rx-tpl">
-          <div class="rx">
-            <svg viewBox="0 0 120 86" aria-hidden="true">
-              <path class="ant" d="M26 20 82 5"/>
-              <rect class="body" x="6" y="20" width="108" height="62" rx="9"/>
-              <circle class="spk" cx="34" cy="51" r="16"/><circle class="spk" cx="34" cy="51" r="7"/>
-              <rect class="win" x="60" y="34" width="44" height="17" rx="3"/>
-              <path class="tk" d="M66 46v-4M72 46v-3M78 46v-4M84 46v-3M90 46v-4M96 46v-3"/>
-              <line class="ndl" x1="64" y1="36" x2="64" y2="49"/>
-              <path class="flat" d="M60 66h44"/>
-            </svg>
-            <div class="rx-meta"><b class="rx-id">RX 01</b><i class="rx-led" title="Sem recepção"></i></div>
-          </div>
-        </template>
-      </div>
-      <div class="stat st-zero" data-a="up" style="--d:4"><span class="num">0</span><span class="cap">Captaram<br>o sinal</span></div>
-      <p class="p5-estado" data-a="up" style="--d:5">Transmissão de áudio não confirmada; frequência de operação não identificada.</p>
+      <header class="p5-radio" data-a="up" style="--d:2">
+        <span class="label">O nosso rádio</span>
+        <b class="p5-radio-nome">Rádio FMI MEC 2</b>
+      </header>
+      <ul class="p5-status">
+        <li class="ok" data-a="left" style="--d:3"><i class="st-led" aria-hidden="true"></i><span class="st-k">Circuito</span><b class="st-v">Montado</b><small>placa, soldas, caixa e antena externa</small></li>
+        <li class="bad" data-a="left" style="--d:4"><i class="st-led" aria-hidden="true"></i><span class="st-k">Transmissão de áudio</span><b class="st-v">Não confirmada</b></li>
+        <li class="unk" data-a="left" style="--d:5"><i class="st-led" aria-hidden="true"></i><span class="st-k">Frequência de operação</span><b class="st-v">Não identificada</b></li>
+        <li class="unk" data-a="left" style="--d:6"><i class="st-led" aria-hidden="true"></i><span class="st-k">Tensão usada nos testes</span><b class="st-v">Não registrada</b></li>
+      </ul>
+      <p class="p5-estado" data-a="up" style="--d:7">O nosso rádio foi montado, mas o funcionamento não pôde ser confirmado.</p>
     </div>
 
     <figure class="ph p5-foto" data-a="scale" style="--d:3" data-full="assets/img/originais/fig3-detalhe-placa.jpg" data-cap="FIG. 3 · Detalhe da placa e das conexões soldadas entre os componentes">
@@ -347,7 +336,7 @@
         <li data-pin="3"><span class="n">3</span><span class="tx">Valores dos componentes<small>ex.: 470 Ω no esquema × 4,7 kΩ na tabela do relatório</small></span></li>
         <li class="sem-foto"><span class="n">4</span><span class="tx">Tensão de alimentação<small>não registrada nos testes</small></span></li>
         <li data-pin="5"><span class="n">5</span><span class="tx">Montagem da bobina</span></li>
-        <li class="sem-foto"><span class="n">6</span><span class="tx">Frequência gerada pelo oscilador<small>verificar com instrumentos adequados se está na faixa dos rádios FM</small></span></li>
+        <li class="sem-foto"><span class="n">6</span><span class="tx">Frequência gerada pelo oscilador<small>verificar com instrumentos adequados se está dentro da faixa de FM</small></span></li>
       </ol>
     </div>
 
@@ -360,7 +349,7 @@
     <svg class="leader" viewBox="0 0 1920 1080" aria-hidden="true"><path class="ld-path" pathLength="1"/><circle class="ld-end" r="5"/></svg>
 
     <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>
-    <aside class="notes">Dar o resultado de forma direta: dez rádios testados, nenhum captou o sinal. A causa não foi identificada. Os seis pontos são os que o relatório indica para um diagnóstico posterior — hipóteses, nenhuma comprovada; na foto da placa, os números mostram onde ficam as soldas, o transistor, os componentes e a bobina (passar o mouse ou tocar em um item liga o número à foto). Exemplo concreto: o resistor de emissor aparece como 470 Ω no esquema e 4,7 kΩ na tabela. Fechar com os aprendizados, ler a frase final e agradecer.</aside>
+    <aside class="notes">Apresentar o estado do nosso rádio: o circuito foi montado (placa, soldas, caixa e antena), mas a transmissão de áudio não foi confirmada, a frequência de operação não foi identificada e a tensão usada nos testes não foi registrada. A causa não foi identificada: os seis pontos são os que o relatório indica para um diagnóstico posterior — hipóteses, nenhuma comprovada; na foto da placa, os números mostram onde ficam as soldas, o transistor, os componentes e a bobina. Exemplo concreto: o resistor de emissor aparece como 470 Ω no esquema e 4,7 kΩ na tabela. Fechar com os aprendizados, ler a frase final e agradecer.</aside>
   </section>
 
 </main>

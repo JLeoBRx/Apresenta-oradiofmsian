@@ -208,7 +208,7 @@ docs/
 | 2 | Projeto e funcionamento | Proposta, objetivo e teste; osciloscópio animado de FM e cadeia microfone → oscilador BC547 → antena → receptor sincronizada com o gráfico (fluxo previsto, recepção não confirmada) |
 | 3 | O circuito | Imagem original do esquema com números clicáveis e destaques em 4 etapas; valores do esquema (não medidos) |
 | 4 | Montagem e testes | Foto real com marcadores; a cada etapa a foto se aproxima do ponto marcado; caixa e antena pela tampa; procedimento de teste e o que não foi registrado |
-| 5 | Resultados e conclusão | 10 rádios testados · 0 captaram o sinal; foto da placa com os pontos a examinar (hipóteses do relatório, nenhuma comprovada); aprendizados, frase final e integrantes |
+| 5 | Resultados e conclusão | Só sobre o nosso rádio: painel com o estado do Rádio FMI MEC 2 (circuito montado, transmissão de áudio não confirmada, frequência não identificada, tensão de teste não registrada); foto da placa com os pontos a examinar (hipóteses do relatório, nenhuma comprovada); aprendizados, frase final e integrantes |
 
 ---
 
@@ -219,8 +219,9 @@ docs/
 - Todos os valores de componentes são os **indicados no esquema de referência** e estão sinalizados como
   **não medidos na montagem**.
 - **Não** são informadas frequência de operação nem tensão usada nos testes, porque não foram registradas.
-- O resultado é apresentado como foi obtido: **10 rádios testados, nenhum captou o sinal**. A causa
-  **não foi identificada**; os pontos do slide 5 são os que o relatório indica para um diagnóstico posterior
+- O resultado é apresentado como foi obtido. O teste (slide 4) foi a busca do sinal em dez rádios FM da sala;
+  a conclusão (slide 5) fala só do nosso rádio: **montado, mas com a transmissão de áudio não confirmada** e a
+  frequência não identificada. A causa **não foi identificada**; os pontos do slide 5 são os que o relatório indica para um diagnóstico posterior
   (seção 7) — hipóteses, nenhuma comprovada. Na foto da placa, os números só mostram **onde** ficam as soldas,
   o transistor, os componentes e a bobina; não indicam defeito.
 - **Divergência encontrada:** a imagem do esquema indica **470 Ω** para o resistor de emissor, enquanto a

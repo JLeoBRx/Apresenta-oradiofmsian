@@ -66,7 +66,7 @@ html.print-mode, .print-mode body {
 .print-mode .eq-chip .eq-note { font-size: 13px; }
 
 /* 05 · receptores visíveis com o estado final */
-.print-mode .rx, .print-mode .rx-led { opacity: 1 !important; transform: none !important; }
+.print-mode .p5-status .st-led { opacity: 1 !important; }
 
 /* texto com gradiente (background-clip) gera moldura em alguns leitores de PDF: cor sólida */
 .print-mode .s1-title .w2, .print-mode .st-tested .num {

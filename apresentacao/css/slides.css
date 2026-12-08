@@ -264,36 +264,33 @@
 .p4-teste p b { color: #fff; font-weight: 600; }
 .p4-teste .nr { font-size: 16px; color: var(--text-3); }
 
-/* =========================== 05 · RESULTADOS E CONCLUSÃO =========================== */
+/* =========================== 05 · RESULTADOS E CONCLUSÃO (só o nosso rádio) =========================== */
 .p5-res { position: absolute; left: var(--px); top: 236px; width: 452px; height: 536px; }
-.stat { display: flex; align-items: center; gap: 26px; }
-.stat .num { font: 700 124px/.86 var(--f-display); letter-spacing: -.06em; min-width: 156px; font-variant-numeric: tabular-nums; }
-.st-tested .num { background: linear-gradient(170deg, #c4f4ff, var(--cyan) 45%, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.st-zero .num { color: #fff; }
-.stat .cap { font: 600 20px/1.3 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
-.st-zero .cap { color: var(--alert); }
-
-.p5-rx { margin: 22px 0 20px; }
-.rx-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.rx { padding: 9px 8px 8px; border-radius: 9px; border: 1px solid var(--line); background: rgba(5, 11, 24, .7); opacity: 0; transform: translateY(14px); }
-.rx svg { display: block; width: 100%; height: auto; overflow: visible; }
-.rx .ant { fill: none; stroke: rgba(182, 206, 240, .55); stroke-width: 2.5; stroke-linecap: round; }
-.rx .body { fill: rgba(16, 30, 58, .9); stroke: rgba(148, 178, 226, .4); stroke-width: 2; }
-.rx .spk { fill: none; stroke: rgba(148, 178, 226, .38); stroke-width: 2; }
-.rx .win { fill: #040914; stroke: rgba(148, 178, 226, .35); stroke-width: 1.5; }
-.rx .tk { stroke: rgba(148, 178, 226, .45); stroke-width: 1.2; }
-.rx .ndl { stroke: var(--alert); stroke-width: 2.2; }
-.rx .flat { fill: none; stroke: rgba(148, 178, 226, .45); stroke-width: 2; stroke-dasharray: 3 4; }
-.rx-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; }
-.rx-id { font: 600 12px/1 var(--f-mono); letter-spacing: .08em; color: var(--text-2); }
-.rx-led { width: 8px; height: 8px; border-radius: 50%; background: var(--alert); box-shadow: 0 0 8px var(--alert); opacity: 0; }
-.p5.is-active .rx { animation: rxIn .7s var(--ease-out) forwards; animation-delay: calc(var(--i) * 80ms + 450ms); }
-.p5.is-active .rx .ndl { animation: rxSweep 1.1s var(--ease) 2 alternate both; animation-delay: calc(var(--i) * 80ms + 650ms); }
-.p5.is-active .rx-led { animation: fadeIn .5s var(--ease) forwards; animation-delay: calc(var(--i) * 80ms + 2.7s); }
-@keyframes rxIn { to { opacity: 1; transform: none; } }
-@keyframes rxSweep { from { transform: translateX(0); } to { transform: translateX(36px); } }
-@keyframes fadeIn { to { opacity: 1; } }
-.p5.is-leaving .rx, .p5.is-leaving .rx-led { opacity: 1; transform: none; animation: none; }
+/* painel de estado do nosso rádio (como o mostrador de um instrumento) */
+.p5-radio .label { color: var(--cyan); }
+.p5-radio-nome { display: block; margin-top: 8px; font: 600 38px/1.05 var(--f-display); letter-spacing: -.02em; color: #fff; }
+.p5-status {
+  margin: 22px 0 0; padding: 6px 22px; list-style: none; border-radius: 14px;
+  border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(10, 20, 40, .75), rgba(5, 11, 24, .6));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+.p5-status li {
+  display: grid; grid-template-columns: 18px 1fr; column-gap: 16px; align-items: center;
+  padding: 15px 0; border-top: 1px solid var(--line);
+}
+.p5-status li:first-child { border-top: 0; }
+.st-led { grid-row: 1 / span 2; width: 14px; height: 14px; border-radius: 50%; }
+.st-k { font: 500 14px/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+.st-v { grid-column: 2; margin-top: 5px; font: 600 27px/1.1 var(--f-display); letter-spacing: -.01em; }
+.p5-status small { grid-column: 2; margin-top: 4px; font: 400 16px/1.35 var(--f-text); color: var(--text-3); }
+.p5-status .ok .st-led { background: #6fdc8c; box-shadow: 0 0 0 4px rgba(111, 220, 140, .14), 0 0 14px rgba(111, 220, 140, .8); }
+.p5-status .ok .st-v { color: #a9f0bd; }
+.p5-status .bad .st-led { background: var(--alert); box-shadow: 0 0 0 4px rgba(255, 106, 95, .16), 0 0 16px var(--alert); }
+.p5-status .bad .st-v { color: #ff9a92; }
+.p5-status .unk .st-led { background: transparent; border: 2px solid #ffc94d; box-shadow: 0 0 10px rgba(255, 201, 77, .35); }
+.p5-status .unk .st-v { color: #ffd98a; }
+.p5.is-active .p5-status .bad .st-led { animation: ledPulse 2.4s var(--ease) 1.6s infinite; }
+@keyframes ledPulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 .p5-estado { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding-left: 20px; border-left: 3px solid var(--alert);
   font: 500 21px/1.38 var(--f-display); color: var(--text); }
 
@@ -337,5 +334,5 @@
 @media (prefers-reduced-motion: reduce) {
   .chain-pulso { display: none; }
   .p4-zoom { transition: none; }
-  .p5.is-active .rx, .p5.is-active .rx .ndl, .p5.is-active .rx-led { animation: none; opacity: 1; transform: none; }
+  .p5.is-active .p5-status .bad .st-led { animation: none; }
 }

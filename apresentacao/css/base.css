@@ -536,7 +536,6 @@ kbd {
 .is-preview *, .is-preview *::before, .is-preview *::after { transition: none !important; animation: none !important; }
 .is-preview .slide [data-a] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 .is-preview .pin { opacity: 1 !important; transform: none !important; }
-.is-preview .rx, .is-preview .rx-led { opacity: 1 !important; transform: none !important; }
 .is-preview .s1 .fx { opacity: 1 !important; }
 .is-preview .kicker .rule { transform: none !important; }
 .is-black .blackout { opacity: 1; pointer-events: auto; }

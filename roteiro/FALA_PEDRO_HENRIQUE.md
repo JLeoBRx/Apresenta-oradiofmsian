@@ -51,5 +51,5 @@ Agora, abrimos para as perguntas da turma.
 
 - **Então o projeto não deu certo?** A transmissão não foi confirmada. O relatório apresenta o resultado como foi obtido, sem atribuir a falha a um componente específico.
 - **Qual foi o problema?** Não foi identificado. Os pontos da lista são hipóteses para um diagnóstico posterior; nenhum foi comprovado.
-- **O que fariam numa nova tentativa?** Conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes e a tensão de alimentação; revisar a bobina; e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa dos rádios FM.
+- **O que fariam numa nova tentativa?** Conferir as soldas e a continuidade das ligações, a posição dos terminais do transistor, os valores dos componentes e a tensão de alimentação; revisar a bobina; e verificar, com instrumentos adequados, se o oscilador gera uma frequência dentro da faixa de FM.
 - **Os números na foto mostram defeitos?** Não. Indicam só onde ficam as soldas, o transistor, um dos componentes e a bobina.
