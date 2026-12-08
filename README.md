@@ -5,7 +5,7 @@ desenvolvido no curso **Técnico em Mecatrônica do IFSP**, turma **MEC 2**, dis
 
 **Integrantes:** Pedro Henrique · Matheus Agabio · Lucas Godoy · Leonardo Henck
 
-A apresentação tem **5 slides**, feita em HTML, CSS e JavaScript, em formato 16:9, com animações e navegação própria.
+A apresentação tem **6 slides**, feita em HTML, CSS e JavaScript, em formato 16:9, com animações e navegação própria.
 Funciona **offline**, abrindo o arquivo direto do computador ou de um pendrive — não depende de internet,
 servidor ou programa extra.
 
@@ -56,7 +56,7 @@ sozinho; sem essa conexão, use **Manual Deploy → Deploy latest commit** no pa
 | `Home` / `End` | Primeiro / último slide |
 | número + `Enter` | Ir direto para o slide (ex.: `4` `Enter` abre o slide 4) |
 | `F` | Tela cheia |
-| `G` | Visão geral: miniaturas dos 5 slides para pular direto a qualquer um |
+| `G` | Visão geral: miniaturas dos 6 slides para pular direto a qualquer um |
 | `N` | Mostrar notas curtas na própria tela |
 | `P` | Abrir o **modo apresentador** (roteiro de falas, prévias e cronômetro) |
 | `B` ou `.` | Tela preta (pausa) |
@@ -115,7 +115,7 @@ Tempo total estimado: cerca de 6 a 7 minutos.
 
 | Integrante | Slides (sugestão) |
 | --- | --- |
-| Pedro Henrique | 1 (abertura) e o fechamento do 5 (aprendizados e frase final) |
+| Pedro Henrique | 1 (abertura), o fechamento do 5 (aprendizados e frase final) e o 6 (agradecimento e abertura para perguntas) |
 | Matheus Agabio | 2 (projeto e funcionamento) |
 | Lucas Godoy | 3 (o circuito) |
 | Leonardo Henck | 4 (montagem e testes) e o início do 5 (resultado e pontos a examinar) |
@@ -143,7 +143,7 @@ confirmada, hipóteses apresentadas como hipóteses).
 ## Versão em PDF / impressão
 
 - **PDF pronto:** [`apresentacao/exportacao/Radio_FM_MEC2_apresentacao.pdf`](apresentacao/exportacao/Radio_FM_MEC2_apresentacao.pdf)
-  — 5 páginas 16:9, com todas as etapas visíveis e as animações no estado final. Também pode ser baixado
+  — 6 páginas 16:9, com todas as etapas visíveis e as animações no estado final. Também pode ser baixado
   pelo botão **PDF** da visão geral (`G`) ou do painel de atalhos (`H`).
 - **Gerar pelo navegador (sem instalar nada):**
   1. Abra `apresentacao/index.html?print` no Chrome ou Edge (acrescente `?print` ao final do endereço).
@@ -173,7 +173,7 @@ apresentacao/
 ├── css/
 │   ├── fonts.css              ← fontes locais (usadas pela apresentação e pelo apresentador)
 │   ├── base.css               ← cores, palco 16:9, transições e interface
-│   ├── slides.css             ← composição dos 5 slides
+│   ├── slides.css             ← composição dos 6 slides
 │   ├── print.css              ← versão para impressão / PDF
 │   └── presenter.css          ← visual do modo apresentador
 ├── js/
@@ -200,7 +200,7 @@ docs/
 └── recursos-e-fidelidade.md   ← origem de cada imagem e critérios de fidelidade técnica
 ```
 
-### Roteiro dos 5 slides
+### Roteiro dos 6 slides
 
 | # | Slide | Conteúdo e destaque visual |
 | --- | --- | --- |
@@ -209,6 +209,7 @@ docs/
 | 3 | O circuito | Imagem original do esquema com números clicáveis e destaques em 4 etapas; valores do esquema (não medidos) |
 | 4 | Montagem e testes | Foto real com marcadores; a cada etapa a foto se aproxima do ponto marcado; caixa e antena pela tampa; procedimento de teste e o que não foi registrado |
 | 5 | Resultados e conclusão | Só sobre o nosso rádio: painel com o estado do Rádio FMI MEC 2 (circuito montado, transmissão de áudio não confirmada, frequência não identificada, tensão de teste não registrada); foto da placa com os pontos a examinar (hipóteses do relatório, nenhuma comprovada); aprendizados, frase final e integrantes |
+| 6 | Fim | “FIM” com o mesmo degradê da capa, “Obrigado pela atenção!”, projeto, turma e equipe; ondas de rádio partindo de trás da palavra |
 
 ---
 

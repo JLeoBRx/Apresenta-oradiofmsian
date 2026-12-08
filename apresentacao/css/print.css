@@ -37,7 +37,7 @@ html.print-mode, .print-mode body {
   -webkit-mask-image: radial-gradient(ellipse 70% 72% at 50% 46%, #000 25%, transparent 100%);
           mask-image: radial-gradient(ellipse 70% 72% at 50% 46%, #000 25%, transparent 100%);
 }
-.print-mode .s1::before { opacity: .55; }
+.print-mode .s1::before, .print-mode .fim::before { opacity: .55; }
 
 /* tudo no estado final, sem animação */
 .print-mode *, .print-mode *::before, .print-mode *::after { animation: none !important; transition: none !important; }
@@ -69,7 +69,7 @@ html.print-mode, .print-mode body {
 .print-mode .p5-status .st-led { opacity: 1 !important; }
 
 /* texto com gradiente (background-clip) gera moldura em alguns leitores de PDF: cor sólida */
-.print-mode .s1-title .w2, .print-mode .st-tested .num {
+.print-mode .s1-title .w2, .print-mode .fim-title {
   background: none; color: #4fdcff; -webkit-text-fill-color: #4fdcff;
 }
 

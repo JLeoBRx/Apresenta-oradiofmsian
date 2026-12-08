@@ -1,5 +1,5 @@
 /* =====================================================================
-   RÁDIO FM · MEC 2 — composição dos 5 slides (palco 1920 × 1080)
+   RÁDIO FM · MEC 2 — composição dos 6 slides (palco 1920 × 1080)
    ===================================================================== */
 
 .fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -329,6 +329,33 @@
 .p5-fim blockquote em { font-style: normal; color: var(--cyan-2); }
 .p5-fim .equipe { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line-2); font: 600 18px/1.3 var(--f-display); color: #fff; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .p5-fim .equipe span { font: 500 13px/1.7 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+
+/* =========================== 06 · FIM (par com a capa) =========================== */
+.fim .fx { z-index: 0; opacity: 0; transition: opacity 1.6s var(--ease) .1s; }
+.fim.is-active .fx, .fim.is-leaving .fx { opacity: 1; }
+.fim-inner { position: absolute; left: 0; right: 0; top: 250px; z-index: 2; text-align: center; }
+.fim-kicker {
+  display: inline-flex; align-items: center; gap: 16px;
+  font: 500 19px/1 var(--f-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--cyan-2);
+}
+.fim-title {
+  display: block; width: max-content; margin: 38px auto 0; padding: 0 .04em;
+  font: 700 300px/.84 var(--f-display); letter-spacing: -.03em;
+  /* o mesmo degradê de "FM" na capa, com uma faixa clara que passa uma vez */
+  background: linear-gradient(100deg, #b5f1ff 0%, var(--cyan) 14.6%, var(--blue-2) 38.5%, #f2fdff 50%, #b5f1ff 61.5%, var(--cyan) 76.1%, var(--blue-2) 100%);
+  background-size: 260% 100%; background-position: 0% 50%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.fim.is-active .fim-title { animation: fmSweep 2.4s cubic-bezier(.45, .05, .25, 1) 1.5s 1 both; }
+.fim-sub { margin: 38px 0 0; font: 400 46px/1.2 var(--f-text); letter-spacing: -.012em; color: var(--text); }
+.fim-meta { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.fim-team {
+  position: absolute; left: 0; right: 0; bottom: 112px; z-index: 2;
+  display: flex; justify-content: center; align-items: center; gap: 18px;
+  font: 500 22px/1 var(--f-text); color: var(--text-2);
+}
+.fim-team .lbl { font: 500 14px/1 var(--f-mono); letter-spacing: .22em; text-transform: uppercase; color: var(--text-3); margin-right: 10px; }
+.fim-team i { width: 4px; height: 4px; border-radius: 50%; background: var(--text-4); }
 
 /* =========================== Movimento reduzido =========================== */
 @media (prefers-reduced-motion: reduce) {

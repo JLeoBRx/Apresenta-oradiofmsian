@@ -67,7 +67,7 @@
   }
 
   /* =================================================================
-     1 · ONDAS DE RÁDIO (capa)
+     1 · ONDAS DE RÁDIO (capa e fim)
      Duas camadas: trilhas e pegadas de componentes num canvas estático
      (desenhado uma vez) e, por cima, só o que se move (frentes de onda,
      brilho e pulsos). Assim cada quadro custa pouco, mesmo em celulares.
@@ -80,36 +80,43 @@
     canvas.parentNode.insertBefore(base, canvas);
     var B = new Surface(base);
     var cx = +canvas.dataset.cx, cy = +canvas.dataset.cy;
-    var R = rng(2026);
+    var FIM = canvas.dataset.mode === 'fim';   /* slide final: ondas centradas, trilhas nas laterais */
+    var R = rng(FIM ? 77 : 2026);
     var G = 24, traces = [], pulses = [];
-    var Z = [1220, 48, 1896, 1040];
+    var ZONES = FIM ? [[48, 96, 456, 1000], [1464, 96, 1872, 1000]] : [[1220, 48, 1896, 1040]];
 
-    function inZone(x, y) { return x >= Z[0] && x <= Z[2] && y >= Z[1] && y <= Z[3]; }
+    function zoneOf(x, y) {
+      for (var k = 0; k < ZONES.length; k++) { var Z = ZONES[k]; if (x >= Z[0] && x <= Z[2] && y >= Z[1] && y <= Z[3]) return k; }
+      return -1;
+    }
     function nearAntenna(x, y) {
+      if (FIM) return false;
       var dx = x - cx, dy = y - cy;
       return (dx * dx + dy * dy < 150 * 150) || (Math.abs(dx) < 60 && y > cy && y < cy + 240);
     }
 
     (function generate() {
-      var tries = 0;
-      while (traces.length < 22 && tries++ < 2000) {
+      var tries = 0, want = FIM ? 18 : 22;
+      while (traces.length < want && tries++ < 2000) {
+        var Z = ZONES[Math.floor(R() * ZONES.length)];
         var x = Math.round((Z[0] + R() * (Z[2] - Z[0])) / G) * G;
         var y = Math.round((Z[1] + R() * (Z[3] - Z[1])) / G) * G;
-        if (!inZone(x, y) || nearAntenna(x, y)) continue;
+        var home = zoneOf(x, y);
+        if (home < 0 || nearAntenna(x, y)) continue;
         var dir = Math.floor(R() * 8), pts = [[x, y]], ok = true, segs = 2 + Math.floor(R() * 3), len = 0;
         for (var s = 0; s < segs; s++) {
           var a = dir * Math.PI / 4, n = 2 + Math.floor(R() * 7);
           var dx = Math.round(Math.cos(a)), dy = Math.round(Math.sin(a));
           x += dx * n * G; y += dy * n * G;
           len += Math.hypot(dx * n * G, dy * n * G);
-          if (!inZone(x, y) || nearAntenna(x, y)) { ok = false; break; }
+          if (zoneOf(x, y) !== home || nearAntenna(x, y)) { ok = false; break; }
           pts.push([x, y]);
           dir = (dir + (R() < 0.5 ? 1 : 7)) % 8;
         }
         if (ok && len > 120) traces.push({ pts: pts, len: len });
       }
       /* pulsos de sinal percorrendo as trilhas mais longas */
-      traces.slice().sort(function (a, b) { return b.len - a.len; }).slice(0, 6)
+      traces.slice().sort(function (a, b) { return b.len - a.len; }).slice(0, FIM ? 4 : 6)
         .forEach(function (tr, i) { pulses.push({ tr: tr, off: i * 0.37, sp: 150 + 40 * (i % 3) }); });
     })();
 
@@ -154,21 +161,21 @@
         g.fillRect(s[0] - 3.5, s[1] - 3.5, 7, 7);
         g.beginPath(); g.arc(e[0], e[1], 4.5, 0, TAU); g.stroke();
       });
-      footprints(g);
+      if (!FIM) footprints(g);
     }
 
-    var P = 1.15, L = 7.4, RMAX = 1680, A = 0.6;
+    var P = FIM ? 1.6 : 1.15, L = FIM ? 9 : 7.4, RMAX = FIM ? 1300 : 1680, A = FIM ? 0.42 : 0.6, GLOW = FIM ? 460 : 320;
     function draw(t) {
       var g = S.ctx;
       g.clearRect(0, 0, S.w, S.h);
 
       /* brilho do ponto de emissão, limitado à área do próprio brilho */
       var pl = 0.78 + 0.22 * Math.sin(t * 2.3);
-      var gr = g.createRadialGradient(cx, cy, 0, cx, cy, 320);
-      gr.addColorStop(0, 'rgba(53,214,255,' + 0.2 * pl + ')');
+      var gr = g.createRadialGradient(cx, cy, 0, cx, cy, GLOW);
+      gr.addColorStop(0, 'rgba(53,214,255,' + (FIM ? 0.15 : 0.2) * pl + ')');
       gr.addColorStop(1, 'rgba(53,214,255,0)');
       g.fillStyle = gr;
-      g.fillRect(cx - 320, cy - 320, 640, 640);
+      g.fillRect(cx - GLOW, cy - GLOW, GLOW * 2, GLOW * 2);
 
       /* frentes de onda: velocidade constante, intensidade decrescente */
       var newest = Math.floor(t / P), oldest = newest - Math.ceil(L / P);
@@ -206,7 +213,7 @@
     return {
       fit: function () { S.fit(); if (B.fit()) renderBase(); },
       frame: function (t) { draw(t); },
-      still: function () { draw(5.15); },
+      still: function () { draw(FIM ? 6.4 : 5.15); },
       reset: function () { S.ctx.clearRect(0, 0, S.w, S.h); }
     };
   }
