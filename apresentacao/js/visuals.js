@@ -17,7 +17,6 @@
     var s = seed >>> 0;
     return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
   }
-  function num(v, d) { return Math.abs(v).toFixed(d).replace('.', ','); }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
   /* Canvas com densidade ajustada à escala do palco e à tela */
@@ -224,19 +223,14 @@
      s(t) = sen(2π fc t + (Δf/fm)·sen(2π fm t))
      Valores fora de escala, escolhidos apenas para tornar a variação visível.
      ================================================================= */
-  function FMScope(canvas, slide) {
+  function FMScope(canvas) {
     var S = new Surface(canvas);
-    var FC = 26, FMOD = 1.25, DF = 9, CUR = 0.64, SPEED = 0.07, LANE = 140, PADL = 30, PADR = 30;
-    var ro = {
-      m: slide.querySelector('[data-ro="m"]'),
-      f: slide.querySelector('[data-ro="f"]'),
-      txt: slide.querySelector('[data-ro="txt"]')
-    };
-    var lastRo = -1, lastState = '';
+    /* 3 linhas: som, portadora e portadora modulada (cada uma com 160 px de altura) */
+    var FC = 26, FMOD = 1.25, DF = 9, CUR = 0.64, SPEED = 0.07, LANES = 3, LANE = 160, K = LANE / 140, PADL = 30, PADR = 30;
 
     /* n: pontos por curva (curvas lentas precisam de poucos; a portadora, de mais) */
     function trace(g, lane, fn, amp, tau, L, span, n) {
-      var yc = lane * LANE + LANE / 2 + 14;
+      var yc = lane * LANE + LANE / 2 + 16;
       n = n || 180;
       g.beginPath();
       for (var i = 0; i <= n; i++) {
@@ -246,7 +240,7 @@
       return yc;
     }
 
-    function draw(tau, t) {
+    function draw(tau) {
       var g = S.ctx, w = S.w, h = S.h, L = PADL, span = w - PADL - PADR;
       g.clearRect(0, 0, w, h);
       g.lineCap = 'round'; g.lineJoin = 'round';
@@ -255,75 +249,37 @@
       g.lineWidth = 1;
       g.strokeStyle = 'rgba(148,178,226,.13)';
       g.setLineDash([4, 6]);
-      for (var i = 1; i < 4; i++) { g.beginPath(); g.moveTo(0, i * LANE + 0.5); g.lineTo(w, i * LANE + 0.5); g.stroke(); }
+      for (var i = 1; i < LANES; i++) { g.beginPath(); g.moveTo(0, i * LANE + 0.5); g.lineTo(w, i * LANE + 0.5); g.stroke(); }
       g.setLineDash([]);
       g.strokeStyle = 'rgba(148,178,226,.08)';
-      for (i = 0; i < 3; i++) { var yz = i * LANE + LANE / 2 + 14; g.beginPath(); g.moveTo(L, yz); g.lineTo(L + span, yz); g.stroke(); }
+      for (i = 0; i < LANES; i++) { var yz = i * LANE + LANE / 2 + 16; g.beginPath(); g.moveTo(L, yz); g.lineTo(L + span, yz); g.stroke(); }
 
-      /* 01 áudio */
-      g.lineWidth = 2.6; g.strokeStyle = 'rgba(242,246,252,.95)';
-      var y0 = trace(g, 0, function (u) { return Math.cos(TAU * FMOD * u); }, 40, tau, L, span); g.stroke();
+      /* 01 som */
+      g.lineWidth = 2.8; g.strokeStyle = 'rgba(242,246,252,.95)';
+      var y0 = trace(g, 0, function (u) { return Math.cos(TAU * FMOD * u); }, 40 * K, tau, L, span); g.stroke();
       /* 02 portadora */
       var nc = Math.ceil(span * 0.8);
-      g.lineWidth = 1.6; g.strokeStyle = 'rgba(182,206,240,.6)';
-      trace(g, 1, function (u) { return Math.sin(TAU * FC * u); }, 38, tau, L, span, nc); g.stroke();
+      g.lineWidth = 1.7; g.strokeStyle = 'rgba(182,206,240,.6)';
+      trace(g, 1, function (u) { return Math.sin(TAU * FC * u); }, 38 * K, tau, L, span, nc); g.stroke();
       /* 03 portadora modulada: brilho feito com um traço largo e translúcido (sem shadowBlur, que é caro) */
-      trace(g, 2, function (u) { return Math.sin(TAU * FC * u + (DF / FMOD) * Math.sin(TAU * FMOD * u)); }, 40, tau, L, span, nc);
+      trace(g, 2, function (u) { return Math.sin(TAU * FC * u + (DF / FMOD) * Math.sin(TAU * FMOD * u)); }, 40 * K, tau, L, span, nc);
       g.lineWidth = 8; g.strokeStyle = 'rgba(53,214,255,.13)'; g.stroke();
-      g.lineWidth = 2.1; g.strokeStyle = '#35d6ff'; g.stroke();
+      g.lineWidth = 2.2; g.strokeStyle = '#35d6ff'; g.stroke();
 
-      /* 04 frequência instantânea */
-      var y3 = 3 * LANE + LANE / 2 + 14, A3 = 40;
-      g.setLineDash([6, 6]); g.lineWidth = 1.2; g.strokeStyle = 'rgba(182,206,240,.45)';
-      g.beginPath(); g.moveTo(L, y3); g.lineTo(L + span - 70, y3); g.stroke(); g.setLineDash([]);
-      var grd = g.createLinearGradient(0, y3 - A3, 0, y3 + A3);
-      grd.addColorStop(0, 'rgba(53,214,255,.26)'); grd.addColorStop(0.5, 'rgba(53,214,255,0)'); grd.addColorStop(1, 'rgba(47,107,255,.26)');
-      trace(g, 3, function (u) { return Math.cos(TAU * FMOD * u); }, A3, tau, L, span - 70);
-      g.lineTo(L + span - 70, y3); g.lineTo(L, y3); g.closePath();
-      g.fillStyle = grd; g.fill();
-      g.lineWidth = 2.6; g.strokeStyle = '#5d8dff';
-      trace(g, 3, function (u) { return Math.cos(TAU * FMOD * u); }, A3, tau, L, span - 70); g.stroke();
-
-      /* rótulos fc e Δf */
-      var xr = L + span - 52;
-      g.font = '500 15px "JetBrains Mono", Consolas, monospace';
-      g.fillStyle = 'rgba(182,206,240,.85)';
-      g.textBaseline = 'middle';
-      g.fillText('fc', xr + 8, y3);
-      g.strokeStyle = 'rgba(147,235,255,.8)'; g.lineWidth = 1.4;
-      g.beginPath(); g.moveTo(xr - 8, y3); g.lineTo(xr - 8, y3 - A3); g.moveTo(xr - 13, y3 - A3); g.lineTo(xr - 3, y3 - A3); g.stroke();
-      g.fillStyle = 'rgba(147,235,255,.95)';
-      g.fillText('Δf', xr + 8, y3 - A3 + 2);
-
-      /* cursor de leitura */
+      /* cursor de leitura: liga o ponto do som ao trecho da onda modulada */
       var xc = L + CUR * span, mc = Math.cos(TAU * FMOD * (CUR + tau));
       g.strokeStyle = 'rgba(53,214,255,.55)'; g.lineWidth = 1.3; g.setLineDash([3, 5]);
       g.beginPath(); g.moveTo(xc, 10); g.lineTo(xc, h - 10); g.stroke(); g.setLineDash([]);
-      [[y0 - 40 * mc], [y3 - A3 * mc]].forEach(function (p) {
-        g.beginPath(); g.arc(xc, p[0], 9, 0, TAU); g.fillStyle = 'rgba(53,214,255,.22)'; g.fill();
-        g.beginPath(); g.arc(xc, p[0], 4.5, 0, TAU); g.fillStyle = '#fff'; g.fill();
-      });
-
-      /* leitura textual (atualizada ~8 vezes por segundo) */
-      if (t == null || t - lastRo > 0.12) {
-        lastRo = t == null ? -1 : t;
-        if (ro.m) ro.m.textContent = (mc < -0.005 ? '−' : '+') + num(mc, 2);
-        if (ro.f) ro.f.innerHTML = 'f<sub>c</sub> ' + (mc < -0.005 ? '− ' : '+ ') + num(mc, 2) + '·Δf';
-        var st = mc > 0.2 ? 'p' : (mc < -0.2 ? 'n' : 'z');
-        if (ro.txt && st !== lastState) {
-          lastState = st;
-          ro.txt.innerHTML = st === 'p' ? 'Áudio positivo: frequência acima de f<sub>c</sub> — ciclos mais próximos.'
-            : st === 'n' ? 'Áudio negativo: frequência abaixo de f<sub>c</sub> — ciclos mais espaçados.'
-            : 'Áudio próximo de zero: frequência próxima de f<sub>c</sub>.';
-        }
-      }
+      var yd = y0 - 40 * K * mc;
+      g.beginPath(); g.arc(xc, yd, 9, 0, TAU); g.fillStyle = 'rgba(53,214,255,.22)'; g.fill();
+      g.beginPath(); g.arc(xc, yd, 4.5, 0, TAU); g.fillStyle = '#fff'; g.fill();
     }
 
     return {
       fit: function () { S.fit(); },
-      frame: function (t) { draw(0.1 + t * SPEED, t); },
-      still: function () { lastState = ''; draw(0.2174, null); },
-      reset: function () { lastState = ''; }
+      frame: function (t) { draw(0.1 + t * SPEED); },
+      still: function () { draw(0.2174); },
+      reset: function () { /* nada a limpar */ }
     };
   }
 
@@ -356,7 +312,10 @@
     var lis = wrap.querySelectorAll('.chain li'), pulse = wrap.querySelector('.chain-pulso');
     var bands = slide.querySelectorAll('.lane-bands i'), labels = slide.querySelectorAll('.lane-labels span');
     var xs = [], hot = -1, sel = -1, pass = -1;
-    var DELAY = 1.3, TRAVEL = 4.8, PERIOD = 6.6;
+    var DELAY = 1.3, TRAVEL = 3.9, PERIOD = 5.7;
+    /* última etapa confirmável (antes das etapas só previstas, marcadas com .exp) */
+    var lastReal = 0;
+    each(lis, function (li, i) { if (!li.classList.contains('exp')) lastReal = i; });
 
     function measure() { xs = []; each(lis, function (li) { xs.push(li.offsetLeft + li.offsetWidth / 2); }); }
     function lanesOf(i) { return i < 0 ? [] : (lis[i].getAttribute('data-lanes') || '').split(' ').map(Number); }
@@ -387,12 +346,13 @@
         var x = xs[0] + (xs[xs.length - 1] - xs[0]) * q;
         var op = Math.min(1, ph / 0.25);
         /* depois da antena o pulso esmaece: trecho previsto, não confirmado nos testes */
-        if (x > xs[3]) op *= 1 - 0.55 * Math.min(1, (x - xs[3]) / (xs[5] - xs[3]));
+        var xl = xs[xs.length - 1];
+        if (x > xs[lastReal] && xl > xs[lastReal]) op *= 1 - 0.55 * Math.min(1, (x - xs[lastReal]) / (xl - xs[lastReal]));
         if (ph > TRAVEL) op *= Math.max(0, 1 - (ph - TRAVEL) / 0.45);
         pulse.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
         pulse.style.opacity = op.toFixed(3);
         var np = -1;
-        if (ph < TRAVEL + 0.2) for (var k = 0; k < xs.length; k++) if (Math.abs(x - xs[k]) < 70) np = k;
+        if (ph < TRAVEL + 0.2) for (var k = 0; k < xs.length; k++) if (Math.abs(x - xs[k]) < 90) np = k;
         if (np !== pass) { pass = np; paint(); }
       },
       still: function () { pass = -1; paint(); pulse.style.opacity = 0; },
@@ -482,7 +442,7 @@
 
   var s2 = document.getElementById('fm');
   if (s2) {
-    bind(s2, FMScope(s2.querySelector('canvas[data-fx="fm"]'), s2));
+    bind(s2, FMScope(s2.querySelector('canvas[data-fx="fm"]')));
     var chain = Chain(s2);
     if (chain) bind(s2, chain);
   }

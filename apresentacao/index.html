@@ -130,38 +130,30 @@
     </header>
 
     <div class="p2-side">
-      <p class="lead" data-a="up" style="--d:2">O projeto <strong>Rádio FMI MEC 2</strong> montou um transmissor de rádio FM a partir do esquema de referência <em>“Simple FM Transmitter”</em>, como atividade prática da disciplina SIAN.</p>
-      <dl class="spec p2-spec">
-        <div data-a="up" style="--d:3"><dt>Objetivo</dt><dd>Observar, na prática, conceitos básicos de eletrônica e radiofrequência.</dd></div>
-        <div data-a="up" style="--d:4"><dt>Montagem</dt><dd>Componentes soldados em placa de suporte, caixa e antena externa.</dd></div>
-        <div data-a="up" style="--d:5"><dt>Teste</dt><dd>Recepção verificada em dez rádios FM da sala.</dd></div>
-      </dl>
-      <p class="p2-fm" data-a="up" style="--d:6"><b>Modulação em frequência:</b> o áudio altera a frequência da onda portadora; a amplitude permanece constante.</p>
+      <p class="lead" data-a="up" style="--d:2">Montamos um transmissor de rádio FM a partir do esquema de referência <em>“Simple FM Transmitter”</em>, para observar na prática conceitos de eletrônica e radiofrequência.</p>
+      <p class="p2-fm" data-a="up" style="--d:4"><b>Em FM,</b> o som faz variar a frequência da onda portadora. A altura da onda não muda.</p>
     </div>
 
     <div class="scope p2-scope" data-a="fade" style="--d:2">
-      <div class="lane-bands" aria-hidden="true"><i style="--l:0"></i><i style="--l:1"></i><i style="--l:2"></i><i style="--l:3"></i></div>
+      <div class="lane-bands" aria-hidden="true"><i style="--l:0"></i><i style="--l:1"></i><i style="--l:2"></i></div>
       <canvas class="fx" data-fx="fm"></canvas>
       <div class="lane-labels">
-        <span style="--l:0"><b>01</b> Sinal de áudio · <i class="nc">m(t)</i></span>
-        <span style="--l:1"><b>02</b> Portadora · frequência constante</span>
-        <span style="--l:2"><b>03</b> Portadora modulada em frequência</span>
-        <span style="--l:3"><b>04</b> Frequência instantânea · <i class="nc">f(t)</i></span>
+        <span style="--l:0"><b>01</b> Som (sinal de áudio)</span>
+        <span style="--l:1"><b>02</b> Onda portadora</span>
+        <span style="--l:2"><b>03</b> Portadora modulada em FM</span>
       </div>
       <span class="scope-tag">Representação fora de escala</span>
     </div>
 
-    <div class="p2-chain" data-a="up" style="--d:7">
+    <div class="p2-chain" data-a="up" style="--d:6">
       <ol class="chain">
-        <li data-lanes="0" tabindex="0"><span class="node"><svg class="ico"><use href="#i-mic"/></svg></span><b>Microfone</b><small>capta o som</small></li>
-        <li data-lanes="0" tabindex="0"><span class="node"><svg class="ico"><use href="#i-signal"/></svg></span><b>Sinal elétrico</b><small>áudio na base do transistor</small></li>
+        <li data-lanes="0" tabindex="0"><span class="node"><svg class="ico"><use href="#i-mic"/></svg></span><b>Microfone</b><small>transforma o som em sinal elétrico</small></li>
         <li class="core" data-lanes="1 2" tabindex="0"><span class="node"><svg class="ico"><use href="#i-osc"/></svg></span><b>Oscilador · BC547</b><small>gera a portadora modulada</small></li>
         <li data-lanes="2" tabindex="0"><span class="node"><svg class="ico"><use href="#i-antenna"/></svg></span><b>Antena</b><small>irradia o sinal</small></li>
-        <li class="exp" data-lanes="2" tabindex="0"><span class="node"><svg class="ico"><use href="#i-waves"/></svg></span><b>Ondas EM</b><small>propagação</small></li>
-        <li class="exp" data-lanes="3" tabindex="0"><span class="node"><svg class="ico"><use href="#i-radio"/></svg></span><b>Receptor FM</b><small>sintonizado na mesma frequência</small></li>
+        <li class="exp" data-lanes="2" tabindex="0"><span class="node"><svg class="ico"><use href="#i-radio"/></svg></span><b>Receptor FM</b><small>sintonizado na mesma frequência</small></li>
       </ol>
       <span class="chain-pulso" aria-hidden="true"></span>
-      <p class="chain-nota"><span class="led led-alert"></span>Fluxo previsto pelo esquema. Nos testes, a recepção <strong>não foi confirmada</strong>.</p>
+      <p class="chain-nota"><span class="led led-alert"></span>Funcionamento previsto pelo esquema. Nos testes, a recepção <strong>não foi confirmada</strong>.</p>
     </div>
 
     <footer class="foot"><span>Rádio FMI MEC 2 · SIAN · IFSP</span><span class="foot-r"><span class="foot-ch"></span><span class="foot-n"></span></span></footer>

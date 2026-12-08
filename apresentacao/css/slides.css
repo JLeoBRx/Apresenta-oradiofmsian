@@ -53,16 +53,11 @@
 .hud-br { right: 104px; bottom: 74px; align-items: flex-end; }
 
 /* =========================== 02 · PROJETO E FUNCIONAMENTO =========================== */
-.spec { margin: 0; }
-.spec > div { display: grid; grid-template-columns: 124px 1fr; gap: 18px; padding: 13px 0; border-top: 1px solid var(--line); }
-.spec > div:last-child { border-bottom: 1px solid var(--line); }
-.spec dt { font: 500 14px/1.9 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); }
-.spec dd { margin: 0; font: 400 20px/1.4 var(--f-text); color: var(--text); }
-/* coluna de texto com a mesma altura do osciloscópio */
-.p2-side { position: absolute; left: var(--px); top: 236px; width: 528px; height: 560px; display: flex; flex-direction: column; justify-content: space-between; }
-.p2-side .lead { font-size: 23px; line-height: 1.45; }
+/* coluna de texto com a mesma altura do osciloscópio: a frase do projeto em cima, a ideia de FM embaixo */
+.p2-side { position: absolute; left: var(--px); top: 236px; width: 520px; height: 480px; display: flex; flex-direction: column; justify-content: space-between; }
+.p2-side .lead { font-size: 31px; line-height: 1.42; }
 .p2-side .lead em { font-style: normal; color: var(--cyan-2); }
-.p2-fm { margin: 0; padding: 13px 16px; border-left: 2px solid var(--cyan); background: linear-gradient(90deg, rgba(53, 214, 255, .09), transparent 85%); font: 400 18px/1.45 var(--f-text); color: var(--text-2); }
+.p2-fm { margin: 0; padding: 18px 22px; border-left: 3px solid var(--cyan); border-radius: 0 12px 12px 0; background: linear-gradient(90deg, rgba(53, 214, 255, .1), rgba(53, 214, 255, .02) 85%); font: 400 24px/1.42 var(--f-text); color: var(--text); }
 .p2-fm b { color: var(--cyan-2); font-weight: 600; }
 
 .scope {
@@ -70,18 +65,18 @@
   background: linear-gradient(180deg, rgba(9, 18, 36, .92), rgba(4, 10, 22, .92));
   box-shadow: inset 0 0 90px rgba(47, 107, 255, .07), inset 0 1px 0 rgba(255, 255, 255, .05), 0 50px 100px -50px rgba(0, 0, 0, .9);
 }
-.p2-scope { position: absolute; left: 676px; top: 236px; width: 1140px; height: 560px; }
+.p2-scope { position: absolute; left: 676px; top: 236px; width: 1140px; height: 480px; }
 /* faixa que acende a linha do gráfico ligada à etapa da cadeia */
 .lane-bands i {
-  position: absolute; left: 0; right: 0; top: calc(var(--l) * 140px); height: 140px; opacity: 0;
+  position: absolute; left: 0; right: 0; top: calc(var(--l) * 160px); height: 160px; opacity: 0;
   background: linear-gradient(90deg, rgba(53, 214, 255, .14), rgba(53, 214, 255, .035) 55%, rgba(53, 214, 255, 0));
   box-shadow: inset 3px 0 0 var(--cyan);
   transition: opacity .45s var(--ease);
 }
 .lane-bands i.is-hot { opacity: 1; }
 .lane-labels span {
-  position: absolute; left: 22px; top: calc(var(--l) * 140px + 14px); z-index: 2;
-  font: 500 14px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-3);
+  position: absolute; left: 22px; top: calc(var(--l) * 160px + 16px); z-index: 2;
+  font: 500 15px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-3);
   transition: color .35s var(--ease);
 }
 .lane-labels span.is-hot { color: var(--cyan-2); }
@@ -94,21 +89,21 @@
 }
 
 /* cadeia do sinal: o pulso acende cada etapa; passar o mouse (ou tocar) destaca a linha do gráfico */
-.p2-chain { position: absolute; left: var(--px); right: var(--px); top: 828px; }
-.chain { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; padding: 0; list-style: none; }
-.chain::before { content: ""; position: absolute; left: 8.33%; right: 8.33%; top: 30px; height: 2px; z-index: -1;
+.p2-chain { position: absolute; left: var(--px); right: var(--px); top: 768px; }
+.chain { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; list-style: none; }
+.chain::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 34px; height: 2px; z-index: -1;
   background: repeating-linear-gradient(90deg, rgba(148, 178, 226, .4) 0 8px, transparent 8px 16px); }
 .chain li { display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
 .chain .node {
-  width: 60px; height: 60px; border-radius: 16px; display: grid; place-items: center; color: var(--text-2);
+  width: 68px; height: 68px; border-radius: 18px; display: grid; place-items: center; color: var(--text-2);
   border: 1px solid var(--line-2); background: radial-gradient(circle at 50% 30%, rgba(47, 107, 255, .2), #07101f 72%);
   transition: border-color .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease), transform .45s var(--ease-out), background-color .35s var(--ease);
 }
-.chain .node .ico { width: 34px; height: 34px; }
+.chain .node .ico { width: 38px; height: 38px; }
 .chain .core .node { border-color: rgba(53, 214, 255, .6); color: #fff; box-shadow: 0 0 26px rgba(53, 214, 255, .25); }
 .chain .exp .node { border-style: dashed; }
-.chain b { margin-top: 10px; font: 600 20px/1.15 var(--f-display); color: #fff; transition: color .35s var(--ease); }
-.chain small { margin-top: 4px; font: 400 15px/1.3 var(--f-text); color: var(--text-3); }
+.chain b { margin-top: 12px; font: 600 23px/1.15 var(--f-display); color: #fff; transition: color .35s var(--ease); }
+.chain small { margin-top: 5px; font: 400 17px/1.3 var(--f-text); color: var(--text-3); }
 .chain li.is-pass .node, .chain li.is-hot .node {
   border-color: var(--cyan); color: #fff; background-color: rgba(53, 214, 255, .16);
   box-shadow: 0 0 0 5px rgba(53, 214, 255, .12), 0 0 30px rgba(53, 214, 255, .5); transform: translateY(-4px);
@@ -118,11 +113,11 @@
 .chain li.exp.is-pass .node, .chain li.exp.is-hot .node { background-color: rgba(53, 214, 255, .06); box-shadow: 0 0 22px rgba(53, 214, 255, .2); }
 .chain li:focus-visible .node { outline: 2px solid #fff; outline-offset: 4px; }
 .chain-pulso {
-  position: absolute; top: 31px; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; z-index: 2;
+  position: absolute; top: 35px; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; z-index: 2;
   background: #fff; box-shadow: 0 0 0 4px rgba(53, 214, 255, .25), 0 0 18px 5px rgba(53, 214, 255, .8);
   opacity: 0; will-change: transform, opacity; pointer-events: none;
 }
-.chain-nota { margin: 16px 0 0; text-align: center; font: 400 17px/1.3 var(--f-text); color: var(--text-2); }
+.chain-nota { margin: 20px 0 0; text-align: center; font: 400 18px/1.3 var(--f-text); color: var(--text-2); }
 .chain-nota strong { color: #fff; font-weight: 600; }
 .chain-nota .led { display: inline-block; vertical-align: middle; margin: -3px 12px 0 0; }
 

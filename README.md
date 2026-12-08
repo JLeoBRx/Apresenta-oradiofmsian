@@ -205,7 +205,7 @@ docs/
 | # | Slide | Conteúdo e destaque visual |
 | --- | --- | --- |
 | 1 | Capa | Título, IFSP · MEC 2 · SIAN · 2026 e integrantes; ondas de rádio saindo de uma antena |
-| 2 | Projeto e funcionamento | Proposta, objetivo e teste; osciloscópio animado de FM e cadeia microfone → oscilador BC547 → antena → receptor sincronizada com o gráfico (fluxo previsto, recepção não confirmada) |
+| 2 | Projeto e funcionamento | Versão simples: a proposta do projeto e a ideia de FM; osciloscópio animado com 3 linhas (som, onda portadora, portadora modulada) e cadeia microfone → oscilador BC547 → antena → receptor sincronizada com o gráfico (fluxo previsto, recepção não confirmada) |
 | 3 | O circuito | Imagem original do esquema com números clicáveis e destaques em 4 etapas; valores do esquema (não medidos) |
 | 4 | Montagem e testes | Foto real com marcadores; a cada etapa a foto se aproxima do ponto marcado; caixa e antena pela tampa; procedimento de teste e o que não foi registrado |
 | 5 | Resultados e conclusão | Só sobre o nosso rádio: painel com o estado do Rádio FMI MEC 2 (circuito montado, transmissão de áudio não confirmada, frequência não identificada, tensão de teste não registrada); foto da placa com os pontos a examinar (hipóteses do relatório, nenhuma comprovada); aprendizados, frase final e integrantes |
